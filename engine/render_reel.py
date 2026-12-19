@@ -64,6 +64,11 @@ def speak(text, tmp, idx):
     if not words:  # no timings returned: spread words evenly
         ws, dur = text.split(), len(pcm) / 2 / SR
         words = [(dur * i / len(ws), dur * (i + 1) / len(ws), w) for i, w in enumerate(ws)]
+    # cut the voice's leading/trailing silence: dead air kills retention
+    a = max(0.0, words[0][0] - 0.04)
+    b = min(len(pcm) / 2 / SR, words[-1][1] + 0.14)
+    pcm = pcm[int(a * SR) * 2:int(b * SR) * 2]
+    words = [(s - a, e - a, w) for s, e, w in words]
     return pcm, words
 
 
@@ -271,7 +276,7 @@ def logo_layer():
 
 def text_layer(scene, title=None, cta=False):
     """Opaque black band with the scene's big text, so it can pop in on its own."""
-    img = Image.new("RGB", (W, TEXT_H if not cta else 700), C["bg"])
+    img = Image.new("RGB", (W, TEXT_H if not cta else 520), C["bg"])
     d = ImageDraw.Draw(img)
     if cta:
         y = centered(d, "Want the *full 7-day* version?", font("black", 80), 40, 900, C["text"])
@@ -360,7 +365,7 @@ def render(post, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     tmp = tempfile.mkdtemp()
     scenes = list(post["scenes"]) + [{"say": post["cta_say"], "cta": True, "left": "cheer", "accent": "left"}]
-    pad = int(0.18 * SR)
+    pad = int(0.12 * SR)
     pcm_all = bytearray()
     timeline = []  # (start, end, scene, words with absolute times)
     t0 = 0.0
@@ -433,7 +438,7 @@ def render(post, out_dir):
             col = tuple(c * fade for c in col)
             scale = 600 if two else 700
             if cta:
-                scale = 420
+                scale = 380
             cr.save()
             cr.translate(0, (1 - enter) * 260)
             draw_figure(cr, name, local + (0.7 if side == "right" else 0), cx, scale, col)
@@ -445,7 +450,7 @@ def render(post, out_dir):
             p = ease((local - 0.08) / 0.25)
             if p > 0:
                 ts, th = texts[k][0], texts[k][0].get_height()
-                ty = TEXT_Y if not cta else 300
+                ty = TEXT_Y if not cta else 260
                 sc_ = 0.86 + 0.14 * p
                 cr.save()
                 cr.translate(W / 2, ty + th / 2)
