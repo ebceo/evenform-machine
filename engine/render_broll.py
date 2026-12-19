@@ -32,28 +32,48 @@ HEAD_BOTTOM = 470
 
 
 # ------------------------------------------------------------------ stock footage
+BLOCK_TAGS = {"woman", "women", "girl", "girls", "female", "lady", "model", "sexy", "bikini", "lingerie", "beauty",
+              "fashion", "dance", "dancing", "party", "wine", "beer", "alcohol", "cocktail", "bar", "kiss", "couple",
+              "romance", "love", "fitness girl", "yoga", "swimsuit", "body", "skin", "makeup", "hair"}
+STOP = {"a", "an", "the", "in", "on", "at", "of", "with", "and", "to", "for", "your", "night", "morning"}
+
+
+def _fits(hit, query):
+    tags = {t.strip().lower() for t in hit.get("tags", "").split(",")}
+    words = set(" ".join(tags).split())
+    if tags & BLOCK_TAGS or words & BLOCK_TAGS:
+        return -1
+    want = [w for w in query.lower().split() if w not in STOP]
+    return sum(1 for w in want if w in words or w.rstrip("s") in words)
+
+
 def pixabay(query, used):
-    """Best unused clip for a query: vertical first, then the largest landscape."""
+    """Best unused clip that matches the query's tags (no people-centred or off-brand clips): vertical first."""
     if os.environ.get("REEL_FAKE_BROLL"):
         return None
     key = os.environ.get("PIXABAY_API_KEY", "")
     r = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
-        "key": key, "q": query[:100], "per_page": 30, "safesearch": "true", "video_type": "film"})
+        "key": key, "q": query[:100], "per_page": 50, "safesearch": "true", "video_type": "film"})
     r.raise_for_status()
     hits = [h for h in r.json().get("hits", []) if str(h["id"]) not in used and h.get("duration", 0) >= 3]
-    if not hits and " " in query:  # loosen the query: keep the first two words
-        return pixabay(" ".join(query.split()[:2]), used)
-
-    def pick(h):
-        v = h["videos"]
-        best = v.get("large") if v.get("large", {}).get("url") else v.get("medium")
-        vertical = best["height"] > best["width"]
-        return (vertical, min(best["height"], 1920), -hits.index(h)), best
-
-    if not hits:
+    scored = [(_fits(h, query), h) for h in hits]
+    need = 2 if len([w for w in query.split() if w.lower() not in STOP]) >= 3 else 1
+    good = [(sc, h) for sc, h in scored if sc >= need] or [(sc, h) for sc, h in scored if sc >= 1]
+    if not good:
+        words = [w for w in query.split() if w.lower() not in STOP]
+        if len(words) > 1:  # loosen: drop the last word
+            return pixabay(" ".join(words[:-1]), used)
         return None
-    ranked = sorted(((pick(h), h) for h in hits[:12]), key=lambda x: x[0][0], reverse=True)
-    (_, best), h = ranked[0]
+
+    def rank(item):
+        sc, h = item
+        v = h["videos"]
+        best = v["large"] if v.get("large", {}).get("url") else v["medium"]
+        return (sc, best["height"] > best["width"], min(best["height"], 1920), -hits.index(h))
+
+    sc, h = max(good[:15], key=rank)
+    v = h["videos"]
+    best = v["large"] if v.get("large", {}).get("url") else v["medium"]
     used.add(str(h["id"]))
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f"px_{h['id']}.mp4")
@@ -63,7 +83,8 @@ def pixabay(query, used):
             with open(path, "wb") as f:
                 for chunk in d.iter_content(1 << 20):
                     f.write(chunk)
-    return {"path": path, "duration": h.get("duration", 0), "id": h["id"], "user": h.get("user", "")}
+    return {"path": path, "duration": h.get("duration", 0), "id": h["id"], "user": h.get("user", ""),
+            "tags": h.get("tags", "")}
 
 
 def clip_frames(clip, n, seed):
@@ -216,6 +237,11 @@ def cta_img():
     return img
 
 
+def qs_fallback(q):
+    """Calm, people-free fallback shots when nothing matches."""
+    return "sunrise window light"
+
+
 # ------------------------------------------------------------------ main
 def render(post, out_dir):
     os.makedirs(out_dir, exist_ok=True)
@@ -249,8 +275,10 @@ def render(post, out_dir):
     for s, e, q, k in shots:
         c = pixabay(q, used)
         clips.append(c)
+        if c is None and q != qs_fallback(q):
+            c = pixabay(qs_fallback(q), used)
         if c:
-            credits.append(f"{c['user']} (Pixabay #{c['id']})")
+            credits.append(f"{c['user']} (Pixabay #{c['id']}) [{q}] tags: {c['tags']}")
     # snap zoom on the first emphasis word of each line
     emph_times = []
     for p in plan:
