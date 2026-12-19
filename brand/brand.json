@@ -1,0 +1,19 @@
+{
+  "name": "EVENFORM",
+  "handle": "@even.form",
+  "colors": {
+    "bg": "#0B0B0B",
+    "text": "#F5F5F2",
+    "muted": "#8A8A85",
+    "sage": "#9DB49A",
+    "line": "#2A2A28"
+  },
+  "fonts": {
+    "black": "brand/fonts/Inter-Black.otf",
+    "bold": "brand/fonts/Inter-Bold.otf",
+    "semibold": "brand/fonts/Inter-SemiBold.otf",
+    "medium": "brand/fonts/Inter-Medium.otf",
+    "regular": "brand/fonts/Inter-Regular.otf"
+  },
+  "cta_keyword": "RESET"
+}

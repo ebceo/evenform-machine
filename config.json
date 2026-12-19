@@ -1,0 +1,17 @@
+{
+  "ig_user_id": "17841410635954658",
+  "ig_username": "even.form",
+  "graph_version": "v26.0",
+  "repo": "ebceo/evenform-machine",
+  "branch": "main",
+  "timezone": "Europe/Rome",
+  "posts_per_day": 1,
+  "review_batch": 3,
+  "min_score": 8,
+  "queue_low_threshold": 10,
+  "gemini_model": "gemini-flash-latest",
+  "notes": "Publishing times live in .github/workflows/publish.yml (cron is in UTC: 14:00 UTC = 15:00 Rome in winter).",
+  "voice": "en-US-ChristopherNeural",
+  "voice_rate": "-6%",
+  "voice_pitch": "-3Hz"
+}

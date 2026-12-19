@@ -1,0 +1,18 @@
+{
+  "id": "r001",
+  "type": "reel",
+  "pillar": "habits",
+  "title": "Two guys. Same goal. *Different January.*",
+  "hook": "Two guys want to get in shape before New Year",
+  "labels": ["Him", "Also him"],
+  "scenes": [
+    {"say": "Two guys want to get in shape before New Year.", "left": "stand", "right": "stand"},
+    {"say": "The first one scrolls fitness videos in bed until one in the morning.", "show": "11:47 PM", "left": "phone", "right": "sleep", "accent": "right"},
+    {"say": "The second one puts his phone in the kitchen and sleeps.", "show": "Phone away", "left": "tired", "right": "sleep", "accent": "right"},
+    {"say": "In the morning, the first one waits for motivation. The second one just walks for ten minutes.", "show": "7:00 AM", "left": "tired", "right": "walk", "accent": "right"},
+    {"say": "The first one plans a perfect diet. The second one cooks one simple meal at home.", "left": "phone", "right": "cook", "accent": "right"},
+    {"say": "Four weeks later, only one of them still has a routine. And it's not the one with the perfect plan.", "show": "4 weeks later", "left": "tired", "right": "run", "accent": "right"}
+  ],
+  "cta_say": "Small boring steps win. Comment RESET and I'll send you the free 7-day guide.",
+  "caption": "Same goal. Different evenings.\nYou don't need a perfect plan. You need a phone in the kitchen and 10 minutes of walking.\n\nComment RESET for the free 7-Day Reset Guide.\n\n#selfimprovement #healthyhabits #newyearnewme #productivity"
+}
