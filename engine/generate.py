@@ -45,7 +45,7 @@ def next_id(prefix):
 
 
 def example(kind):
-    for pid in queue_ids():
+    for pid in reversed(queue_ids()):  # newest example = current format
         if pid.startswith(kind[0]):
             with open(os.path.join(QUEUE_DIR, f"{pid}.json"), encoding="utf-8") as f:
                 return f.read()
@@ -87,6 +87,8 @@ Leave "id" as "" (it is filled in later)."""
     for p in posts[:count]:
         p["id"] = next_id("c" if kind == "carousel" else "r")
         p["type"] = kind
+        if kind == "reel":
+            p["format"] = "broll"
         p["source"] = "gemini"
         with open(os.path.join(QUEUE_DIR, f"{p['id']}.json"), "w", encoding="utf-8") as f:
             json.dump(p, f, indent=2, ensure_ascii=False)
