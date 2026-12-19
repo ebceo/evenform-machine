@@ -34,7 +34,9 @@ HEAD_BOTTOM = 470
 # ------------------------------------------------------------------ stock footage
 BLOCK_TAGS = {"woman", "women", "girl", "girls", "female", "lady", "model", "sexy", "bikini", "lingerie", "beauty",
               "fashion", "dance", "dancing", "party", "wine", "beer", "alcohol", "cocktail", "bar", "kiss", "couple",
-              "romance", "love", "fitness girl", "yoga", "swimsuit", "body", "skin", "makeup", "hair"}
+              "romance", "love", "fitness girl", "yoga", "swimsuit", "body", "skin", "makeup", "hair",
+              "prayer", "praying", "church", "altar", "cross", "jesus", "christian", "christmas", "buddha", "temple",
+              "worship", "religion", "spirituality", "idol", "statue", "pointing", "reaction", "surprise"}
 STOP = {"a", "an", "the", "in", "on", "at", "of", "with", "and", "to", "for", "your", "night", "morning"}
 
 
@@ -57,12 +59,12 @@ def pixabay(query, used):
     r.raise_for_status()
     hits = [h for h in r.json().get("hits", []) if str(h["id"]) not in used and h.get("duration", 0) >= 3]
     scored = [(_fits(h, query), h) for h in hits]
-    need = 2 if len([w for w in query.split() if w.lower() not in STOP]) >= 3 else 1
-    good = [(sc, h) for sc, h in scored if sc >= need] or [(sc, h) for sc, h in scored if sc >= 1]
+    words = [w for w in query.split() if w.lower() not in STOP]
+    need = min(2, len(words))
+    good = [(sc, h) for sc, h in scored if sc >= need]
     if not good:
-        words = [w for w in query.split() if w.lower() not in STOP]
-        if len(words) > 1:  # loosen: drop the last word
-            return pixabay(" ".join(words[:-1]), used)
+        if len(words) > 1:  # loosen: drop the first word (keep the noun, usually last)
+            return pixabay(" ".join(words[1:]), used)
         return None
 
     def rank(item):
