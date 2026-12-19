@@ -276,7 +276,7 @@ def logo_layer():
 
 def text_layer(scene, title=None, cta=False):
     """Opaque black band with the scene's big text, so it can pop in on its own."""
-    img = Image.new("RGB", (W, TEXT_H if not cta else 520), C["bg"])
+    img = Image.new("RGB", (W, TEXT_H if not cta else 590), C["bg"])
     d = ImageDraw.Draw(img)
     if cta:
         y = centered(d, "Want the *full 7-day* version?", font("black", 80), 40, 900, C["text"])
@@ -438,7 +438,7 @@ def render(post, out_dir):
             col = tuple(c * fade for c in col)
             scale = 600 if two else 700
             if cta:
-                scale = 380
+                scale = 340
             cr.save()
             cr.translate(0, (1 - enter) * 260)
             draw_figure(cr, name, local + (0.7 if side == "right" else 0), cx, scale, col)
