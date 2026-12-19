@@ -1,0 +1,20 @@
+{
+  "id": "r002",
+  "type": "reel",
+  "format": "broll",
+  "pillar": "evening",
+  "title": "Your mornings are decided at *9 PM*",
+  "hook": "You don't have a morning problem. You have a 9 PM problem.",
+  "lines": [
+    {"say": "You don't have a morning problem. You have a nine PM problem.", "broll": ["scrolling phone in bed at night", "smartphone screen dark room"], "emphasis": ["nine PM"]},
+    {"say": "Every scroll after nine steals the sleep your morning needs.", "broll": ["alarm clock night", "tired man bed"], "emphasis": ["steals"]},
+    {"say": "So tonight, try three things.", "broll": ["desk lamp night notebook"], "emphasis": ["three things"]},
+    {"say": "One. Your phone sleeps in the kitchen, not next to you.", "broll": ["smartphone kitchen counter", "kitchen at night"], "emphasis": ["kitchen"]},
+    {"say": "Two. Write tomorrow's three tasks before bed.", "broll": ["writing in notebook", "to do list"], "emphasis": ["three tasks"]},
+    {"say": "Three. Set up your first move. Clothes on the chair, water on the counter.", "broll": ["folded clothes", "glass of water kitchen"], "emphasis": ["first move"]},
+    {"say": "Try it for seven nights and watch what happens to your mornings.", "broll": ["sunrise window bedroom", "morning coffee sunlight"], "emphasis": ["seven nights"]}
+  ],
+  "cta_say": "Want the full seven-day reset? Comment RESET and I'll send it to you, free.",
+  "cta_broll": ["sunrise city morning"],
+  "caption": "You don't have a morning problem. You have a 9 PM problem.\n\nTonight:\n1. Phone sleeps in the kitchen\n2. Write tomorrow's 3 tasks\n3. Set up your first move\n\nComment RESET for the free 7-Day Reset Guide.\n\n#eveningroutine #selfimprovement #productivity #healthyhabits"
+}

@@ -1,22 +1,18 @@
-# Reel format (faceless comparison stories)
+# Reel format: faceless B-roll story (default)
 
-Style: white faceless figures on black, a calm deep narrator, word-by-word subtitles. 25–40 seconds.
-Story shape: "Two people want the same thing. One does X, the other does Y." Show the small daily choices, then the result, then the lesson.
+Real colour stock clips that show exactly what is being said, a calm deep narrator, big animated captions. 25–40 seconds.
 
-JSON keys:
-- title: on-screen hook for the first seconds, max 9 words. May use *sage* words.
-- hook: same idea as the title (used for stats).
-- labels: two short names shown above the figures, e.g. ["Him", "Also him"], ["Day 1", "Day 30"], ["A", "B"].
-- scenes: 5–7 scenes, each:
-  - say: what the narrator says, 1–2 short sentences, 6–22 words. Plain spoken English.
-  - show: optional short on-screen text (max 6 words), shown above the figures.
-  - left / right: pose of each figure. Use only: stand, phone, walk, run, sleep, lift, cook, read, cheer, tired, write, water.
-    Omit "right" for a single centered figure.
-  - accent: "left" or "right" to draw that figure in sage (the one doing it right). Optional.
-- cta_say: last narration, always ends with: "Comment RESET and I'll send you the free 7-day guide."
-- caption: 2–4 short lines, then "Comment RESET for the free 7-Day Reset Guide.", then 3–5 hashtags.
+JSON keys (match the example exactly; "format" is always "broll"):
+- title: on-screen headline that stays at the top the whole video, max 8 words, 1–2 words in *sage*.
+- hook: the first spoken line (used for stats).
+- lines: 6–8 lines, each:
+  - say: 6–16 words, plain spoken English, one idea. The first line is the hook: a surprising, specific claim or a "you" statement.
+  - broll: 1–2 Pixabay video search queries (2–5 words each) that LITERALLY show the line: objects, hands, food, rooms, nature, city, sunrise.
+    Prefer objects and scenery over people. Never queries that could return revealing clothing, gym women, alcohol, parties or dating.
+  - emphasis: 1–2 words from "say" that carry the point (shown bigger, in sage, with a zoom).
+- cta_say: always ends with "Comment RESET and I'll send it to you, free."
+- cta_broll: 1 calm query (sunrise, coffee, window light).
+- caption: hook line, blank line, the steps as a short list, "Comment RESET for the free 7-Day Reset Guide.", 3–5 hashtags.
 
-First scene: the setup in one line ("Two guys want to get in shape before New Year.").
-Middle: the specific choices, side by side, one per scene.
-Second to last: the result after weeks, honest (no exact kilos, no promises).
-Same hard rules as carousels: no invented numbers, no medical claims, nothing haram, no "best/proven".
+Structure that works: hook (problem, reframed) → why it matters (1 line) → "try this" → 3 numbered concrete steps → what changes if they do it (honest, no promises) → CTA.
+Same hard rules as carousels: no invented numbers or studies, no medical or weight claims, nothing haram, no "best/proven".

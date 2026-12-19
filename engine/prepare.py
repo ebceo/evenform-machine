@@ -15,6 +15,9 @@ from sync import sync
 def render(post):
     out = os.path.join(MEDIA_DIR, post["id"])
     if post["type"] == "reel":
+        if post.get("format") == "broll":
+            from render_broll import render as render_broll
+            return render_broll(post, out)
         from render_reel import render as render_reel
         return render_reel(post, out)
     return render_carousel(post, out)

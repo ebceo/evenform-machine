@@ -2,3 +2,5 @@ requests
 pillow
 edge-tts
 cairocffi
+numpy
+opencv-python-headless
