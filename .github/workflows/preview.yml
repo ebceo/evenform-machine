@@ -6,7 +6,7 @@ on:
         description: "Post ids to render, space separated"
         default: "r001"
 permissions:
-  contents: read
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -19,7 +19,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: (which ffmpeg && ldconfig -p | grep -q libcairo.so.2) || (sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2)
       - run: python engine/preview.py ${{ github.event.inputs.ids }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preview
-          path: preview/
+      - name: Push renders to the "preview" branch (never published)
+        run: |
+          cd preview
+          git init -q -b preview
+          git config user.name "evenform-machine"
+          git config user.email "machine@users.noreply.github.com"
+          git add -A && git commit -qm "preview $(date -u +%F' '%H:%M)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
