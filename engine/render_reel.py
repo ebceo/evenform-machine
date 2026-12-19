@@ -22,8 +22,9 @@ from common import CFG  # noqa: E402
 from render_carousel import BRAND, C, font, wrap  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-BASE_Y = 1270          # ground line of the figures
-SUB_Y, SUB_H = 1380, 280
+BASE_Y = 1300          # ground line of the figures
+SUB_Y, SUB_H = 1400, 280
+TEXT_Y, TEXT_H = 200, 360   # band for the title / on-screen text (animated separately)
 SR = 48000
 
 
@@ -152,7 +153,7 @@ def pose(name, t):
     elif name == "sleep":
         z = 0.004 * math.sin(2 * math.pi * t / 3)
         st = pose("stand", 0)[0]
-        P = {k: (-(y + 0.45) * 0.95, -0.17 - x * 0.6 - z) for k, (x, y) in st.items()}
+        P = {k: (-(y + 0.45) * 0.8, -0.18 - x * 0.55 - z) for k, (x, y) in st.items()}
         P["head"] = (P["head"][0], -0.2)
         props.append(("bed", None))
     return P, props
@@ -170,10 +171,10 @@ def draw_figure(cr, name, t, cx, scale, color):
     for kind, at in props:  # furniture behind the figure
         cr.set_line_width(0.035 * scale)
         if kind == "bed":
-            cr.rectangle(cx - 0.52 * scale, BASE_Y - 0.13 * scale, 1.04 * scale, 0.07 * scale)
+            cr.rectangle(cx - 0.44 * scale, BASE_Y - 0.13 * scale, 0.88 * scale, 0.07 * scale)
             cr.fill()
-            cr.move_to(cx - 0.5 * scale, BASE_Y - 0.06 * scale); cr.line_to(cx - 0.5 * scale, BASE_Y)
-            cr.move_to(cx + 0.5 * scale, BASE_Y - 0.06 * scale); cr.line_to(cx + 0.5 * scale, BASE_Y)
+            cr.move_to(cx - 0.42 * scale, BASE_Y - 0.06 * scale); cr.line_to(cx - 0.42 * scale, BASE_Y)
+            cr.move_to(cx + 0.42 * scale, BASE_Y - 0.06 * scale); cr.line_to(cx + 0.42 * scale, BASE_Y)
             cr.stroke()
         elif kind == "desk":
             cr.move_to(*pt((0.2, -0.4))); cr.line_to(*pt((0.55, -0.4)))
@@ -184,16 +185,16 @@ def draw_figure(cr, name, t, cx, scale, color):
             cr.move_to(*pt((-0.1, -0.3))); cr.line_to(*pt((-0.1, -0.62)))
             cr.move_to(*pt((-0.08, -0.3))); cr.line_to(*pt((-0.08, 0)))
             cr.stroke()
-    limb = 0.072 * scale
+    limb = 0.088 * scale
     cr.set_line_width(limb)
     for a, b, c in (("hip", "kL", "fL"), ("hip", "kR", "fR"), ("neck", "eL", "hL"), ("neck", "eR", "hR")):
         cr.move_to(*pt(P[a])); cr.line_to(*pt(P[b])); cr.line_to(*pt(P[c]))
         cr.stroke()
-    cr.set_line_width(0.115 * scale)
+    cr.set_line_width(0.15 * scale)
     cr.move_to(*pt(P["neck"])); cr.line_to(*pt(P["hip"]))
     cr.stroke()
     hx, hy = pt(P["head"])
-    cr.arc(hx, hy, 0.085 * scale, 0, 2 * math.pi)
+    cr.arc(hx, hy, 0.1 * scale, 0, 2 * math.pi)
     cr.fill()
     for kind, at in props:  # hand-held props in front
         if at is None:
@@ -247,31 +248,50 @@ def centered(d, text, fnt, y, max_w, color, gap=1.12):
     return y
 
 
-def scene_bg(scene, labels, title=None, cta=False):
+def scene_bg(scene, labels, cta=False):
     img = Image.new("RGB", (W, H), C["bg"])
+    d = ImageDraw.Draw(img)
+    if not cta and scene.get("right") and labels:
+        mf = font("semibold", 42)
+        for cx, lab in ((290, labels[0]), (790, labels[1])):
+            d.text((cx - d.textlength(lab, font=mf) / 2, 600), lab, font=mf, fill=C["muted"])
+        d.line([(540, 660), (540, BASE_Y)], fill=C["line"], width=3)
+    return img
+
+
+def logo_layer():
+    img = Image.new("RGB", (W, 80), C["bg"])
     d = ImageDraw.Draw(img)
     lf = font("black", 34)
     tw = d.textlength("EVENFORM", font=lf) + d.textlength(".", font=lf)
-    d.text(((W - tw) / 2, 150), "EVENFORM", font=lf, fill=C["text"])
-    d.text(((W - tw) / 2 + d.textlength("EVENFORM", font=lf), 150), ".", font=lf, fill=C["sage"])
+    d.text(((W - tw) / 2, 20), "EVENFORM", font=lf, fill=C["text"])
+    d.text(((W - tw) / 2 + d.textlength("EVENFORM", font=lf), 20), ".", font=lf, fill=C["sage"])
+    return img
+
+
+def text_layer(scene, title=None, cta=False):
+    """Opaque black band with the scene's big text, so it can pop in on its own."""
+    img = Image.new("RGB", (W, TEXT_H if not cta else 700), C["bg"])
+    d = ImageDraw.Draw(img)
     if cta:
-        y = centered(d, "Want the *full 7-day* version?", font("black", 78), 330, 900, C["text"])
+        y = centered(d, "Want the *full 7-day* version?", font("black", 80), 40, 900, C["text"])
         kw = f"Comment  {BRAND['cta_keyword']}"
-        kf = font("black", 64)
+        kf = font("black", 68)
         kw_w = d.textlength(kw, font=kf)
-        bx = (W - kw_w - 100) / 2
-        d.rounded_rectangle([bx, y + 50, bx + kw_w + 100, y + 190], radius=26, fill=C["sage"])
-        d.text((bx + 50, y + 82), kw, font=kf, fill=C["bg"])
+        bx = (W - kw_w - 110) / 2
+        d.rounded_rectangle([bx, y + 50, bx + kw_w + 110, y + 200], radius=28, fill=C["sage"])
+        d.text((bx + 55, y + 86), kw, font=kf, fill=C["bg"])
+        d.text(((W - d.textlength("Free guide, straight to your DMs", font=font("medium", 38))) / 2, y + 240),
+               "Free guide, straight to your DMs", font=font("medium", 38), fill=C["muted"])
         return img
-    if title:
-        centered(d, title, font("black", 86), 330, 920, C["text"], 1.08)
-    elif scene.get("show"):
-        centered(d, scene["show"], font("bold", 70), 420, 920, C["text"])
-    if scene.get("right") and labels:
-        mf = font("semibold", 40)
-        for cx, lab in ((290, labels[0]), (790, labels[1])):
-            d.text((cx - d.textlength(lab, font=mf) / 2, 700), lab, font=mf, fill=C["muted"])
-        d.line([(540, 760), (540, BASE_Y)], fill=C["line"], width=3)
+    text = title or scene.get("show")
+    if not text:
+        return None
+    f = font("black", 88) if title else font("black", 84)
+    asc, desc = f.getmetrics()
+    n = len(wrap(d, text, f, 940))
+    top = max(10, (TEXT_H - n * int((asc + desc) * 1.08)) // 2)
+    centered(d, text, f, top, 940, C["text"], 1.08)
     return img
 
 
@@ -298,74 +318,155 @@ def subtitle(words, i):
     return img
 
 
+
+# ------------------------------------------------------------------ sound effects (no music)
+def _whoosh(dur=0.28, vol=0.10):
+    import random
+    rnd = random.Random(7)
+    n = int(SR * dur)
+    out, lp = [], 0.0
+    for i in range(n):
+        x = i / n
+        env = math.sin(math.pi * x) ** 2
+        a = 0.04 + 0.5 * x  # filter opens up = rising swish
+        lp += a * (rnd.uniform(-1, 1) - lp)
+        out.append(int(32767 * vol * env * lp * 2.2))
+    return out
+
+
+def _pop(dur=0.07, vol=0.12):
+    n = int(SR * dur)
+    return [int(32767 * vol * math.exp(-i / (n / 5)) * math.sin(2 * math.pi * (520 - 260 * i / n) * i / SR))
+            for i in range(n)]
+
+
+def mix(pcm, at, clip):
+    from array import array
+    a = array("h", bytes(pcm))
+    o = int(at * SR)
+    for i, v in enumerate(clip):
+        j = o + i
+        if 0 <= j < len(a):
+            a[j] = max(-32768, min(32767, a[j] + v))
+    return bytearray(a.tobytes())
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
 # ------------------------------------------------------------------ main render
 def render(post, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     tmp = tempfile.mkdtemp()
     scenes = list(post["scenes"]) + [{"say": post["cta_say"], "cta": True, "left": "cheer", "accent": "left"}]
-    pad = int(0.25 * SR)
+    pad = int(0.18 * SR)
     pcm_all = bytearray()
     timeline = []  # (start, end, scene, words with absolute times)
     t0 = 0.0
     for i, sc in enumerate(scenes):
         pcm, words = speak(sc["say"], tmp, i)
-        dur = len(pcm) / 2 / SR + pad / SR
-        pcm_all += pcm + b"\x00\x00" * pad
-        timeline.append((t0, t0 + dur, sc, [(t0 + a, t0 + b, w) for a, b, w in words]))
+        lead = 0.12  # tiny breath so the cut lands before the voice
+        dur = lead + len(pcm) / 2 / SR + pad / SR
+        pcm_all += b"\x00\x00" * int(lead * SR) + pcm + b"\x00\x00" * pad
+        timeline.append((t0, t0 + dur, sc, [(t0 + lead + a, t0 + lead + b, w) for a, b, w in words]))
         t0 += dur
-    total = t0 + 0.6
-    pcm_all += b"\x00\x00" * int(0.6 * SR)
-    audio = os.path.join(tmp, "voice.wav")
-    with wave.open(audio, "wb") as w:
+    total = t0 + 0.8
+    pcm_all += b"\x00\x00" * int(0.8 * SR)
+    if CFG.get("sfx", True):
+        for k, (st, _, sc, _) in enumerate(timeline):
+            if k > 0:
+                pcm_all = mix(pcm_all, max(0, st - 0.12), _whoosh())
+            if sc.get("show") or sc.get("cta") or k == 0:
+                pcm_all = mix(pcm_all, st + 0.1, _pop())
+    raw = os.path.join(tmp, "voice_raw.wav")
+    with wave.open(raw, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(bytes(pcm_all))
+    audio = os.path.join(tmp, "voice.wav")
+    # Instagram-friendly loudness
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+                    "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), audio], check=True)
 
     labels = post.get("labels") or ["A", "B"]
     white, sage = hexrgb(C["text"]), hexrgb(C["sage"])
-    bgs, subs = {}, {}
+    bgs, texts, subs = {}, {}, {}
     out = os.path.join(out_dir, "reel.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", audio,
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-shortest",
                            "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     cr = cairo.Context(surf)
     cover_done = False
+    logo = to_surface(logo_layer())
     for n in range(int(total * FPS)):
         t = n / FPS
         k = next((j for j, s in enumerate(timeline) if s[0] <= t < s[1]), len(timeline) - 1)
         start, end, sc, words = timeline[k]
+        local, dur = t - start, end - start
+        cta = sc.get("cta", False)
         if k not in bgs:
-            bgs[k] = to_surface(scene_bg(sc, labels, title=post.get("title") if k == 0 else None,
-                                         cta=sc.get("cta", False)))
-        cr.set_source_surface(bgs[k][0], 0, 0)
+            bgs[k] = to_surface(scene_bg(sc, labels, cta=cta))
+            tl = text_layer(sc, title=post.get("title") if k == 0 else None, cta=cta)
+            texts[k] = to_surface(tl) if tl else None
+        cr.set_source_rgb(*hexrgb(C["bg"]))
         cr.paint()
-        local = t - start
-        fade = min(1.0, local / 0.25)
+        # camera: whip-in from the right on each cut, then a slow push-in
+        slide = 0 if k == 0 else (1 - ease(local / 0.22)) * W * 0.3
+        zoom = 1 + 0.045 * min(1.0, local / max(dur, 0.1))
+        cr.save()
+        cr.translate(W / 2 + slide, H / 2 + 100)
+        cr.scale(zoom, zoom)
+        cr.translate(-W / 2, -H / 2 - 100)
+        pat = cairo.SurfacePattern(bgs[k][0]); pat.set_filter(cairo.FILTER_BILINEAR)
+        cr.set_source(pat)
+        cr.paint()
         two = bool(sc.get("right"))
+        enter = ease(local / 0.4) if k == 0 else 1.0
         for side, cx in (("left", 290 if two else 540), ("right", 790)):
             name = sc.get(side)
             if not name or (side == "right" and not two):
                 continue
             col = sage if sc.get("accent") == side else white
+            fade = min(1.0, local / 0.2) if k else enter
             col = tuple(c * fade for c in col)
-            sc_scale = 440 if two else 520
-            if sc.get("cta"):
-                sc_scale = 360
-            draw_figure(cr, name, local + (0.7 if side == "right" else 0), cx, sc_scale, col)
+            scale = 600 if two else 700
+            if cta:
+                scale = 420
+            cr.save()
+            cr.translate(0, (1 - enter) * 260)
+            draw_figure(cr, name, local + (0.7 if side == "right" else 0), cx, scale, col)
+            cr.restore()
+        cr.restore()
+        cr.set_source_surface(logo[0], 0, 90)  # logo stays still while the camera moves
+        cr.paint()
+        if texts.get(k):  # text pops in: small scale-up + fade
+            p = ease((local - 0.08) / 0.25)
+            if p > 0:
+                ts, th = texts[k][0], texts[k][0].get_height()
+                ty = TEXT_Y if not cta else 300
+                sc_ = 0.86 + 0.14 * p
+                cr.save()
+                cr.translate(W / 2, ty + th / 2)
+                cr.scale(sc_, sc_)
+                cr.translate(-W / 2, -th / 2)
+                cr.set_source_surface(ts, 0, 0)
+                cr.paint_with_alpha(p)
+                cr.restore()
         wi = next((j for j, w in enumerate(words) if w[0] <= t < w[1] + 0.15), None)
         if wi is None and words and t >= words[0][0]:
             wi = max(j for j, w in enumerate(words) if w[0] <= t)
         key = (k, wi)
         if key not in subs:
             subs = {kk: v for kk, v in subs.items() if kk[0] == k}  # keep cache small
-            subs[key] = to_surface(subtitle([w for w in words], wi) if words else subtitle([], None))
+            subs[key] = to_surface(subtitle(words, wi) if words else subtitle([], None))
         cr.set_source_surface(subs[key][0], 0, SUB_Y)
         cr.paint()
         surf.flush()
         frame = bytes(surf.get_data())
         ff.stdin.write(frame)
-        if not cover_done and k == 0 and t >= 0.6:
+        if not cover_done and k == 0 and t >= 0.9:
             Image.frombuffer("RGBA", (W, H), frame, "raw", "BGRA", 0, 1).convert("RGB").save(
                 os.path.join(out_dir, "cover.jpg"), "JPEG", quality=92)
             cover_done = True
