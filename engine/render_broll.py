@@ -239,9 +239,7 @@ def cta_img():
     return img
 
 
-def qs_fallback(q):
-    """Calm, people-free fallback shots when nothing matches."""
-    return "sunrise window light"
+FALLBACKS = ["sunrise window light", "coffee cup steam", "morning light curtain", "city sunrise"]
 
 
 # ------------------------------------------------------------------ main
@@ -276,9 +274,13 @@ def render(post, out_dir):
     clips = []
     for s, e, q, k in shots:
         c = pixabay(q, used)
+        for fb in ([] if c else FALLBACKS):  # never a blank shot
+            c = pixabay(fb, used)
+            if c:
+                break
+        if c is None and clips and not os.environ.get("REEL_FAKE_BROLL"):
+            c = next((x for x in reversed(clips) if x), None)
         clips.append(c)
-        if c is None and q != qs_fallback(q):
-            c = pixabay(qs_fallback(q), used)
         if c:
             credits.append(f"{c['user']} (Pixabay #{c['id']}) [{q}] tags: {c['tags']}")
     # snap zoom on the first emphasis word of each line
