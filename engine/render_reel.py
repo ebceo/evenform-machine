@@ -50,6 +50,19 @@ async def _tts(text, path):
 
 
 def speak(text, tmp, idx):
+    """Voice each sentence on its own (the TTS leaves ~1s between sentences) and join with a short gap."""
+    parts = [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x]
+    gap = b"\x00\x00" * int(0.22 * SR)
+    pcm, words = b"", []
+    for j, sentence in enumerate(parts):
+        p, w = _speak_one(sentence, tmp, f"{idx}_{j}")
+        off = len(pcm) / 2 / SR
+        words += [(a + off, b + off, x) for a, b, x in w]
+        pcm += p + (gap if j < len(parts) - 1 else b"")
+    return pcm, words
+
+
+def _speak_one(text, tmp, idx):
     """Return (mono 48k PCM bytes, [(start, end, word)])."""
     wav = os.path.join(tmp, f"s{idx}.wav")
     if os.environ.get("REEL_FAKE_TTS"):
@@ -376,8 +389,8 @@ def render(post, out_dir):
         pcm_all += b"\x00\x00" * int(lead * SR) + pcm + b"\x00\x00" * pad
         timeline.append((t0, t0 + dur, sc, [(t0 + lead + a, t0 + lead + b, w) for a, b, w in words]))
         t0 += dur
-    total = t0 + 0.8
-    pcm_all += b"\x00\x00" * int(0.8 * SR)
+    total = t0 + 0.5
+    pcm_all += b"\x00\x00" * int(0.5 * SR)
     if CFG.get("sfx", True):
         for k, (st, _, sc, _) in enumerate(timeline):
             if k > 0:
