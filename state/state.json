@@ -1,5 +1,24 @@
 {
   "tg_offset": 717686379,
   "tg_chat_id": 8935022057,
-  "posts": {}
+  "posts": {
+    "c001": {
+      "status": "pending",
+      "type": "carousel",
+      "score": 8,
+      "sent_at": "2026-12-20T07:40:11.883231"
+    },
+    "r002": {
+      "status": "pending",
+      "type": "reel",
+      "score": 8,
+      "sent_at": "2026-12-20T07:42:17.747201"
+    },
+    "c002": {
+      "status": "pending",
+      "type": "carousel",
+      "score": 9,
+      "sent_at": "2026-12-20T07:42:55.989780"
+    }
+  }
 }
