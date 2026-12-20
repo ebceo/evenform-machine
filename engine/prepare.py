@@ -15,6 +15,8 @@ from sync import sync
 def render(post):
     out = os.path.join(MEDIA_DIR, post["id"])
     if post["type"] == "reel":
+        if post.get("format") == "ready":  # finished video sent on Telegram
+            return [os.path.join(out, "reel.mp4")]
         if post.get("format") == "broll":
             from render_broll import render as render_broll
             return render_broll(post, out)

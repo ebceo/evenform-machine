@@ -6,7 +6,7 @@ Gira da solo su GitHub Actions (anche a PC spento), senza Claude a pagamento.
 ## Cosa succede ogni giorno (orari italiani, inverno)
 - **08:00 – prepare**: prende i prossimi post dalla coda (`content/queue`), li disegna (caroselli + Reel con voce),
   li fa votare da Gemini e te li manda su Telegram con ✅ / ❌. Se la coda scende sotto 10 post, ne scrive di nuovi con Gemini.
-- **ogni 30 min – sync**: legge i tuoi ✅/❌ e i messaggi di feedback.
+- **ogni 15 min – sync**: legge i tuoi ✅/❌ e i messaggi di feedback.
 - **15:00 – publish**: pubblica il post approvato più vecchio su Instagram e ti manda il link.
 - **23:30 – stats**: salva views, salvataggi, condivisioni in `state/stats.csv` e ti manda il report.
   Il generatore usa questi dati per rifare i formati che funzionano.
@@ -14,6 +14,7 @@ Gira da solo su GitHub Actions (anche a PC spento), senza Claude a pagamento.
 ## Telegram
 - ✅ Approva / ❌ Scarta sotto ogni post. Dopo uno ❌ puoi scrivere il motivo: viene usato per i post successivi.
 - `/status` → quanti post in attesa, approvati, pubblicati.
+- **Video già pronto (vidIQ o altro)**: manda al bot il link `.mp4` e sotto la caption (oppure il file video fino a 20 MB con la caption). Al giro di sync successivo (ogni 15 min) il bot te lo rimanda con ✅ / ❌; dopo ✅ esce all'orario di pubblicazione. Senza caption usa quella standard con RESET.
 
 ## Comandi a mano
 GitHub → tab **Actions** → scegli il workflow → **Run workflow**:

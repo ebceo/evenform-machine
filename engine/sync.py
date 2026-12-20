@@ -1,6 +1,7 @@
 """Read Telegram: ✅/❌ button presses, feedback text and simple commands.
 
 Commands: /status  (what's waiting, approved, published)
+A message with a .mp4 link (or a video file) becomes a post to approve: see ready.py.
 Any plain text you send after pressing ❌ is saved as feedback for the generator.
 """
 import datetime as dt
@@ -41,6 +42,13 @@ def sync(state):
         msg = upd.get("message") or {}
         if msg.get("chat", {}).get("id") != chat:
             continue  # ignore anyone else who finds the bot
+        try:
+            from ready import ingest
+            if ingest(state, msg):
+                continue  # a finished video: sent back for ✅/❌, not saved as feedback
+        except Exception as e:
+            tg_send(state, f"⚠️ Video non elaborato: {str(e)[:200]}")
+            continue
         text = (msg.get("text") or "").strip()
         if text == "/status":
             counts = {}
