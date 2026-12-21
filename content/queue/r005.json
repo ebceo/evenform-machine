@@ -1,0 +1,86 @@
+{
+  "id": "r005",
+  "type": "reel",
+  "format": "broll",
+  "pillar": "food & cooking simply",
+  "title": "Healthy eating is just *simple ingredients*",
+  "hook": "You do not need a complicated meal plan to eat well.",
+  "lines": [
+    {
+      "say": "You do not need a complicated meal plan to eat well.",
+      "broll": [
+        "fresh vegetables wooden table",
+        "kitchen counter vegetables"
+      ],
+      "emphasis": [
+        "eat well"
+      ]
+    },
+    {
+      "say": "Trying to cook complex meals every day usually leads to ordering takeout.",
+      "broll": [
+        "empty kitchen pan",
+        "closed cookbook kitchen"
+      ],
+      "emphasis": [
+        "ordering takeout"
+      ]
+    },
+    {
+      "say": "Keep your kitchen routine grounded with three simple rules.",
+      "broll": [
+        "wooden cutting board knife",
+        "glass of water kitchen"
+      ],
+      "emphasis": [
+        "three simple rules"
+      ]
+    },
+    {
+      "say": "One. Pick a single protein and two vegetables for your main meal.",
+      "broll": [
+        "green vegetables plate",
+        "olive oil bottle wooden table"
+      ],
+      "emphasis": [
+        "single protein"
+      ]
+    },
+    {
+      "say": "Two. Cook double portions so tomorrow's lunch is already finished.",
+      "broll": [
+        "glass food container lid",
+        "meal prep containers kitchen"
+      ],
+      "emphasis": [
+        "double portions"
+      ]
+    },
+    {
+      "say": "Three. Keep pantry staples like olive oil and salt ready for quick flavor.",
+      "broll": [
+        "ceramic bowl salt",
+        "herb leaves wooden board"
+      ],
+      "emphasis": [
+        "pantry staples"
+      ]
+    },
+    {
+      "say": "Eat simply and notice how much easier your routine becomes.",
+      "broll": [
+        "morning sunlight kitchen",
+        "clean kitchen counter"
+      ],
+      "emphasis": [
+        "eat simply"
+      ]
+    }
+  ],
+  "cta_say": "Want the full seven-day reset? Comment RESET and I'll send it to you, free.",
+  "cta_broll": [
+    "sunlight on kitchen table"
+  ],
+  "caption": "You do not need a complicated meal plan to eat well.\n\nKeep your meals simple:\n1. Pick one protein and two vegetables\n2. Cook double portions for later\n3. Keep basic staples ready\n\nComment RESET for the free 7-Day Reset Guide.\n\n#cleaneating #healthyhabits #nutrition #simplecooking",
+  "source": "gemini"
+}

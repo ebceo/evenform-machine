@@ -19,6 +19,12 @@
       "type": "carousel",
       "score": 9,
       "sent_at": "2026-12-20T07:42:55.989780"
+    },
+    "r003": {
+      "status": "pending",
+      "type": "reel",
+      "score": null,
+      "sent_at": "2026-12-21T08:17:04.201076"
     }
   }
 }
