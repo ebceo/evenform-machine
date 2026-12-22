@@ -1,5 +1,5 @@
 {
-  "publish_enabled": false,
+  "publish_enabled": true,
   "publish_time": "18:30",
   "timezone": "Europe/Rome",
   "graph_version": "v26.0",
