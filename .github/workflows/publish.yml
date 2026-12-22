@@ -1,37 +1,20 @@
 name: publish
+# Starts early and waits, because GitHub often starts scheduled jobs late.
+# Cron is UTC: 18:30 in Rome is 17:30 UTC in winter and 16:30 UTC in summer.
 on:
   schedule:
-    - cron: "0 14 * * *"
-  workflow_dispatch:
+    - cron: "11 15 * * *"
+    - cron: "41 15 * * *"
 permissions:
   contents: write
-concurrency:
-  group: machine
-  cancel-in-progress: false
 jobs:
-  run:
+  wait:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-
-      - run: python engine/publish.py
-      - name: Save state
-        if: always()
-        run: |
-          git config user.name "evenform-machine"
-          git config user.email "machine@users.noreply.github.com"
-          git add -A state media content
-          git diff --cached --quiet && exit 0
-          git commit -m "publish: $(date -u +%F' '%H:%M)"
-          git pull --rebase origin main
-          git push
+      - run: pip install -q -r requirements.txt && python engine/wait_until.py
+  publish:
+    needs: wait
+    uses: ./.github/workflows/tick.yml
+    secrets: inherit

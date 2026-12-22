@@ -1,6 +1,1 @@
-requests
-pillow
-edge-tts
-cairocffi
-numpy
-opencv-python-headless
+requests>=2.31

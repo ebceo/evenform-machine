@@ -1,0 +1,91 @@
+"""Official Instagram API: publish a reel, and check the setup without posting."""
+import os
+import time
+
+import requests
+
+from common import CFG, clean, env, signed_asset_url
+
+
+def token_kind():
+    """Instagram Login tokens start with IG; Facebook Login tokens start with EAA."""
+    return "instagram" if env("IG_ACCESS_TOKEN").startswith("IG") else "facebook"
+
+
+def api(method, path, **params):
+    host = "graph.instagram.com" if token_kind() == "instagram" else "graph.facebook.com"
+    params["access_token"] = env("IG_ACCESS_TOKEN")
+    where = {"params": params} if method == "GET" else {"data": params}
+    r = requests.request(method, f"https://{host}/{CFG['graph_version']}/{path}", timeout=90, **where)
+    try:
+        data = r.json()
+    except ValueError:
+        raise RuntimeError(f"Instagram answered {r.status_code} without JSON")
+    if "error" in data:
+        e = data["error"]
+        raise RuntimeError(clean(f"Instagram error {e.get('code')}/{e.get('error_subcode')}: "
+                                 f"{e.get('error_user_msg') or e.get('message')}"))
+    return data
+
+
+def _resumable(path, caption):
+    box = api("POST", f"{env('IG_USER_ID')}/media", media_type="REELS", upload_type="resumable",
+              caption=caption, share_to_feed="true")
+    url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{box['id']}"
+    with open(path, "rb") as f:
+        r = requests.post(url, data=f, timeout=600, headers={
+            "Authorization": f"OAuth {env('IG_ACCESS_TOKEN')}", "offset": "0",
+            "file_size": str(os.path.getsize(path))})
+    if r.status_code >= 300 or not r.json().get("success", True):
+        raise RuntimeError(f"upload refused: {r.status_code} {clean(r.text)}")
+    return box["id"]
+
+
+def _from_link(asset, caption):
+    return api("POST", f"{env('IG_USER_ID')}/media", media_type="REELS", video_url=signed_asset_url(asset),
+               caption=caption, share_to_feed="true")["id"]
+
+
+def status(container):
+    return api("GET", container, fields="status_code").get("status_code")
+
+
+def wait(container, tries=40, delay=15):
+    code = None
+    for _ in range(tries):
+        code = status(container)
+        if code in ("FINISHED", "PUBLISHED"):
+            return code
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the video ({code})")
+        time.sleep(delay)
+    raise RuntimeError(f"Instagram is still processing the video ({code})")
+
+
+def prepare(path, asset, caption):
+    """Upload the reel and wait until it is ready. Posts nothing. Returns (container id, method used)."""
+    try:
+        box = _resumable(path, caption)
+        wait(box)
+        return box, "resumable"
+    except Exception as e:
+        print(f"Resumable upload did not work ({clean(e)}); using a temporary private link")
+    box = _from_link(asset, caption)
+    wait(box)
+    return box, "temporary link"
+
+
+def publish(container):
+    return api("POST", f"{env('IG_USER_ID')}/media_publish", creation_id=container)["id"]
+
+
+def permalink(media_id):
+    return api("GET", media_id, fields="permalink").get("permalink", "")
+
+
+def find_published(caption):
+    """After a crash: the recent post with this caption, if there is one."""
+    for m in api("GET", f"{env('IG_USER_ID')}/media", fields="id,permalink,caption", limit=10).get("data", []):
+        if (m.get("caption") or "").strip() == caption.strip():
+            return m.get("permalink", "")
+    return ""

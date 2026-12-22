@@ -1,161 +1,142 @@
-"""Shared helpers: config, state, Telegram, Instagram Graph API, Gemini."""
+"""Shared helpers: config, state, secrets, GitHub draft release, git.
+
+This repo and its Actions logs are PUBLIC. Secrets come only from environment
+variables, and every error text goes through clean() before it is printed,
+sent or saved.
+"""
+import datetime as dt
 import json
 import os
-import time
+import re
+import subprocess
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATE_PATH = os.path.join(ROOT, "state", "state.json")
-QUEUE_DIR = os.path.join(ROOT, "content", "queue")
-MEDIA_DIR = os.path.join(ROOT, "media")
+ROOT = Path(__file__).resolve().parent.parent
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+STATE = ROOT / "state" / "pipeline.json"
+INBOX = ROOT / "inbox"
+POSTED = ROOT / "posted.md"
+REPO = os.environ.get("GITHUB_REPOSITORY", "ebceo/evenform-machine")
+TZ = ZoneInfo(CFG["timezone"])
+SECRETS = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "IG_USER_ID", "IG_ACCESS_TOKEN",
+           "GITHUB_TOKEN", "GH_TOKEN", "SECRETS_PAT")
 
-with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
-    CFG = json.load(_f)
+
+def env(name, required=True):
+    value = os.environ.get(name, "").strip()
+    if required and not value:
+        raise SystemExit(f"Missing secret: {name} (GitHub > Settings > Secrets and variables > Actions)")
+    return value
 
 
-def env(name):
-    val = os.environ.get(name, "").strip()
-    if not val:
-        raise SystemExit(f"Missing secret/env var: {name}")
-    return val
+def clean(text):
+    """Remove secret values and URL query strings (tokens, signed links)."""
+    text = str(text)
+    for name in SECRETS:
+        value = os.environ.get(name, "").strip()
+        if value:
+            text = text.replace(value, "***")
+    text = re.sub(r"\?[^\s'\"]+", "?...", text)
+    return re.sub(r"\b(IG|EAA)[A-Za-z0-9_-]{30,}", "***", text)[:500]
+
+
+def now():
+    return dt.datetime.now(TZ)
 
 
 # ---------------------------------------------------------------- state
 def load_state():
-    if os.path.exists(STATE_PATH):
-        with open(STATE_PATH, encoding="utf-8") as f:
-            return json.load(f)
-    return {"tg_offset": 0, "tg_chat_id": None, "posts": {}}
+    return json.loads(STATE.read_text(encoding="utf-8"))
 
 
 def save_state(state):
-    os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
-    with open(STATE_PATH, "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2, ensure_ascii=False)
+    STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def load_post(post_id):
-    with open(os.path.join(QUEUE_DIR, f"{post_id}.json"), encoding="utf-8") as f:
-        return json.load(f)
+def load_inbox():
+    """Submitted reels: {id: {id, rev, title, caption, asset, test, submitted_at}}."""
+    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(INBOX.glob("*.json"))}
 
 
-def queue_ids():
-    return sorted(f[:-5] for f in os.listdir(QUEUE_DIR) if f.endswith(".json"))
-
-
-def media_url(post_id, filename):
-    return f"https://raw.githubusercontent.com/{CFG['repo']}/{CFG['branch']}/media/{post_id}/{filename}"
-
-
-# ---------------------------------------------------------------- telegram
-def tg(method, **kwargs):
-    token = env("TELEGRAM_BOT_TOKEN")
-    files = kwargs.pop("files", None)
-    url = f"https://api.telegram.org/bot{token}/{method}"
-    if files:
-        r = requests.post(url, data=kwargs, files=files, timeout=60)
-    else:
-        r = requests.post(url, json=kwargs, timeout=60)
-    data = r.json()
-    if not data.get("ok"):
-        raise RuntimeError(f"Telegram {method} failed: {data.get('description')}")
-    return data["result"]
-
-
-def tg_chat_id(state):
-    """The chat that pressed /start on the bot. Found once, then stored."""
-    if state.get("tg_chat_id"):
-        return state["tg_chat_id"]
-    fixed = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if fixed:
-        state["tg_chat_id"] = int(fixed)
-        return state["tg_chat_id"]
-    for upd in tg("getUpdates", timeout=0):
-        msg = upd.get("message") or {}
-        if msg.get("chat", {}).get("type") == "private":
-            state["tg_chat_id"] = msg["chat"]["id"]
-            return state["tg_chat_id"]
-    raise SystemExit("No Telegram chat yet: open your bot on Telegram and press Start.")
-
-
-def tg_send(state, text, **kwargs):
-    return tg("sendMessage", chat_id=tg_chat_id(state), text=text, parse_mode="HTML",
-              disable_web_page_preview=True, **kwargs)
-
-
-# ---------------------------------------------------------------- instagram
-def _ig_hosts():
-    token = env("IG_ACCESS_TOKEN")
-    # Instagram-login tokens start with IG; Facebook/system-user tokens with EAA.
-    if token.startswith("IG"):
-        return ["graph.instagram.com", "graph.facebook.com"]
-    return ["graph.facebook.com", "graph.instagram.com"]
-
-
-def ig(method, path, **params):
-    token = env("IG_ACCESS_TOKEN")
-    last = None
-    for host in _ig_hosts():
-        url = f"https://{host}/{CFG['graph_version']}/{path}"
-        params["access_token"] = token
-        r = requests.request(method, url, params=params if method == "GET" else None,
-                             data=params if method != "GET" else None, timeout=60)
-        data = r.json()
-        if "error" not in data:
-            return data
-        last = data["error"]
-        # an auth/host mismatch is worth trying on the other host; anything else is real
-        if last.get("code") not in (190, 100, 2500) or last.get("error_subcode"):
-            break
-    raise RuntimeError(f"Instagram API error on {path}: {last}")
-
-
-def ig_wait(container_id, tries=30, delay=10):
-    for _ in range(tries):
-        st = ig("GET", container_id, fields="status_code,status")
-        if st.get("status_code") == "FINISHED":
+def git_push(paths, message):
+    """Commit the given paths and push to main. Raises if the push does not land."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    git("add", "-A", *paths)
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    done = git("commit", "-m", message)
+    if done.returncode:
+        raise RuntimeError(clean(done.stderr))
+    for _ in range(4):
+        git("fetch", "origin", "main")
+        rebased = git("rebase", "--autostash", "origin/main")
+        if rebased.returncode:
+            git("rebase", "--abort")
+            raise RuntimeError(clean(rebased.stderr))
+        pushed = git("push", "origin", "HEAD:main")
+        if pushed.returncode == 0:
             return
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Container {container_id} failed: {st}")
-        time.sleep(delay)
-    raise RuntimeError(f"Container {container_id} not ready in time")
+    raise RuntimeError(clean(pushed.stderr))
 
 
-# ---------------------------------------------------------------- gemini
-def _gemini_models():
-    key = env("GEMINI_API_KEY")
-    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
-                     params={"key": key, "pageSize": 200}, timeout=60)
-    names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
-             if "generateContent" in m.get("supportedGenerationMethods", [])]
-    flash = [n for n in names if "flash" in n and "image" not in n and "tts" not in n and "live" not in n]
-    return flash or names
+# ---------------------------------------------------------------- draft release
+def _gh(method, url, **kw):
+    token = env("GITHUB_TOKEN", False) or env("GH_TOKEN")
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               **kw.pop("headers", {})}
+    if not url.startswith("http"):
+        url = f"https://api.github.com/repos/{REPO}/{url}"
+    r = requests.request(method, url, headers=headers, timeout=300, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f"GitHub {method} failed: {r.status_code} {clean(r.text)}")
+    return r
 
 
-def gemini(prompt, json_out=True, temperature=0.9):
-    key = env("GEMINI_API_KEY")
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature}}
-    if json_out:
-        body["generationConfig"]["responseMimeType"] = "application/json"
-    candidates = [CFG["gemini_model"]] + _gemini_models()
-    last = None
-    for model in candidates:
-        for attempt in range(3):
-            r = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                params={"key": key}, json=body, timeout=120)
-            if r.status_code == 429:
-                time.sleep(20 * (attempt + 1))
-                continue
-            break
-        if r.status_code in (404, 400) and "not found" in r.text.lower():
-            last = r.text
-            continue
-        if r.status_code != 200:
-            last = r.text
-            continue
-        text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(text) if json_out else text
-    raise RuntimeError(f"Gemini failed: {last[:500] if last else 'no model'}")
+def release(create=False):
+    """The draft release that stores the videos. Drafts are visible only to people with write access."""
+    for rel in _gh("GET", "releases?per_page=100").json():
+        if rel["name"] == CFG["release_name"]:
+            if not rel["draft"]:
+                raise RuntimeError("The video release is not a draft any more. Set it back to draft first.")
+            return rel
+    if not create:
+        raise RuntimeError("Draft release not found")
+    return _gh("POST", "releases", json={
+        "tag_name": CFG["release_name"], "name": CFG["release_name"], "draft": True,
+        "body": "Private storage for reels waiting for approval. Keep this as a DRAFT."}).json()
+
+
+def _asset(name):
+    for a in _gh("GET", f"releases/{release()['id']}/assets?per_page=100").json():
+        if a["name"] == name:
+            return a
+    raise RuntimeError(f"Video {name} not found on the draft release")
+
+
+def upload_asset(path, name):
+    rel = release(create=True)
+    for a in _gh("GET", f"releases/{rel['id']}/assets?per_page=100").json():
+        if a["name"] == name:
+            _gh("DELETE", f"releases/assets/{a['id']}")
+    with open(path, "rb") as f:
+        _gh("POST", f"https://uploads.github.com/repos/{REPO}/releases/{rel['id']}/assets?name={name}",
+            data=f, headers={"Content-Type": "video/mp4"})
+
+
+def download_asset(name, path):
+    r = _gh("GET", _asset(name)["url"], headers={"Accept": "application/octet-stream"}, stream=True)
+    with open(path, "wb") as f:
+        for chunk in r.iter_content(1 << 20):
+            f.write(chunk)
+
+
+def signed_asset_url(name):
+    """A link to the draft video that works for a few minutes. Never print or save it."""
+    r = _gh("GET", _asset(name)["url"], headers={"Accept": "application/octet-stream"}, allow_redirects=False)
+    if "Location" not in r.headers:
+        raise RuntimeError("GitHub gave no temporary link for the video")
+    return r.headers["Location"]

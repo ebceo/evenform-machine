@@ -1,32 +1,42 @@
-# Evenform content machine
+# Evenform machine
 
-Sistema gratuito che crea, fa approvare e pubblica i contenuti di @even.form.
-Gira da solo su GitHub Actions (anche a PC spento), senza Claude a pagamento.
+Makes one @even.form reel a day, asks for approval on Telegram and publishes it on Instagram.
 
-## Cosa succede ogni giorno (orari italiani, inverno)
-- **08:00 – prepare**: prende i prossimi post dalla coda (`content/queue`), li disegna (caroselli + Reel con voce),
-  li fa votare da Gemini e te li manda su Telegram con ✅ / ❌. Se la coda scende sotto 10 post, ne scrive di nuovi con Gemini.
-- **ogni 15 min – sync**: legge i tuoi ✅/❌ e i messaggi di feedback.
-- **15:00 – publish**: pubblica il post approvato più vecchio su Instagram e ti manda il link.
-- **23:30 – stats**: salva views, salvataggi, condivisioni in `state/stats.csv` e ti manda il report.
-  Il generatore usa questi dati per rifare i formati che funzionano.
+| When (Rome) | What | Where |
+|---|---|---|
+| 10:00 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
+| about every 15 min | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
+| 18:30 | Publishes the oldest approved reel, one a day | `publish` workflow |
+| Monday | Renews the Instagram token | `refresh-token` workflow |
 
-## Telegram
-- ✅ Approva / ❌ Scarta sotto ogni post. Dopo uno ❌ puoi scrivere il motivo: viene usato per i post successivi.
-- `/status` → quanti post in attesa, approvati, pubblicati.
-- **Video già pronto (vidIQ o altro)**: manda al bot il link `.mp4` e sotto la caption (oppure il file video fino a 20 MB con la caption). Al giro di sync successivo (ogni 15 min) il bot te lo rimanda con ✅ / ❌; dopo ✅ esce all'orario di pubblicazione. Senza caption usa quella standard con RESET.
+GitHub often starts scheduled runs late, so a button press can take up to an hour to be read.
+To read it now: Actions > tick > Run workflow.
 
-## Comandi a mano
-GitHub → tab **Actions** → scegli il workflow → **Run workflow**:
-- `check`: controlla che Telegram, Gemini e Instagram funzionino.
-- `voices`: ti manda su Telegram i campioni delle voci per i Reel.
-- `prepare` / `publish`: forza un giro subito.
+## On Telegram
+- **✅ Publish** approves the reel for the next 18:30.
+- **🔁 Redo** has it made again. Reply with what should change, if you like.
+- **✏️ Edit caption**: reply with the full new text. Replying straight to the video works too.
+- `/status` lists the reels that are waiting.
 
-## Cambiare cose
-- Orari: `.github/workflows/publish.yml` (cron in UTC: 14:00 UTC = 15:00 in Italia d'inverno).
-- Post al giorno, voce, soglie: `config.json`.
-- Regole dei contenuti: `engine/rules.md` e `engine/reel_rules.md`.
-- Aggiungere post scritti a mano: un nuovo file JSON in `content/queue/` con lo stesso formato degli altri.
+## Real publishing
+`publish_enabled` in `config.json` is the master switch. While it is `false`, nothing can reach Instagram.
+When it becomes `true`, reels approved during the dry run are sent again for a fresh approval.
 
-## Segreti (Settings → Secrets → Actions)
-`IG_ACCESS_TOKEN`, `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`
+## Secrets
+Settings > Secrets and variables > Actions > New repository secret:
+
+| Name | Value |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | from @BotFather |
+| `TELEGRAM_CHAT_ID` | send the bot any message, run `tick`: it replies with your ID |
+| `IG_USER_ID` | the Instagram account ID shown in the Meta app |
+| `IG_ACCESS_TOKEN` | the token generated in the Meta app |
+| `SECRETS_PAT` | fine-grained GitHub token, this repo only, "Secrets: read and write". Lets the weekly renewal save the new Instagram token |
+
+This repo and its Actions logs are public. Never put a secret in a file, an issue or a commit.
+
+## Files
+`ideas.md` queue, `posted.md` log, `inbox/` submitted reels, `state/pipeline.json` approvals.
+Videos are stored on the draft release `reel-drafts`. Keep it a draft: publishing it makes the videos public.
+
+Tests: `python -m unittest discover tests`

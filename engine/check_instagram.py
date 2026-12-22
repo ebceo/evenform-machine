@@ -1,0 +1,26 @@
+"""Tests the Instagram setup WITHOUT posting. It uploads the newest stored video and stops before
+media_publish; Instagram discards unpublished uploads after 24 hours. The report goes to Telegram."""
+import sys
+import tempfile
+
+import instagram
+from common import clean, download_asset, env, load_inbox
+from tick import say
+
+lines, ok = [], True
+try:
+    kind = instagram.token_kind()
+    lines.append(f"Token type: {'Instagram Login' if kind == 'instagram' else 'Facebook Login'}")
+    me = instagram.api("GET", env("IG_USER_ID"), fields="username")
+    lines.append(f"Account: @{me.get('username')}")
+    asset = max(load_inbox().values(), key=lambda s: s["submitted_at"])["asset"]
+    with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:
+        download_asset(asset, tmp.name)
+        _, how = instagram.prepare(tmp.name, asset, "Setup test, not published")
+    lines.append(f"Upload accepted (method: {how}). Nothing was posted.")
+except Exception as e:
+    ok = False
+    lines.append(f"Problem: {clean(e)}")
+say(("✅ Instagram is ready\n" if ok else "❌ Instagram is not ready\n") + "\n".join(lines))
+print("ok" if ok else "failed, see Telegram")
+sys.exit(not ok)

@@ -1,0 +1,220 @@
+import contextlib
+import datetime as dt
+import io
+import os
+import pathlib
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+os.environ.update(TELEGRAM_BOT_TOKEN="123:SECRETBOT", TELEGRAM_CHAT_ID="42", IG_USER_ID="777888",
+                  IG_ACCESS_TOKEN="IGsecrettoken")
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "engine"))
+import caption  # noqa: E402
+import common  # noqa: E402
+import instagram  # noqa: E402
+import queue_next  # noqa: E402
+import tick  # noqa: E402
+
+GOOD = ("Your sleep needs change with age.\n\nSave this for tonight.\nHow many hours do you get?\n"
+        "Comment RESET for the free 7-Day Reset Guide\n\n#a1 #b1 #c1 #d1 #e1")
+
+
+def at(h, m, day=10):
+    return dt.datetime(2027, 1, day, h, m, tzinfo=common.TZ)
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.calls, self.clock, self.updates = [], at(12, 0), []
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        posted = pathlib.Path(self.tmp.name) / "posted.md"
+        posted.write_text("")
+        self.posted = posted
+        self.inbox = {"02": self.sub("02")}
+
+        def tg(method, files=None, **p):
+            self.calls.append((method, p))
+            return self.updates if method == "getUpdates" else {"message_id": 100 + len(self.calls)}
+        self.cfg = dict(common.CFG, publish_enabled=True)
+        for target, name, value in [
+                (tick, "tg", tg), (tick, "now", lambda: self.clock), (tick, "CFG", self.cfg),
+                (tick, "load_inbox", lambda: self.inbox), (tick, "save_state", lambda s: None),
+                (tick, "git_push", lambda *a: self.calls.append(("push", {}))), (tick, "POSTED", posted),
+                (tick, "download_asset", lambda *a: None),
+                (instagram, "prepare", lambda *a: self.calls.append(("prepare", {})) or ("box1", "resumable")),
+                (instagram, "publish", lambda box: self.calls.append(("IG_PUBLISH", {"box": box})) or "m1"),
+                (instagram, "permalink", lambda m: "https://instagram.com/reel/x")]:
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.state = {"tg_offset": 0, "posts": {}}
+
+    def sub(self, pid, rev=1, test=False):
+        return {"id": pid, "rev": rev, "title": "T" + pid, "caption": GOOD, "asset": f"{pid}_{rev}.mp4",
+                "test": test, "submitted_at": "2027-01-10T10:30:00+01:00"}
+
+    def press(self, data, chat=42):
+        self.updates = [{"update_id": 5, "callback_query": {"id": "q", "data": data,
+                                                            "message": {"message_id": 1, "chat": {"id": chat}}}}]
+        tick.poll(self.state)
+
+    def write(self, text, reply_to=None, chat=42):
+        msg = {"text": text, "chat": {"id": chat, "type": "private"}}
+        if reply_to:
+            msg["reply_to_message"] = {"message_id": reply_to}
+        self.updates = [{"update_id": 6, "message": msg}]
+        tick.poll(self.state)
+
+    def count(self, name):
+        return sum(c[0] == name for c in self.calls)
+
+    def texts(self):
+        return "\n".join(c[1].get("text", "") for c in self.calls if c[0] == "sendMessage")
+
+
+class Flow(Base):
+    def test_sent_once_then_published_at_1830(self):
+        tick.send_new(self.state)
+        tick.send_new(self.state)
+        self.assertEqual(self.count("sendVideo"), 1)
+        self.press("publish:02:1")
+        self.clock = at(18, 29)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("IG_PUBLISH"), 0)
+        self.clock = at(18, 30)
+        tick.publish_due(self.state)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("IG_PUBLISH"), 1)
+        self.assertIn("instagram.com/reel/x", self.posted.read_text())
+        self.assertIn("instagram.com/reel/x", self.texts())
+        names = [c[0] for c in self.calls]
+        self.assertLess(names.index("push"), names.index("IG_PUBLISH"))
+
+    def test_not_approved_is_never_published(self):
+        tick.send_new(self.state)
+        self.clock = at(19, 0)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("prepare"), 0)
+
+    def test_dry_run_then_fresh_approval(self):
+        self.cfg["publish_enabled"] = False
+        tick.send_new(self.state)
+        self.press("publish:02:1")
+        self.clock = at(18, 31)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("prepare") + self.count("IG_PUBLISH"), 0)
+        self.cfg["publish_enabled"] = True
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("IG_PUBLISH"), 0)
+        tick.send_new(self.state)
+        self.assertEqual(self.state["posts"]["02"]["status"], "pending")
+
+    def test_test_clip_never_published_even_when_live(self):
+        self.inbox = {"00": self.sub("00", test=True)}
+        tick.send_new(self.state)
+        self.press("publish:00:1")
+        self.clock = at(18, 31)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("prepare") + self.count("IG_PUBLISH"), 0)
+
+    def test_late_approval_waits_for_tomorrow_and_one_a_day(self):
+        self.inbox["03"] = self.sub("03")
+        tick.send_new(self.state)
+        self.press("publish:02:1")
+        self.clock = at(20, 0)
+        self.press("publish:03:1")
+        tick.publish_due(self.state)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("IG_PUBLISH"), 1)
+        self.clock = at(18, 31, day=11)
+        tick.publish_due(self.state)
+        self.assertEqual(self.state["posts"]["03"]["status"], "published")
+
+    def test_strangers_and_old_buttons_ignored(self):
+        tick.send_new(self.state)
+        self.press("publish:02:1", chat=666)
+        self.assertEqual(self.state["posts"]["02"]["status"], "pending")
+        self.press("publish:02:0")
+        self.press("ok:c001")
+        self.assertEqual(self.state["posts"]["02"]["status"], "pending")
+
+    def test_edit_caption_by_button_and_by_reply(self):
+        tick.send_new(self.state)
+        self.press("edit:02:1")
+        self.write("The best caption")
+        self.assertEqual(self.state["posts"]["02"]["caption"], "The best caption")
+        self.assertIn('uses "best"', self.texts())
+        self.write("Second", reply_to=self.state["posts"]["02"]["message_id"])
+        self.assertEqual(self.state["posts"]["02"]["caption"], "Second")
+
+    def test_redo_then_new_version(self):
+        tick.send_new(self.state)
+        self.press("publish:02:1")
+        self.press("redo:02:1")
+        self.write("darker room")
+        self.clock = at(18, 31)
+        tick.publish_due(self.state)
+        self.assertEqual(self.count("IG_PUBLISH"), 0)
+        idea = {"id": "02", "slug": "s", "title": "T", "script": "x"}
+        with mock.patch.object(queue_next, "load_state", lambda: self.state), \
+                mock.patch.object(queue_next, "load_inbox", lambda: self.inbox), \
+                mock.patch.object(queue_next, "ideas", lambda: [idea]):
+            job = queue_next.pick()
+        self.assertEqual((job["do"], job["rev"], job["note"]), ("redo", 2, "darker room"))
+        self.inbox["02"] = self.sub("02", rev=2)
+        tick.send_new(self.state)
+        self.assertEqual((self.state["posts"]["02"]["status"], self.count("sendVideo")), ("pending", 2))
+
+    def test_crash_after_posting_does_not_post_twice(self):
+        tick.send_new(self.state)
+        self.press("publish:02:1")
+        self.clock = at(18, 31)
+
+        def boom(box):
+            raise RuntimeError("timeout")
+        with mock.patch.object(instagram, "publish", boom):
+            tick.publish_due(self.state)
+        with mock.patch.object(instagram, "status", lambda b: "PUBLISHED"), \
+                mock.patch.object(instagram, "find_published", lambda c: "https://instagram.com/reel/y"):
+            tick.publish_due(self.state)
+        self.assertEqual(self.count("IG_PUBLISH"), 0)
+        self.assertEqual(self.state["posts"]["02"]["status"], "published")
+
+    def test_gives_up_after_three_failures(self):
+        tick.send_new(self.state)
+        self.press("publish:02:1")
+        self.clock = at(18, 31)
+        with mock.patch.object(instagram, "prepare", side_effect=RuntimeError("no")):
+            for _ in range(5):
+                tick.publish_due(self.state)
+        self.assertEqual(self.state["posts"]["02"]["status"], "failed")
+
+    def test_chat_id_setup_stays_private(self):
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, TELEGRAM_CHAT_ID=""), contextlib.redirect_stdout(out):
+            self.write("hi", chat=987654)
+        self.assertIn("987654", self.texts())
+        self.assertNotIn("987654", out.getvalue() + str(self.state))
+
+
+class Rules(unittest.TestCase):
+    def test_caption_rules(self):
+        self.assertEqual(caption.problems(GOOD), [])
+        self.assertTrue(caption.problems(GOOD.replace("Your sleep", "The best sleep")))
+        self.assertTrue(caption.problems(GOOD + " #six"))
+        self.assertTrue(caption.problems(GOOD.replace("?", ".")))
+
+    def test_errors_hide_secrets(self):
+        text = common.clean("https://api.telegram.org/bot123:SECRETBOT/x https://a.b/c?token=zzz IGsecrettoken 777888")
+        for secret in ("SECRETBOT", "zzz", "IGsecrettoken", "777888"):
+            self.assertNotIn(secret, text)
+
+    def test_ideas_without_script_are_skipped(self):
+        self.assertEqual([i["id"] for i in queue_next.ideas()][:4], ["02", "03", "04", "05"])
+
+
+if __name__ == "__main__":
+    unittest.main()

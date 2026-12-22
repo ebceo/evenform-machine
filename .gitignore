@@ -1,5 +1,21 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+# video and audio: finished reels live on a draft GitHub release, never in git
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.gif
+*.wav
+*.mp3
+*.m4a
+# working files
+work/
+node_modules/
 __pycache__/
 *.pyc
-out/
-preview/
-.cache/
