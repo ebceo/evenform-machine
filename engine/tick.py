@@ -147,8 +147,14 @@ def on_text(state, msg):
         return
     waiting = state.get("awaiting") or {}
     reply_to = (msg.get("reply_to_message") or {}).get("message_id")
-    # a direct reply to a video always means "new caption for this one"
+    # a direct reply to a video means "new caption for this one", unless it is clearly just a comment or question
     pid = next((i for i, p in state["posts"].items() if reply_to and p.get("message_id") == reply_to), None)
+    asked = waiting.get("kind") == "caption" and waiting.get("id") == pid
+    if pid and not asked and "#" not in text:
+        post = state["posts"][pid]
+        say(f"{label(pid, post)} is {post['status']}. I did not change its caption, because your reply has no hashtags. "
+            "To change it, press ✏️ Edit caption, or reply to the video with the full caption.")
+        return
     kind = "caption" if pid else waiting.get("kind")
     if kind == "new":
         state.pop("awaiting", None)

@@ -149,8 +149,14 @@ class Flow(Base):
         self.write("The best caption")
         self.assertEqual(self.state["posts"]["02"]["caption"], "The best caption")
         self.assertIn('uses "best"', self.texts())
-        self.write("Second", reply_to=self.state["posts"]["02"]["message_id"])
-        self.assertEqual(self.state["posts"]["02"]["caption"], "Second")
+        self.write("Second #tag", reply_to=self.state["posts"]["02"]["message_id"])
+        self.assertEqual(self.state["posts"]["02"]["caption"], "Second #tag")
+        self.write("Is this reel approved?", reply_to=self.state["posts"]["02"]["message_id"])
+        self.assertEqual(self.state["posts"]["02"]["caption"], "Second #tag")
+        self.assertIn("did not change its caption", self.texts())
+        self.press("edit:02:1")
+        self.write("Third", reply_to=self.state["posts"]["02"]["message_id"])
+        self.assertEqual(self.state["posts"]["02"]["caption"], "Third")
 
     def test_redo_then_new_version(self):
         tick.send_new(self.state)
@@ -298,10 +304,12 @@ class Account(unittest.TestCase):
                 self.assertEqual(api.call_count, 1)
                 self.assertNotIn("1784", common.clean("error for 1784"))
 
-    def lookup(self, names):
+    def lookup(self, names, me=None):
         def api(method, path, **p):
             if path == "debug_token":
                 return {"data": {"granular_scopes": [{"scope": "instagram_basic", "target_ids": list(names)}]}}
+            if path == "me" and me:
+                return me
             if path in names:
                 return {"username": names[path]}
             raise RuntimeError("no")
@@ -314,6 +322,9 @@ class Account(unittest.TestCase):
             self.lookup({"1784": "even.form", "1785": "other"})
         with self.assertRaisesRegex(RuntimeError, "no Instagram account"):
             self.lookup({})
+        self.assertEqual(self.lookup({}, {"user_id": "1784", "username": "even.form"}), "1784")
+        with self.assertRaisesRegex(RuntimeError, "answered only with: name"):
+            self.lookup({}, {"name": "x"})
 
 
 class Rules(unittest.TestCase):

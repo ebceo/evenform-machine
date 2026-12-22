@@ -48,11 +48,20 @@ def _linked_accounts():
                 ids.add(str(page["instagram_business_account"]["id"]))
     except RuntimeError as e:
         errors.append(str(e))
-    try:
-        ids.add(str(api("GET", "me", fields="id")["id"]))  # a Unified login token may stand for the account itself
-    except (RuntimeError, KeyError) as e:
-        errors.append(str(e))
     found = {}
+    for fields in ("user_id,username", "id,username"):  # a Unified login token may stand for the account itself
+        try:
+            me = api("GET", "me", fields=fields)
+        except RuntimeError as e:
+            errors.append(str(e))
+            continue
+        me = (me.get("data") or [me])[0]
+        account = me.get("user_id") or me.get("id")
+        if account and me.get("username"):
+            return {str(account): me["username"]}
+        if account:
+            ids.add(str(account))
+        errors.append(f"/me answered only with: {', '.join(me) or 'nothing'}")
     for i in sorted(ids):
         try:
             name = api("GET", i, fields="username").get("username")
