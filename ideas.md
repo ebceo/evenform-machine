@@ -6,8 +6,7 @@ Keep the heading format `## number | short-name | Title`, and give each new idea
 
 ## 02 | sleep-needs | Sleep needs
 
-First line of the script
-Second line of the script
+PASTE SCRIPT HERE
 
 ## 03 | sleep-chart | Sleep chart
 
