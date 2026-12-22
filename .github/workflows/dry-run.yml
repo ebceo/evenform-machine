@@ -1,0 +1,27 @@
+name: dry-run
+# Sends a short test clip to Telegram with the three buttons. A test clip can never be published.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
+      - run: pip install -q -r requirements.txt
+      - run: |
+          git config user.name "evenform-machine"
+          git config user.email "machine@users.noreply.github.com"
+          bash tests/make_test_clip.sh work
+          python engine/submit.py work/test.mp4 work/caption.txt --id 00 --slug dry-run --title "Dry run test" --rev ${{ github.run_number }} --test
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+  send:
+    needs: clip
+    uses: ./.github/workflows/tick.yml
+    secrets: inherit

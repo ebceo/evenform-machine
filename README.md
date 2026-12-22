@@ -4,7 +4,7 @@ Makes one @even.form reel a day, asks for approval on Telegram and publishes it 
 
 | When (Rome) | What | Where |
 |---|---|---|
-| 10:00 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
+| 10:00 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude (not connected yet) |
 | about every 15 min | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
 | 18:30 | Publishes the oldest approved reel, one a day | `publish` workflow |
 | Monday | Renews the Instagram token | `refresh-token` workflow |
@@ -17,6 +17,10 @@ To read it now: Actions > tick > Run workflow.
 - **🔁 Redo** has it made again. Reply with what should change, if you like.
 - **✏️ Edit caption**: reply with the full new text. Replying straight to the video works too.
 - `/status` lists the reels that are waiting.
+
+## Test
+Actions > dry-run > Run workflow sends a test clip with the three buttons. It can never be published.
+`check-instagram` tests the token and the upload without posting.
 
 ## Real publishing
 `publish_enabled` in `config.json` is the master switch. While it is `false`, nothing can reach Instagram.
