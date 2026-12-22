@@ -11,6 +11,12 @@ lines, ok = [], True
 try:
     kind = instagram.token_kind()
     lines.append(f"Token type: {'Instagram Login' if kind == 'instagram' else 'Unified or Facebook Login'}")
+    if kind == "facebook":
+        try:
+            lines.append("Permissions: " + (", ".join(instagram.permissions()) or "none"))
+        except RuntimeError as e:
+            lines.append(f"Permissions unknown: {clean(e)}")
+        print(lines[-1])
     me = instagram.api("GET", instagram.user_id(), fields="username")
     lines.append(f"Account: @{me.get('username')}")
     asset = max(load_inbox().values(), key=lambda s: s["submitted_at"])["asset"]

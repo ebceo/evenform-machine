@@ -33,6 +33,29 @@ def token_info():
     return api("GET", "debug_token", input_token=env("IG_ACCESS_TOKEN")).get("data", {})
 
 
+def permissions():
+    """Permissions a Facebook-type token was given."""
+    return sorted(p["permission"] for p in api("GET", "me/permissions").get("data", []) if p.get("status") == "granted")
+
+
+def _portfolio_accounts():
+    """IDs of the Instagram accounts in the business portfolios the token can see, and what went wrong."""
+    portfolios, ids, errors = set(), set(), []
+
+    def get(path, **params):
+        try:
+            return api("GET", path, **params)
+        except RuntimeError as e:
+            errors.append(f"{path.split('/')[-1]}: {e}")
+            return {}
+    portfolios.add(get("me", fields="client_business_id").get("client_business_id"))
+    portfolios.update(b["id"] for b in get("me/businesses", fields="id").get("data", []))
+    for b in portfolios - {None}:
+        for edge in ("instagram_business_accounts", "owned_instagram_accounts"):
+            ids.update(str(a["id"]) for a in get(f"{b}/{edge}", fields="id").get("data", []))
+    return ids, errors
+
+
 def _linked_accounts():
     """{account ID: username} of every Instagram account a Facebook-type token can use."""
     ids, errors = set(), []
@@ -62,6 +85,9 @@ def _linked_accounts():
         if account:
             ids.add(str(account))
         errors.append(f"/me answered only with: {', '.join(me) or 'nothing'}")
+    more, problems = _portfolio_accounts()
+    ids |= more
+    errors += problems
     for i in sorted(ids):
         try:
             name = api("GET", i, fields="username").get("username")
@@ -71,7 +97,7 @@ def _linked_accounts():
         if name:
             found[i] = name
     if not found:
-        raise RuntimeError("This token gives no Instagram account. " + " / ".join(dict.fromkeys(errors))[:350])
+        raise RuntimeError("This token gives no Instagram account. " + " / ".join(dict.fromkeys(errors))[-420:])
     return found
 
 
