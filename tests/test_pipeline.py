@@ -289,6 +289,16 @@ class Handoff(Base):
         self.assertEqual(self.state["posts"]["03"]["status"], "pending")
 
 
+class Account(unittest.TestCase):
+    def test_id_is_looked_up_once_when_the_secret_is_empty(self):
+        for answer in ({"user_id": "1784"}, {"data": [{"user_id": "1784"}]}):
+            with mock.patch.dict(os.environ, IG_USER_ID=""), \
+                    mock.patch.object(instagram, "api", return_value=answer) as api:
+                self.assertEqual((instagram.user_id(), instagram.user_id()), ("1784", "1784"))
+                self.assertEqual(api.call_count, 1)
+                self.assertNotIn("1784", common.clean("error for 1784"))
+
+
 class Rules(unittest.TestCase):
     def test_caption_rules(self):
         self.assertEqual(caption.problems(GOOD), [])

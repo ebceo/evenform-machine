@@ -4,14 +4,14 @@ import sys
 import tempfile
 
 import instagram
-from common import clean, download_asset, env, load_inbox
+from common import clean, download_asset, load_inbox
 from tick import say
 
 lines, ok = [], True
 try:
     kind = instagram.token_kind()
     lines.append(f"Token type: {'Instagram Login' if kind == 'instagram' else 'Facebook Login'}")
-    me = instagram.api("GET", env("IG_USER_ID"), fields="username")
+    me = instagram.api("GET", instagram.user_id(), fields="username")
     lines.append(f"Account: @{me.get('username')}")
     asset = max(load_inbox().values(), key=lambda s: s["submitted_at"])["asset"]
     with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:

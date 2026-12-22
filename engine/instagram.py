@@ -28,8 +28,21 @@ def api(method, path, **params):
     return data
 
 
+def user_id():
+    """The account ID: the secret IG_USER_ID, or else looked up with the token."""
+    if not env("IG_USER_ID", False):
+        if token_kind() != "instagram":
+            raise RuntimeError("The secret IG_USER_ID is missing, and this token can't be used to look it up")
+        me = api("GET", "me", fields="user_id")
+        me = (me.get("data") or [me])[0]
+        if not me.get("user_id"):
+            raise RuntimeError("Instagram did not return the account ID")
+        os.environ["IG_USER_ID"] = str(me["user_id"])  # clean() hides it from now on
+    return env("IG_USER_ID")
+
+
 def _resumable(path, caption):
-    box = api("POST", f"{env('IG_USER_ID')}/media", media_type="REELS", upload_type="resumable",
+    box = api("POST", f"{user_id()}/media", media_type="REELS", upload_type="resumable",
               caption=caption, share_to_feed="true")
     url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{box['id']}"
     with open(path, "rb") as f:
@@ -42,7 +55,7 @@ def _resumable(path, caption):
 
 
 def _from_link(asset, caption):
-    return api("POST", f"{env('IG_USER_ID')}/media", media_type="REELS", video_url=signed_asset_url(asset),
+    return api("POST", f"{user_id()}/media", media_type="REELS", video_url=signed_asset_url(asset),
                caption=caption, share_to_feed="true")["id"]
 
 
@@ -76,7 +89,7 @@ def prepare(path, asset, caption):
 
 
 def publish(container):
-    return api("POST", f"{env('IG_USER_ID')}/media_publish", creation_id=container)["id"]
+    return api("POST", f"{user_id()}/media_publish", creation_id=container)["id"]
 
 
 def permalink(media_id):
@@ -85,7 +98,7 @@ def permalink(media_id):
 
 def find_published(caption):
     """After a crash: the recent post with this caption, if there is one."""
-    for m in api("GET", f"{env('IG_USER_ID')}/media", fields="id,permalink,caption", limit=10).get("data", []):
+    for m in api("GET", f"{user_id()}/media", fields="id,permalink,caption", limit=10).get("data", []):
         if (m.get("caption") or "").strip() == caption.strip():
             return m.get("permalink", "")
     return ""

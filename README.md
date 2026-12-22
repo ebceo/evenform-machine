@@ -35,7 +35,7 @@ Settings > Secrets and variables > Actions > New repository secret:
 |---|---|
 | `TELEGRAM_BOT_TOKEN` | from @BotFather |
 | `TELEGRAM_CHAT_ID` | send the bot any message, run `tick`: it replies with your ID |
-| `IG_USER_ID` | the Instagram account ID shown in the Meta app |
+| `IG_USER_ID` | optional: the Instagram account ID. Without it, it is looked up with the token |
 | `IG_ACCESS_TOKEN` | the token generated in the Meta app |
 | `SECRETS_PAT` | fine-grained GitHub token, this repo only, "Secrets: read and write". Lets the weekly renewal save the new Instagram token |
 | `HANDOFF_KEY` | created by the `setup-key` workflow, never by hand |
