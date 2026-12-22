@@ -8,6 +8,7 @@ Everything is driven by state/pipeline.json, so running it twice is safe.
 """
 import datetime as dt
 import json
+import re
 import sys
 import tempfile
 
@@ -15,6 +16,7 @@ import requests
 
 import handoff
 import instagram
+import queue_next
 from caption import problems
 from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_push, load_inbox, load_state, now,
                     save_state)
@@ -105,20 +107,53 @@ def refresh_message(pid, post):
         print(f"message not refreshed: {e}")  # for example: nothing changed
 
 
+NEW_HELP = ("Send the title on the first line and the script below it, one line per shot. For example:\n\n"
+            "/new 5 rules for better sleep\nGo to bed at the same time.\nKeep the room dark.")
+
+
+def add_script(state, text):
+    title, _, script = text.strip().partition("\n")
+    idea, problem = queue_next.add(title, script, {*load_inbox(), *state["posts"]})
+    if problem:
+        say(f"⚠️ Script not added: {problem}.\n\n{NEW_HELP}")
+        return
+    say(f"📝 {label(idea['id'], idea)}: script saved, {len([x for x in idea['script'].splitlines() if x.strip()])} lines. "
+        "It's in the queue for the morning run, which makes one new reel a day.")
+
+
+def queue_lines(state):
+    done = {*load_inbox(), *state["posts"]}
+    return [f"{label(i['id'], i)}: script ready" for i in queue_next.ideas() if queue_next.ready(i) and i["id"] not in done]
+
+
 def on_text(state, msg):
     text = (msg.get("text") or "").strip()
     if not text:
         return
+    new = re.match(r"/new(?:@\w+)?(?=\s|$)", text, flags=re.I)
+    if new:
+        state.pop("awaiting", None)
+        if text[new.end():].strip():
+            add_script(state, text[new.end():])
+        else:
+            sent = say(NEW_HELP.replace("/new ", ""), reply_markup={"force_reply": True})
+            state["awaiting"] = {"kind": "new", "prompt": sent["message_id"]}
+        return
     if text.startswith("/"):
         lines = [f"{label(i, p)}: {p['status']}" for i, p in state["posts"].items() if p["status"] != "published"]
+        lines += queue_lines(state)
         mode = "ON" if CFG["publish_enabled"] else "OFF (dry run)"
-        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting."))
+        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new")
         return
     waiting = state.get("awaiting") or {}
     reply_to = (msg.get("reply_to_message") or {}).get("message_id")
     # a direct reply to a video always means "new caption for this one"
     pid = next((i for i, p in state["posts"].items() if reply_to and p.get("message_id") == reply_to), None)
     kind = "caption" if pid else waiting.get("kind")
+    if kind == "new":
+        state.pop("awaiting", None)
+        add_script(state, text)
+        return
     pid = pid or waiting.get("id")
     post = state["posts"].get(pid)
     if not post or not kind:
@@ -286,7 +321,7 @@ def main():
             failed = True
             break  # never publish without having read the latest buttons
     save_state(state)
-    git_push(["state", "posted.md"], "pipeline: update")
+    git_push(["state", "posted.md", "ideas.md"], "pipeline: update")
     sys.exit(failed)
 
 

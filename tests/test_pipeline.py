@@ -203,6 +203,55 @@ class Flow(Base):
         self.assertNotIn("987654", out.getvalue() + str(self.state))
 
 
+class NewScripts(Base):
+    def setUp(self):
+        super().setUp()
+        self.file = pathlib.Path(self.tmp.name) / "ideas.md"
+        self.file.write_text("# Ideas\nReplace `PASTE SCRIPT HERE`.\n\n## 02 | a | Sleep needs\n\nPASTE SCRIPT HERE\n\n"
+                             "## 03 | b | Time rules\n\nPASTE SCRIPT HERE\n")
+        p = mock.patch.object(queue_next, "IDEAS", self.file)
+        p.start()
+        self.addCleanup(p.stop)
+        self.inbox = {}
+
+    def ideas(self):
+        return {i["id"]: i for i in queue_next.ideas()}
+
+    def test_new_script_is_added_and_picked(self):
+        self.state["posts"]["07"] = {"rev": 1, "title": "x", "status": "published"}
+        self.write("/new Win | the day\n## Line one\n<!-- Line two\n\nLine three")
+        idea = self.ideas()["08"]
+        self.assertEqual((idea["title"], idea["slug"]), ("Win | the day", "win-the-day"))
+        self.assertEqual(idea["script"], "Line one\n Line two\n\nLine three")
+        self.assertEqual(len(self.ideas()), 3)
+        with mock.patch.object(queue_next, "load_state", lambda: self.state), \
+                mock.patch.object(queue_next, "load_inbox", lambda: {}), \
+                mock.patch.object(queue_next, "CERT", pathlib.Path(__file__)):
+            self.assertEqual(queue_next.pick()["id"], "08")
+        self.write("/status")
+        self.assertIn("#08 Win | the day: script ready", self.texts())
+
+    def test_same_title_fills_the_empty_idea_only_once(self):
+        self.write("/New sleep needs\nFirst")
+        self.assertEqual(self.ideas()["02"]["script"], "First")
+        self.assertEqual(self.ideas()["03"]["script"], "PASTE SCRIPT HERE")
+        self.write("/new Sleep needs\nSecond")
+        self.assertEqual(self.ideas()["02"]["script"], "First")
+        self.assertIn("already has this title", self.texts())
+
+    def test_new_alone_asks_then_takes_the_next_message(self):
+        self.write("/new")
+        self.write("Focus\nOne\nTwo")
+        self.assertEqual(self.ideas()["04"]["script"], "One\nTwo")
+        self.assertNotIn("awaiting", self.state)
+
+    def test_no_script_or_stranger_adds_nothing(self):
+        before = self.file.read_text()
+        self.write("/new Only a title")
+        self.write("/new Bad\nscript", chat=666)
+        self.assertEqual(self.file.read_text(), before)
+
+
 class Handoff(Base):
     def test_encrypted_round_trip_through_git(self):
         d = pathlib.Path(self.tmp.name)

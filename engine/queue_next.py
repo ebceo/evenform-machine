@@ -12,13 +12,46 @@ from common import ROOT, load_inbox, load_state, now
 from handoff import CERT
 
 PLACEHOLDER = "PASTE SCRIPT HERE"
+IDEAS = ROOT / "ideas.md"
 
 
 def ideas():
-    text = re.sub(r"<!--.*?-->", "", (ROOT / "ideas.md").read_text(encoding="utf-8"), flags=re.S)
+    text = re.sub(r"<!--.*?-->", "", IDEAS.read_text(encoding="utf-8"), flags=re.S)
     parts = re.split(r"^## (\d+) \| ([a-z0-9-]+) \| (.+)$", text, flags=re.M)[1:]
     for i in range(0, len(parts), 4):
         yield {"id": parts[i], "slug": parts[i + 1], "title": parts[i + 2].strip(), "script": parts[i + 3].strip()}
+
+
+def ready(idea):
+    return bool(idea["script"]) and PLACEHOLDER not in idea["script"]
+
+
+def add(title, script, taken=()):
+    """Queue a script sent on Telegram. A title already in the list without a script gets this one.
+    Returns (idea, None) or (None, reason)."""
+    title = " ".join(title.replace("<!--", "").split())[:100]
+    # a line must not look like a heading or open a comment, or it would break the file
+    script = "\n".join(re.sub(r"^\s*#+\s*", "", line).rstrip() for line in script.replace("<!--", "").splitlines()).strip()
+    if not title or not script:
+        return None, "it needs a title on the first line and the script below it"
+    known = list(ideas())
+    text = IDEAS.read_text(encoding="utf-8")
+    same = next((i for i in known if i["title"].lower() == title.lower()), None)
+    if same and (ready(same) or same["id"] in taken):
+        return None, f"#{same['id']} already has this title. Use a different one"
+    if same:
+        head = re.search(rf"^## {same['id']} \| .*$", text, flags=re.M)
+        after = re.search(r"^## ", text[head.end():], flags=re.M)
+        rest = text[head.end() + after.start():] if after else ""
+        text = f"{text[:head.end()]}\n\n{script}\n" + (f"\n{rest}" if rest else "")
+        idea = {**same, "script": script}
+    else:
+        number = max([int(i) for i in [*(k["id"] for k in known), *taken] if i.isdigit()], default=0) + 1
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40].strip("-") or "reel"
+        idea = {"id": f"{number:02d}", "slug": slug, "title": title, "script": script}
+        text = f"{text.rstrip()}\n\n## {idea['id']} | {slug} | {title}\n\n{script}\n"
+    IDEAS.write_text(text, encoding="utf-8")
+    return idea, None
 
 
 def pick(redo_only=False):
@@ -37,7 +70,7 @@ def pick(redo_only=False):
         return {"do": "nothing", "why": "today's new reel is already submitted"}
     open_ideas = [i for i in by_id.values() if i["id"] not in inbox]
     for idea in open_ideas:
-        if idea["script"] and PLACEHOLDER not in idea["script"]:
+        if ready(idea):
             return {"do": "new", "rev": 1, **idea}
     return {"do": "nothing", "why": f"no idea with a script ({len(open_ideas)} waiting for one)"}
 

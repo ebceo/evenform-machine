@@ -16,6 +16,8 @@ To read it now: Actions > tick > Run workflow.
 - **✅ Publish** approves the reel for the next 18:30.
 - **🔁 Redo** has it made again. Reply with what should change, if you like.
 - **✏️ Edit caption**: reply with the full new text. Replying straight to the video works too.
+- `/new`, then a title on the first line and the script below it, adds a script to `ideas.md` (public, like the rest of this repo).
+  Use the title of an idea that has no script yet to fill that one in.
 - `/status` lists the reels that are waiting.
 
 ## Test
