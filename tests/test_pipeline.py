@@ -17,6 +17,7 @@ import common  # noqa: E402
 import instagram  # noqa: E402
 import handoff  # noqa: E402
 import queue_next  # noqa: E402
+import replies  # noqa: E402
 import tick  # noqa: E402
 
 GOOD = ("Your sleep needs change with age.\n\nSave this for tonight.\nHow many hours do you get?\n"
@@ -293,6 +294,68 @@ class Handoff(Base):
             tick.send_new(self.state)
         self.assertEqual(self.texts().count("couldn't send"), 1)
         self.assertEqual(self.state["posts"]["03"]["status"], "pending")
+
+
+class Guides(unittest.TestCase):
+    def setUp(self):
+        self.now, self.posted, self.said, self.fail = at(12, 0), [], [], None
+        self.comments = [self.c("1", "RESET", "ann"), self.c("2", "reset please!", "bob"), self.c("3", "reset", "ann"),
+                         self.c("4", "presets are nice", "cat"), self.c("5", "Comment RESET", "even.form"),
+                         self.c("6", "RESET", "old", days=8)]
+        env = mock.patch.dict(os.environ, HANDOFF_KEY="k")
+        api = mock.patch.object(instagram, "api", self.api)
+        for p in (env, api):
+            p.start()
+            self.addCleanup(p.stop)
+        self.state = {}
+
+    def c(self, cid, text, who, days=0):
+        t = self.now - dt.timedelta(days=days, hours=1)
+        return {"id": cid, "text": text, "username": who, "timestamp": t.strftime("%Y-%m-%dT%H:%M:%S%z")}
+
+    def api(self, method, path, **p):
+        if method == "POST":
+            if self.fail:
+                raise RuntimeError(self.fail)
+            self.posted.append((path, p["recipient"], p["message"]))
+            return {}
+        if path.endswith("/media"):
+            return {"data": [{"id": "m1", "comments_count": 6}, {"id": "m2", "comments_count": 0}]}
+        if path.endswith("/comments"):
+            return {"data": self.comments}
+        return {"username": "even.form"}
+
+    def run_once(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            replies.send_guides(self.state, self.now, self.said.append)
+        return out.getvalue()
+
+    def test_one_message_per_person_and_no_names_saved(self):
+        out = self.run_once() + self.run_once()
+        self.assertEqual([p[1] for p in self.posted], ['{"comment_id": "1"}', '{"comment_id": "2"}'])
+        self.assertIn(common.CFG["guide_url"], self.posted[0][2])
+        self.assertEqual(len(self.said), 1)
+        for name in ("ann", "bob"):
+            self.assertNotIn(name, out + str(self.state) + str(self.said))
+
+    def test_setup_problem_is_told_once_and_retried(self):
+        self.fail = "Instagram error 10/None: no permission"
+        self.run_once()
+        self.run_once()
+        self.assertEqual(len(self.said), 1)
+        self.fail = None
+        self.run_once()
+        self.assertEqual(len(self.posted), 2)
+
+    def test_limits_wait_and_refusals_stop_after_three_tries(self):
+        self.fail = "Instagram error 613/None: limit"
+        self.run_once()
+        self.assertEqual((self.said, self.state["guides"]["sent"]), ([], []))
+        self.fail = "Instagram error 100/None: refused"
+        for _ in range(3):
+            self.run_once()
+        self.assertEqual(len(self.state["guides"]["sent"]), 2)
 
 
 class Account(unittest.TestCase):

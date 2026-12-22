@@ -4,5 +4,7 @@
   "timezone": "Europe/Rome",
   "graph_version": "v26.0",
   "release_name": "reel-drafts",
-  "max_video_mb": 19.5
+  "max_video_mb": 19.5,
+  "guide_keyword": "RESET",
+  "guide_url": "https://beacons.ai/evenform"
 }

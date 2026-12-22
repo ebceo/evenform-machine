@@ -3,6 +3,7 @@
 1. read the Telegram buttons and replies
 2. send newly submitted reels for approval
 3. after 18:30 Rome time, publish the oldest approved reel (one a day)
+4. send the free guide to people who commented the keyword
 
 Everything is driven by state/pipeline.json, so running it twice is safe.
 """
@@ -17,6 +18,7 @@ import requests
 import handoff
 import instagram
 import queue_next
+import replies
 from caption import problems
 from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_push, load_inbox, load_state, now,
                     save_state)
@@ -328,6 +330,13 @@ def main():
             break  # never publish without having read the latest buttons
     save_state(state)
     git_push(["state", "posted.md", "ideas.md"], "pipeline: update")
+    if len(steps) > 1 and not failed:
+        try:  # last, after everything is saved, so a problem here can never touch a reel
+            replies.send_guides(state, now(), say)
+        except (Exception, SystemExit) as e:
+            print(f"guides failed: {clean(e)}")
+        save_state(state)
+        git_push(["state"], "pipeline: guides")
     sys.exit(failed)
 
 

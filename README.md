@@ -20,6 +20,10 @@ To read it now: Actions > tick > Run workflow.
   Use the title of an idea that has no script yet to fill that one in.
 - `/status` lists the reels that are waiting.
 
+## Free guide
+Who comments `guide_keyword` (config.json) on a post gets one private message with `guide_url`, at the next `tick`.
+The Meta app must be published (Live). People are remembered only as keyed hashes. An empty `guide_url` turns it off.
+
 ## Test
 Actions > dry-run > Run workflow sends a test clip with the three buttons. It can never be published.
 `check-instagram` tests the token and the upload without posting.
