@@ -22,5 +22,5 @@ except Exception as e:
     ok = False
     lines.append(f"Problem: {clean(e)}")
 say(("✅ Instagram is ready\n" if ok else "❌ Instagram is not ready\n") + "\n".join(lines))
-print("ok" if ok else "failed, see Telegram")
+print("ok" if ok else f"failed: {clean(lines[-1])}")  # public log: clean() removes the secrets
 sys.exit(not ok)
