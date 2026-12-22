@@ -28,11 +28,54 @@ def api(method, path, **params):
     return data
 
 
+def token_info():
+    """Meta's own description of a Facebook-type token (also used by Unified login): expiry, scopes, accounts."""
+    return api("GET", "debug_token", input_token=env("IG_ACCESS_TOKEN")).get("data", {})
+
+
+def _linked_accounts():
+    """{account ID: username} of every Instagram account a Facebook-type token can use."""
+    ids, errors = set(), []
+    try:
+        for scope in token_info().get("granular_scopes", []):
+            if scope.get("scope", "").startswith("instagram_"):
+                ids.update(str(i) for i in scope.get("target_ids", []))
+    except RuntimeError as e:
+        errors.append(str(e))
+    try:
+        for page in api("GET", "me/accounts", fields="instagram_business_account").get("data", []):
+            if page.get("instagram_business_account"):
+                ids.add(str(page["instagram_business_account"]["id"]))
+    except RuntimeError as e:
+        errors.append(str(e))
+    try:
+        ids.add(str(api("GET", "me", fields="id")["id"]))  # a Unified login token may stand for the account itself
+    except (RuntimeError, KeyError) as e:
+        errors.append(str(e))
+    found = {}
+    for i in sorted(ids):
+        try:
+            name = api("GET", i, fields="username").get("username")
+        except RuntimeError as e:
+            errors.append(str(e))
+            continue
+        if name:
+            found[i] = name
+    if not found:
+        raise RuntimeError("This token gives no Instagram account. " + " / ".join(dict.fromkeys(errors))[:350])
+    return found
+
+
 def user_id():
     """The account ID: the secret IG_USER_ID, or else looked up with the token."""
     if not env("IG_USER_ID", False):
         if token_kind() != "instagram":
-            raise RuntimeError("The secret IG_USER_ID is missing, and this token can't be used to look it up")
+            found = _linked_accounts()
+            if len(found) > 1:  # never guess where to post
+                raise RuntimeError("This token can use several accounts (" + ", ".join("@" + n for n in found.values())
+                                   + "). Save the ID of the right one as the secret IG_USER_ID")
+            os.environ["IG_USER_ID"] = next(iter(found))
+            return env("IG_USER_ID")
         me = api("GET", "me", fields="user_id")
         me = (me.get("data") or [me])[0]
         if not me.get("user_id"):

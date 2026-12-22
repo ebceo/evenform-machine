@@ -10,7 +10,7 @@ from tick import say
 lines, ok = [], True
 try:
     kind = instagram.token_kind()
-    lines.append(f"Token type: {'Instagram Login' if kind == 'instagram' else 'Facebook Login'}")
+    lines.append(f"Token type: {'Instagram Login' if kind == 'instagram' else 'Unified or Facebook Login'}")
     me = instagram.api("GET", instagram.user_id(), fields="username")
     lines.append(f"Account: @{me.get('username')}")
     asset = max(load_inbox().values(), key=lambda s: s["submitted_at"])["asset"]

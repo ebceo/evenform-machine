@@ -298,6 +298,23 @@ class Account(unittest.TestCase):
                 self.assertEqual(api.call_count, 1)
                 self.assertNotIn("1784", common.clean("error for 1784"))
 
+    def lookup(self, names):
+        def api(method, path, **p):
+            if path == "debug_token":
+                return {"data": {"granular_scopes": [{"scope": "instagram_basic", "target_ids": list(names)}]}}
+            if path in names:
+                return {"username": names[path]}
+            raise RuntimeError("no")
+        with mock.patch.dict(os.environ, IG_USER_ID="", IG_ACCESS_TOKEN="EAAx"), mock.patch.object(instagram, "api", api):
+            return instagram.user_id()
+
+    def test_unified_login_token_finds_the_only_account_and_never_guesses(self):
+        self.assertEqual(self.lookup({"1784": "even.form"}), "1784")
+        with self.assertRaisesRegex(RuntimeError, "several accounts"):
+            self.lookup({"1784": "even.form", "1785": "other"})
+        with self.assertRaisesRegex(RuntimeError, "no Instagram account"):
+            self.lookup({})
+
 
 class Rules(unittest.TestCase):
     def test_caption_rules(self):
