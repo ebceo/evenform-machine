@@ -5,6 +5,7 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
 
 1. In the repo, on an up-to-date `main`: `pip install -q -r requirements.txt`, then `python engine/queue_next.py`
    (add `--redo-only` if your prompt says so). If it says `nothing`, stop there.
+   Then run `git push --dry-run origin HEAD:refs/heads/handoff/test`. If it is refused, stop and say so: a reel made now could not be delivered.
 2. Make the reel with `/evenform-reel`, using `script` word for word and `title` as the hook title. Work in `work/` (git-ignored).
    - Voice: Kokoro `bm_george`, speed 1.0. Do not use vidIQ or any paid generator.
    - This machine has no GPU: use `GL=swiftshader`, and render time ranges in parallel.
