@@ -304,7 +304,8 @@ class Guides(unittest.TestCase):
                          self.c("6", "RESET", "old", days=8)]
         env = mock.patch.dict(os.environ, HANDOFF_KEY="k")
         api = mock.patch.object(instagram, "api", self.api)
-        for p in (env, api):
+        cfg = mock.patch.dict(common.CFG, guide_keyword="RESET", guide_url="https://example.com/guide")
+        for p in (env, api, cfg):
             p.start()
             self.addCleanup(p.stop)
         self.state = {}
@@ -324,6 +325,11 @@ class Guides(unittest.TestCase):
         if path.endswith("/comments"):
             return {"data": self.comments}
         return {"username": "even.form"}
+
+    def test_empty_link_turns_it_off(self):
+        common.CFG["guide_url"] = ""
+        self.run_once()
+        self.assertEqual((self.posted, self.said, self.state), ([], [], {}))
 
     def run_once(self):
         out = io.StringIO()

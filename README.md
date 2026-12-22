@@ -23,6 +23,7 @@ To read it now: Actions > tick > Run workflow.
 ## Free guide
 Who comments `guide_keyword` (config.json) on a post gets one private message with `guide_url`, at the next `tick`.
 The Meta app must be published (Live). People are remembered only as keyed hashes. An empty `guide_url` turns it off.
+Off since 22 Dec 2026: Beacons answers RESET comments itself. To use it as a backup, set `guide_url` to `https://beacons.ai/evenform`.
 
 ## Test
 Actions > dry-run > Run workflow sends a test clip with the three buttons. It can never be published.
