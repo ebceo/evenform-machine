@@ -22,7 +22,7 @@ POSTED = ROOT / "posted.md"
 REPO = os.environ.get("GITHUB_REPOSITORY", "ebceo/evenform-machine")
 TZ = ZoneInfo(CFG["timezone"])
 SECRETS = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "IG_USER_ID", "IG_ACCESS_TOKEN",
-           "GITHUB_TOKEN", "GH_TOKEN", "SECRETS_PAT")
+           "GITHUB_TOKEN", "GH_TOKEN", "SECRETS_PAT", "HANDOFF_KEY")
 
 
 def env(name, required=True):
@@ -115,6 +115,12 @@ def _asset(name):
         if a["name"] == name:
             return a
     raise RuntimeError(f"Video {name} not found on the draft release")
+
+
+def asset_exists(name):
+    rel = next((r for r in _gh("GET", "releases?per_page=100").json() if r["name"] == CFG["release_name"]), None)
+    return bool(rel) and any(a["name"] == name and a["state"] == "uploaded" for a in
+                             _gh("GET", f"releases/{rel['id']}/assets?per_page=100").json())
 
 
 def upload_asset(path, name):

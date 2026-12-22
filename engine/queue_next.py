@@ -9,6 +9,7 @@ import re
 import sys
 
 from common import ROOT, load_inbox, load_state, now
+from handoff import CERT
 
 PLACEHOLDER = "PASTE SCRIPT HERE"
 
@@ -21,6 +22,8 @@ def ideas():
 
 
 def pick(redo_only=False):
+    if not CERT.exists():
+        return {"do": "nothing", "why": "handoff.crt is missing: run the setup-key workflow first"}
     inbox, posts = load_inbox(), load_state()["posts"]
     by_id = {i["id"]: i for i in ideas()}
     for pid, post in posts.items():
@@ -30,8 +33,8 @@ def pick(redo_only=False):
                     "previous_caption": post["caption"], **by_id[pid]}
     if redo_only:
         return {"do": "nothing", "why": "no redo requested"}
-    if any(s["submitted_at"][:10] == now().date().isoformat() and not s.get("test") for s in inbox.values()):
-        return {"do": "nothing", "why": "today's reel is already submitted"}
+    if any(s["submitted_at"][:10] == now().date().isoformat() and s["rev"] == 1 and not s.get("test") for s in inbox.values()):
+        return {"do": "nothing", "why": "today's new reel is already submitted"}
     open_ideas = [i for i in by_id.values() if i["id"] not in inbox]
     for idea in open_ideas:
         if idea["script"] and PLACEHOLDER not in idea["script"]:

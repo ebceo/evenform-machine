@@ -4,7 +4,7 @@ Makes one @even.form reel a day, asks for approval on Telegram and publishes it 
 
 | When (Rome) | What | Where |
 |---|---|---|
-| 10:00 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude (not connected yet) |
+| 10:00 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
 | about every 15 min | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
 | 18:30 | Publishes the oldest approved reel, one a day | `publish` workflow |
 | Monday | Renews the Instagram token | `refresh-token` workflow |
@@ -36,11 +36,13 @@ Settings > Secrets and variables > Actions > New repository secret:
 | `IG_USER_ID` | the Instagram account ID shown in the Meta app |
 | `IG_ACCESS_TOKEN` | the token generated in the Meta app |
 | `SECRETS_PAT` | fine-grained GitHub token, this repo only, "Secrets: read and write". Lets the weekly renewal save the new Instagram token |
+| `HANDOFF_KEY` | created by the `setup-key` workflow, never by hand |
 
 This repo and its Actions logs are public. Never put a secret in a file, an issue or a commit.
 
 ## Files
 `ideas.md` queue, `posted.md` log, `inbox/` submitted reels, `state/pipeline.json` approvals.
+`handoff.crt` is the public half of the key that encrypts videos on their way from Claude to GitHub (safe to be public).
 Videos are stored on the draft release `reel-drafts`. Keep it a draft: publishing it makes the videos public.
 
 Tests: `python -m unittest discover tests`

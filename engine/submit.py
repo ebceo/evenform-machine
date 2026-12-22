@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+import handoff
 from caption import problems
 from common import CFG, INBOX, git_push, now, upload_asset
 
@@ -65,10 +66,14 @@ def main():
         size = os.path.getsize(path) / 1024 / 1024
         if size >= 20:
             sys.exit(f"Not submitted: still {size:.1f} MB after re-encoding")
-        upload_asset(path, asset)
+        extra = {}
+        if os.environ.get("GITHUB_ACTIONS"):
+            upload_asset(path, asset)
+        else:  # a Claude session: hand the video over encrypted
+            extra = {"sha256": handoff.sha256(path), "handoff": handoff.send(path, asset)}
     (INBOX / f"{a.id}.json").write_text(json.dumps({
         "id": a.id, "rev": a.rev, "title": a.title, "caption": text, "asset": asset, "test": a.test,
-        "submitted_at": now().isoformat()}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        "submitted_at": now().isoformat(), **extra}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     git_push([f"inbox/{a.id}.json"], f"reel {a.id} r{a.rev}: ready for approval")
     print(f"Submitted {asset} ({size:.1f} MB, {seconds:.1f} s)")
 

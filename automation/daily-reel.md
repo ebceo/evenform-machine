@@ -16,6 +16,7 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
    `Comment RESET for the free 7-Day Reset Guide`; exactly 5 hashtags.
    No "best", "proven" or promises, and only claims a reader can check. For `redo`, start from `previous_caption`.
 4. Submit: `python engine/submit.py work/<file>.mp4 work/caption.txt --id <id> --slug <slug> --title "<title>" --rev <rev>`
-   It checks the caption and video, stores the video on the draft release and pushes `inbox/<id>.json` to `main`.
-   GitHub then sends it to Telegram. If a check fails, fix the cause; never edit the checks.
-5. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
+   It checks the caption and video, pushes the video encrypted to a temporary branch, and pushes `inbox/<id>.json`
+   to `main`. GitHub then stores it on the draft release and sends it to Telegram. If a check fails, fix the cause; never edit the checks.
+5. Go back to step 1 once: after a redo, the day's new reel still has to be made. Make at most two reels in one run.
+6. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.

@@ -13,9 +13,10 @@ import tempfile
 
 import requests
 
+import handoff
 import instagram
 from caption import problems
-from common import (CFG, POSTED, clean, download_asset, env, git_push, load_inbox, load_state, now,
+from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_push, load_inbox, load_state, now,
                     save_state)
 
 GRACE_MIN = 45  # a press just before 18:30 may only be read a little after it
@@ -168,26 +169,39 @@ def poll(state):
 # ---------------------------------------------------------------- 2. new reels
 def send_new(state):
     for pid, sub in load_inbox().items():
-        post = state["posts"].get(pid)
-        rehearsed = post and post["status"] == "rehearsed" and CFG["publish_enabled"] and not post.get("test")
-        if post and post["rev"] >= sub["rev"] and not rehearsed:
-            continue
-        # a rehearsed reel needs a fresh approval once publishing is real; keep its edited caption
-        new = {k: sub[k] for k in ("rev", "title", "caption", "asset")}
-        if rehearsed:
-            new["caption"] = post["caption"]
-        new.update(status="pending", test=sub.get("test", False), sent_at=now().isoformat())
-        with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:
-            download_asset(new["asset"], tmp.name)
-            with open(tmp.name, "rb") as f:
-                sent = tg("sendVideo", files={"video": (new["asset"], f, "video/mp4")},
-                          chat_id=env("TELEGRAM_CHAT_ID"), caption=video_caption(new), width=1080, height=1920,
-                          supports_streaming="true", reply_markup=json.dumps(keyboard(pid, new["rev"])))
-        new["message_id"] = sent["message_id"]
-        if len(new["caption"]) > 1024:
-            say(new["caption"])
-        state["posts"][pid] = new
-        save_state(state)
+        try:
+            send_one(state, pid, sub)
+        except Exception as e:  # one broken video must not stop the others, or publishing
+            key = f"{pid}:{sub['rev']}"
+            print(f"{key} not sent: {clean(e)}")
+            if state.get("send_error") != key:
+                state["send_error"] = key
+                say(f"⚠️ I couldn't send #{pid} {sub['title']} for approval. I'll keep trying.\n{clean(e)}")
+
+
+def send_one(state, pid, sub):
+    post = state["posts"].get(pid)
+    rehearsed = post and post["status"] == "rehearsed" and CFG["publish_enabled"] and not post.get("test")
+    if post and post["rev"] >= sub["rev"] and not rehearsed:
+        return
+    if sub.get("handoff") and not asset_exists(sub["asset"]):
+        handoff.store(sub)
+    # a rehearsed reel needs a fresh approval once publishing is real; keep its edited caption
+    new = {k: sub[k] for k in ("rev", "title", "caption", "asset")}
+    if rehearsed:
+        new["caption"] = post["caption"]
+    new.update(status="pending", test=sub.get("test", False), sent_at=now().isoformat())
+    with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:
+        download_asset(new["asset"], tmp.name)
+        with open(tmp.name, "rb") as f:
+            sent = tg("sendVideo", files={"video": (new["asset"], f, "video/mp4")},
+                      chat_id=env("TELEGRAM_CHAT_ID"), caption=video_caption(new), width=1080, height=1920,
+                      supports_streaming="true", reply_markup=json.dumps(keyboard(pid, new["rev"])))
+    new["message_id"] = sent["message_id"]
+    if len(new["caption"]) > 1024:
+        say(new["caption"])
+    state["posts"][pid] = new
+    save_state(state)
 
 
 # ---------------------------------------------------------------- 3. publish

@@ -3,6 +3,7 @@ import datetime as dt
 import io
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "engine"))
 import caption  # noqa: E402
 import common  # noqa: E402
 import instagram  # noqa: E402
+import handoff  # noqa: E402
 import queue_next  # noqa: E402
 import tick  # noqa: E402
 
@@ -43,7 +45,7 @@ class Base(unittest.TestCase):
                 (tick, "tg", tg), (tick, "now", lambda: self.clock), (tick, "CFG", self.cfg),
                 (tick, "load_inbox", lambda: self.inbox), (tick, "save_state", lambda s: None),
                 (tick, "git_push", lambda *a: self.calls.append(("push", {}))), (tick, "POSTED", posted),
-                (tick, "download_asset", lambda *a: None),
+                (tick, "download_asset", lambda *a: None), (tick, "asset_exists", lambda n: False),
                 (instagram, "prepare", lambda *a: self.calls.append(("prepare", {})) or ("box1", "resumable")),
                 (instagram, "publish", lambda box: self.calls.append(("IG_PUBLISH", {"box": box})) or "m1"),
                 (instagram, "permalink", lambda m: "https://instagram.com/reel/x")]:
@@ -161,7 +163,8 @@ class Flow(Base):
         idea = {"id": "02", "slug": "s", "title": "T", "script": "x"}
         with mock.patch.object(queue_next, "load_state", lambda: self.state), \
                 mock.patch.object(queue_next, "load_inbox", lambda: self.inbox), \
-                mock.patch.object(queue_next, "ideas", lambda: [idea]):
+                mock.patch.object(queue_next, "ideas", lambda: [idea]), \
+                mock.patch.object(queue_next, "CERT", pathlib.Path(__file__)):
             job = queue_next.pick()
         self.assertEqual((job["do"], job["rev"], job["note"]), ("redo", 2, "darker room"))
         self.inbox["02"] = self.sub("02", rev=2)
@@ -198,6 +201,43 @@ class Flow(Base):
             self.write("hi", chat=987654)
         self.assertIn("987654", self.texts())
         self.assertNotIn("987654", out.getvalue() + str(self.state))
+
+
+class Handoff(Base):
+    def test_encrypted_round_trip_through_git(self):
+        d = pathlib.Path(self.tmp.name)
+
+        def sh(*a, cwd=d):
+            subprocess.run(a, cwd=cwd, check=True, capture_output=True)
+        sh("git", "init", "-q", "--bare", "origin.git")
+        sh("git", "clone", "-q", "origin.git", "repo")
+        for k, v in (("user.name", "t"), ("user.email", "t@example.com")):
+            sh("git", "config", k, v, cwd=d / "repo")
+        sh("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/CN=t",
+           "-keyout", "key.pem", "-out", "t.crt")
+        video, stored = os.urandom(3_000_000), []
+        (d / "v.mp4").write_bytes(video)
+        with mock.patch.object(handoff, "ROOT", d / "repo"), mock.patch.object(handoff, "CERT", d / "t.crt"), \
+                mock.patch.dict(os.environ, HANDOFF_KEY=(d / "key.pem").read_text().strip()), \
+                mock.patch.object(handoff, "upload_asset", lambda p, n: stored.append(pathlib.Path(p).read_bytes())):
+            sub = dict(self.sub("02"), sha256=handoff.sha256(d / "v.mp4"), handoff=handoff.send(d / "v.mp4", "02_1.mp4"))
+            sh("git", "clone", "-q", "-b", sub["handoff"], "origin.git", "look")
+            self.assertNotIn(video[:64], (d / "look" / "reel.enc").read_bytes())
+            self.inbox = {"02": sub}
+            tick.send_new(self.state)
+            tick.send_new(self.state)
+        self.assertEqual(stored, [video])
+        self.assertEqual(self.count("sendVideo"), 1)
+        left = subprocess.run(["git", "branch"], cwd=d / "origin.git", capture_output=True, text=True).stdout
+        self.assertEqual(left.strip(), "")
+
+    def test_broken_video_is_reported_once_and_does_not_block(self):
+        self.inbox = {"02": dict(self.sub("02"), handoff="handoff/x", sha256="0"), "03": self.sub("03")}
+        with mock.patch.object(handoff, "store", side_effect=RuntimeError("no")):
+            tick.send_new(self.state)
+            tick.send_new(self.state)
+        self.assertEqual(self.texts().count("couldn't send"), 1)
+        self.assertEqual(self.state["posts"]["03"]["status"], "pending")
 
 
 class Rules(unittest.TestCase):
