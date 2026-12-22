@@ -1,0 +1,36 @@
+{
+  "id": "c004",
+  "type": "carousel",
+  "pillar": "movement for beginners",
+  "hook": "Stop trying to *work out* for an hour.",
+  "subhook": "5 ways to move more without a gym. Save this.",
+  "slides": [
+    {
+      "title": "Walk while *taking calls*",
+      "body": "Use your phone meetings to move. Standing and walking during a twenty-minute call adds up to thousands of steps by the end of the week."
+    },
+    {
+      "title": "Use the *ten-minute rule*",
+      "body": "If you feel lazy, commit to just ten minutes of movement. You can stop after that, but usually, you will want to keep going."
+    },
+    {
+      "title": "Take the *stairs every time*",
+      "body": "Avoid the elevator for any floor under five. It is a simple way to build leg strength and heart health without a gym membership."
+    },
+    {
+      "title": "Park at the *back of lots*",
+      "body": "Choose the furthest parking spot at the store. Those extra sixty seconds of walking are an easy win for your daily movement goal."
+    },
+    {
+      "title": "Stretch while *watching screens*",
+      "body": "Instead of sitting on the sofa, sit on the floor and stretch. It improves mobility while you relax at the end of the day."
+    }
+  ],
+  "cta": {
+    "title": "Ready to move *more consistently*?",
+    "body": "A practical 7-day system to build calm food, morning, and evening habits. Free.",
+    "note": "Comment RESET and I'll send it straight to your DMs."
+  },
+  "caption": "Stop trying to work out for an hour.\n\n5 ways to move more without a gym:\n1. Walk while taking calls\n2. Use the ten-minute rule\n3. Take the stairs every time\n4. Park at the back of lots\n5. Stretch while watching screens\n\nSave this to stay active. Comment RESET and I'll send you the free 7-Day Reset Guide.\n\n#walking #movement #healthyhabits #consistency #simpleliving",
+  "source": "gemini"
+}

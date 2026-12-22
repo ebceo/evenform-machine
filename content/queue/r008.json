@@ -1,0 +1,86 @@
+{
+  "id": "r008",
+  "type": "reel",
+  "format": "broll",
+  "pillar": "focus & phone",
+  "title": "Clear your mind by *hiding notifications*",
+  "hook": "Constant phone notifications keep your brain in a state of quiet panic.",
+  "lines": [
+    {
+      "say": "Constant phone notifications keep your brain in a state of quiet panic.",
+      "broll": [
+        "phone screen lighting up",
+        "desk phone dark room"
+      ],
+      "emphasis": [
+        "quiet panic"
+      ]
+    },
+    {
+      "say": "Every ping pulls your attention away from what actually matters today.",
+      "broll": [
+        "empty desk wooden surface",
+        "notebook open pen"
+      ],
+      "emphasis": [
+        "pulls your attention"
+      ]
+    },
+    {
+      "say": "Take back your focus using three practical boundaries.",
+      "broll": [
+        "phone face down desk",
+        "calm minimalist desk setup"
+      ],
+      "emphasis": [
+        "practical boundaries"
+      ]
+    },
+    {
+      "say": "One. Turn off all non-human notifications on your screen.",
+      "broll": [
+        "phone settings screen dark",
+        "turning off phone screen"
+      ],
+      "emphasis": [
+        "turn off"
+      ]
+    },
+    {
+      "say": "Two. Put your phone in another room during deep work blocks.",
+      "broll": [
+        "phone on shelf away",
+        "closed door room light"
+      ],
+      "emphasis": [
+        "another room"
+      ]
+    },
+    {
+      "say": "Three. Check messages only at set times during the day.",
+      "broll": [
+        "wall clock ticking time",
+        "notebook pen wooden table"
+      ],
+      "emphasis": [
+        "set times"
+      ]
+    },
+    {
+      "say": "Silence your phone and watch your concentration return.",
+      "broll": [
+        "peaceful desk morning light",
+        "window view green trees"
+      ],
+      "emphasis": [
+        "concentration return"
+      ]
+    }
+  ],
+  "cta_say": "Want the full seven-day reset? Comment RESET and I'll send it to you, free.",
+  "cta_broll": [
+    "sunlight on wooden desk"
+  ],
+  "caption": "Constant phone notifications keep your brain in a state of quiet panic.\n\nTake back your focus:\n1. Turn off non-human alerts\n2. Put your phone in another room\n3. Check messages at set times\n\nComment RESET for the free 7-Day Reset Guide.\n\n#focus #productivity #digitaldetox #healthyhabits",
+  "source": "gemini"
+}
