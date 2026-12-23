@@ -9,7 +9,7 @@ import tempfile
 
 import handoff
 import instagram
-from common import CFG, ROOT, TZ, clean
+from common import CFG, ROOT, TZ, clean, load_inbox
 
 FILE = ROOT / "state" / "stats.enc"
 KEEP_DAYS = 90
@@ -86,7 +86,9 @@ def reach_yesterday(now, problems):
 
 def snapshot(state, now, problems):
     me = instagram.api("GET", instagram.user_id(), fields="followers_count,media_count")
-    titles = {p["permalink"]: f"#{i} {p['title']}" for i, p in state["posts"].items() if p.get("permalink")}
+    inbox = load_inbox()
+    titles = {p["permalink"]: f"#{i} {p['title']} [{inbox.get(i, {}).get('style', 'evenform')}]"
+              for i, p in state["posts"].items() if p.get("permalink")}
     reels = {}
     media = instagram.api("GET", f"{instagram.user_id()}/media", limit=25,
                           fields="id,caption,permalink,timestamp,media_product_type,like_count,comments_count")

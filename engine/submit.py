@@ -1,6 +1,6 @@
 """Hand a finished reel to the pipeline: check it, store it on the draft release, queue it for Telegram.
 
-python engine/submit.py VIDEO.mp4 CAPTION.txt --id 02 --slug sleep-needs --title "..." --rev 1
+python engine/submit.py VIDEO.mp4 CAPTION.txt --id 02 --slug sleep-needs --title "..." --rev 1 --style evenform
 """
 import argparse
 import json
@@ -41,6 +41,7 @@ def main():
     ap.add_argument("--slug", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--rev", type=int, default=1)
+    ap.add_argument("--style", required=True, help='main style, then the second one if there is one: "kurzgesagt, graph"')
     ap.add_argument("--test", action="store_true", help="test clip: can never be published")
     a = ap.parse_args()
 
@@ -73,6 +74,7 @@ def main():
             extra = {"sha256": handoff.sha256(path), "handoff": handoff.send(path, asset)}
     (INBOX / f"{a.id}.json").write_text(json.dumps({
         "id": a.id, "rev": a.rev, "title": a.title, "caption": text, "asset": asset, "test": a.test,
+        "style": a.style.strip().lower(),
         "submitted_at": now().isoformat(), **extra}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     git_push([f"inbox/{a.id}.json"], f"reel {a.id} r{a.rev}: ready for approval")
     print(f"Submitted {asset} ({size:.1f} MB, {seconds:.1f} s)")

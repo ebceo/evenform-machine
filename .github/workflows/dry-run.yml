@@ -18,7 +18,7 @@ jobs:
           git config user.name "evenform-machine"
           git config user.email "machine@users.noreply.github.com"
           bash tests/make_test_clip.sh work
-          python engine/submit.py work/test.mp4 work/caption.txt --id 00 --slug dry-run --title "Dry run test" --rev ${{ github.run_number }} --test
+          python engine/submit.py work/test.mp4 work/caption.txt --id 00 --slug dry-run --title "Dry run test" --rev ${{ github.run_number }} --style test --test
         env:
           GITHUB_TOKEN: ${{ github.token }}
   send:

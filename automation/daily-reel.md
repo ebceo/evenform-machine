@@ -6,7 +6,8 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
 1. In the repo, on an up-to-date `main`: `pip install -q -r requirements.txt`, then `python engine/queue_next.py`
    (add `--redo-only` if your prompt says so). If it says `nothing`, stop there.
    Then run `git push --dry-run origin HEAD:refs/heads/handoff/test`. If it is refused, stop and say so: a reel made now could not be delivered.
-2. Make the reel with `/evenform-reel`, using `script` word for word and `title` as the hook title. Work in `work/` (git-ignored).
+2. Choose the style first (see "Styles" below). Then make the reel, using `script` word for word and `title` as the hook title.
+   Work in `work/` (git-ignored). `/evenform-reel` gives the rules for every style: brand colours, on-screen text, recap, sound, export.
    - Voice: Kokoro `bm_george`, speed 1.0. Do not use vidIQ or any paid generator.
    - This machine has no GPU: use `GL=swiftshader`, and render time ranges in parallel.
    - Look at the three preview stills and a frame from every shot yourself. Fix problems before the full render.
@@ -16,8 +17,38 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
    hook line; the points as a short list; a line with "Save this"; one question;
    `Comment RESET for the free 7-Day Reset Guide`; exactly 5 hashtags.
    No "best", "proven" or promises, and only claims a reader can check. For `redo`, start from `previous_caption`.
-4. Submit: `python engine/submit.py work/<file>.mp4 work/caption.txt --id <id> --slug <slug> --title "<title>" --rev <rev>`
+4. Submit: `python engine/submit.py work/<file>.mp4 work/caption.txt --id <id> --slug <slug> --title "<title>" --rev <rev> --style "<style>"`
    It checks the caption and video, pushes the video encrypted to a temporary branch, and pushes `inbox/<id>.json`
    to `main`. GitHub then stores it on the draft release and sends it to Telegram. If a check fails, fix the cause; never edit the checks.
 5. Go back to step 1 once: after a redo, the day's new reel still has to be made. Make at most two reels in one run.
 6. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
+
+## Styles
+
+All the installed animation skills may be used. Read the SKILL.md of the ones you choose.
+
+| Script is about | Style |
+|---|---|
+| habits, routines, things a person does | `evenform` (the 3D mannequin of `/evenform-reel`, built with `/zach-d-films`) |
+| "what if", what happens in the body or over time | `zach-d-films` |
+| one simple idea, a mindset | `minimalistic-graphics` or `dan-koe` |
+| a small story, a before and after | `stick-figure` |
+| an object and its parts (phone, desk, plate, bag) | `breakdown` |
+| a path, a day or a plan from start to finish | `map-route` |
+| numbers, growth, comparisons | `graph` |
+| a fact with a history or a reason | `vox` |
+| big scale, time, sleep, science | `kurzgesagt` |
+| a mood or a game joke that fits the topic | `low-poly`, `ps2`, `minecraft`, `roblox`, `sims`, `anthropic` |
+
+- `style` in the output of `queue_next.py` is the owner's choice: use it. If it is empty, choose with the table.
+- `recent_styles` lists the last ones, newest first. Do not use the same main style twice in a row, unless the owner asked for it.
+- One main style per reel. A second one is allowed for one or two shots when it shows a line better, for example a `graph` for a number.
+  Never put many styles in one reel: it must look like one film.
+- Most of these skills come with a short built-in scene. Build new scenes for the script, one shot per line, as the skill explains.
+  Never submit the built-in scene, and never leave a line without its own picture.
+- Every style uses the Evenform colours (navy #041729, off-white #FAFAFA, blue #2E9BFF) instead of its own, with the fonts, text area,
+  `@EVEN.FORM`, hook title, recap, voice and sound rules of `/evenform-reel`. No music, also where a skill adds it.
+  The mannequin rules apply only when there is a person in 3D. No names, logos or characters of real brands, films or games.
+- If a style does not reach the quality of video 01 after two tries, make the reel in the `evenform` style and say so in the summary.
+- For `redo`: keep the style, unless `note` asks for another one.
+- `--style` takes the main style, then the second one if there is one: `"kurzgesagt, graph"`.

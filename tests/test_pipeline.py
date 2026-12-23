@@ -450,6 +450,26 @@ class Stats(unittest.TestCase):
                 self.assertEqual(stats_mod.load_history()["2027-01-10"]["followers"], 7654321)
 
 
+class Styles(unittest.TestCase):
+    def test_style_line_is_not_spoken(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "ideas.md"
+            f.write_text("# Ideas\n\n## 02 | a | Old one\n\nLine one.\nStyle: is a word here.\n")
+            with mock.patch.object(queue_next, "IDEAS", f):
+                idea, problem = queue_next.add("New one", "Style: Graph\nSleep more.\nMove more.")
+                self.assertIsNone(problem)
+                self.assertEqual((idea["style"], idea["script"]), ("graph", "Sleep more.\nMove more."))
+                old, new = queue_next.ideas()
+                self.assertEqual((new["style"], new["script"]), ("graph", "Sleep more.\nMove more."))
+                self.assertEqual((old["style"], old["script"]), ("", "Line one.\nStyle: is a word here."))
+                self.assertIsNone(queue_next.add("Only a style", "Style: graph")[0])
+
+    def test_last_styles_newest_first_without_tests(self):
+        inbox = {"00": {"submitted_at": "3", "test": True, "style": "test"}, "01": {"submitted_at": "1"},
+                 "02": {"submitted_at": "2", "style": "vox, graph"}}
+        self.assertEqual(queue_next.recent_styles(inbox), ["vox", "evenform"])
+
+
 class Commands(Base):
     def test_stats_is_only_noted_while_reading_messages(self):
         self.write("/stats")

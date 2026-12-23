@@ -112,7 +112,8 @@ def refresh_message(pid, post):
 
 
 NEW_HELP = ("Send the title on the first line and the script below it, one line per shot. For example:\n\n"
-            "/new 5 rules for better sleep\nGo to bed at the same time.\nKeep the room dark.")
+            "/new 5 rules for better sleep\nGo to bed at the same time.\nKeep the room dark.\n\n"
+            "To choose the look, start the script with a line like: Style: graph")
 
 
 def add_script(state, text):
@@ -122,6 +123,7 @@ def add_script(state, text):
         say(f"⚠️ Script not added: {problem}.\n\n{NEW_HELP}")
         return
     say(f"📝 {label(idea['id'], idea)}: script saved, {len([x for x in idea['script'].splitlines() if x.strip()])} lines. "
+        f"Style: {idea['style'] or 'I choose the one that fits'}. "
         "It's in the queue for the morning run, which makes one new reel a day.")
 
 
