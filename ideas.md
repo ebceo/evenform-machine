@@ -19,3 +19,17 @@ PASTE SCRIPT HERE
 ## 05 | time-rules | Time rules
 
 PASTE SCRIPT HERE
+
+## 06 | how-much-sleep-do-you-actually-need | How much sleep do you actually need?
+
+How much sleep do you actually need?
+Babies, four to twelve months: twelve to sixteen hours, with naps.
+Toddlers: eleven to fourteen hours, with naps.
+Ages three to five: ten to thirteen hours, with naps.
+Ages six to twelve: nine to twelve hours.
+Teens: eight to ten hours.
+Adults: seven hours or more.
+Now count back from your alarm.
+Up at seven? Be asleep by midnight.
+That's your latest, not your goal.
+Save this, and set a bedtime alarm tonight.
