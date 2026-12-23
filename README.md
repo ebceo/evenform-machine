@@ -25,6 +25,10 @@ Who comments `guide_keyword` (config.json) on a post gets one private message wi
 The Meta app must be published (Live). People are remembered only as keyed hashes. An empty `guide_url` turns it off.
 Off since 22 Dec 2026: Beacons answers RESET comments itself. To use it as a backup, set `guide_url` to `https://beacons.ai/evenform`.
 
+## Numbers
+After `stats_time` (config.json) the bot sends followers, reach and the last three reels; on Mondays also the week.
+`/stats` asks for them at any time. The history is encrypted (`state/stats.enc`), because this repo is public.
+
 ## Test
 Actions > dry-run > Run workflow sends a test clip with the three buttons. It can never be published.
 `check-instagram` tests the token and the upload without posting.

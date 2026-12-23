@@ -18,6 +18,7 @@ import instagram  # noqa: E402
 import handoff  # noqa: E402
 import queue_next  # noqa: E402
 import replies  # noqa: E402
+import stats  # noqa: E402
 import tick  # noqa: E402
 
 GOOD = ("Your sleep needs change with age.\n\nSave this for tonight.\nHow many hours do you get?\n"
@@ -362,6 +363,98 @@ class Guides(unittest.TestCase):
         for _ in range(3):
             self.run_once()
         self.assertEqual(len(self.state["guides"]["sent"]), 2)
+
+
+class Stats(unittest.TestCase):
+    def setUp(self):
+        self.said, self.saved, self.refuse, self.views = [], {}, (), 100
+        for target, name, val in [
+                (instagram, "api", self.api), (instagram, "user_id", lambda: "me"),
+                (instagram, "token_kind", lambda: "facebook"), (instagram, "token_info", lambda: {"expires_at": 0}),
+                (stats, "load_history", lambda: dict(self.saved)), (stats, "save_history", self.saved.update)]:
+            p = mock.patch.object(target, name, val)
+            p.start()
+            self.addCleanup(p.stop)
+        self.state = {"posts": {"01": {"title": "Cheat codes", "permalink": "https://ig/1"}}}
+
+    def api(self, method, path, **p):
+        if path == "me":
+            return {"followers_count": self.views // 10}
+        if path == "me/media":
+            return {"data": [{"id": "1", "permalink": "https://ig/1", "timestamp": "2027-01-10T17:30:00+0000", "like_count": 5,
+                              "media_product_type": "REELS", "comments_count": 2},
+                             {"id": "2", "timestamp": "2027-01-10T17:30:00+0000", "media_product_type": "FEED"}]}
+        if path == "me/insights":
+            return {"data": [{"name": "reach", "total_value": {"value": 80, "breakdowns": [{"results": [
+                {"dimension_values": ["FOLLOWER"], "value": 20}, {"dimension_values": ["NON_FOLLOWER"], "value": 60}]}]}}]}
+        names = p["metric"].split(",")
+        if set(names) & set(self.refuse):
+            raise RuntimeError("Instagram error 100/None: bad metric")
+        n = {"views": self.views, "reach": 80, "saved": 3, "shares": 1, "ig_reels_avg_watch_time": 9500}
+        return {"data": [{"name": k, "values": [{"value": n[k]}]} for k in names]}
+
+    def go(self, when):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            stats.run(self.state, when, self.said.append)
+        return out.getvalue()
+
+    def test_once_a_day_with_change_and_a_week_on_monday(self):
+        self.go(at(9, 59, 11))
+        self.assertEqual(self.said, [])
+        log = self.go(at(10, 5, 11)) + self.go(at(11, 5, 11))  # a Monday
+        self.assertEqual(len(self.said), 2)
+        self.assertIn("#01 Cheat codes", self.said[0])
+        self.assertIn("75% of them not followers", self.said[0])
+        self.assertIn("9.5 s", self.said[0])
+        self.assertIn("1 reel · 100 views · 3 saves", self.said[1])
+        self.views = 150
+        log += self.go(at(10, 5, 12))
+        self.assertEqual(len(self.said), 3)
+        self.assertIn("150 views (+50)", self.said[2])
+        self.assertIn("Followers: 15 (+5)", self.said[2])
+        self.assertNotRegex(log + str(self.state), r"100|150")  # public log and state
+
+    def test_refused_metric_is_left_out_not_zero(self):
+        self.refuse = ("saved",)
+        self.go(at(10, 5, 12))
+        self.assertIn("100 views", self.said[0])
+        self.assertNotIn("🔖", self.said[0])
+        self.assertIn("saved: Instagram error 100", self.said[0])
+
+    def test_problem_is_told_once_and_tried_again(self):
+        with mock.patch.object(instagram, "api", side_effect=RuntimeError("Instagram error 10/None: no permission")):
+            self.go(at(10, 5, 12))
+            self.go(at(11, 5, 12))
+        self.assertEqual(len(self.said), 1)
+        self.go(at(12, 5, 12))
+        self.assertIn("Your numbers", self.said[1])
+
+    def test_token_warning(self):
+        end = int(at(10, 5, 17).timestamp())
+        with mock.patch.object(instagram, "token_info", lambda: {"expires_at": 0, "data_access_expires_at": end}):
+            self.go(at(10, 5, 12))
+        self.assertIn("ends in 5 days", self.said[0])
+
+    def test_history_is_encrypted_and_readable_again(self):
+        with tempfile.TemporaryDirectory() as d:
+            key, cert, enc = f"{d}/k", f"{d}/c", pathlib.Path(d) / "s.enc"
+            subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/CN=t", "-keyout", key,
+                            "-out", cert], check=True, capture_output=True)
+            mock.patch.stopall()
+            with mock.patch.object(handoff, "CERT", cert), mock.patch.object(stats, "FILE", enc), \
+                    mock.patch.dict(os.environ, HANDOFF_KEY=pathlib.Path(key).read_text().strip()):
+                stats_mod = stats
+                stats_mod.save_history({"2027-01-10": {"followers": 7654321}})
+                self.assertNotIn(b"7654321", enc.read_bytes())
+                self.assertEqual(stats_mod.load_history()["2027-01-10"]["followers"], 7654321)
+
+
+class Commands(Base):
+    def test_stats_is_only_noted_while_reading_messages(self):
+        self.write("/stats")
+        self.assertTrue(self.state["stats"]["asked"])
+        self.assertEqual(self.count("sendMessage"), 0)
 
 
 class Account(unittest.TestCase):

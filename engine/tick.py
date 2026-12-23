@@ -4,6 +4,7 @@
 2. send newly submitted reels for approval
 3. after 18:30 Rome time, publish the oldest approved reel (one a day)
 4. send the free guide to people who commented the keyword
+5. send the Instagram numbers: every morning, on Mondays for the week, and on /stats
 
 Everything is driven by state/pipeline.json, so running it twice is safe.
 """
@@ -19,6 +20,7 @@ import handoff
 import instagram
 import queue_next
 import replies
+import stats
 from caption import problems
 from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_push, load_inbox, load_state, now,
                     save_state)
@@ -141,11 +143,14 @@ def on_text(state, msg):
             sent = say(NEW_HELP.replace("/new ", ""), reply_markup={"force_reply": True})
             state["awaiting"] = {"kind": "new", "prompt": sent["message_id"]}
         return
+    if re.match(r"/stats(?:@\w+)?(?=\s|$)", text, flags=re.I):
+        state.setdefault("stats", {})["asked"] = True  # answered at the end of this run, after publishing
+        return
     if text.startswith("/"):
         lines = [f"{label(i, p)}: {p['status']}" for i, p in state["posts"].items() if p["status"] != "published"]
         lines += queue_lines(state)
         mode = "ON" if CFG["publish_enabled"] else "OFF (dry run)"
-        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new")
+        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new\nFor your numbers, send /stats")
         return
     waiting = state.get("awaiting") or {}
     reply_to = (msg.get("reply_to_message") or {}).get("message_id")
@@ -331,12 +336,13 @@ def main():
     save_state(state)
     git_push(["state", "posted.md", "ideas.md"], "pipeline: update")
     if len(steps) > 1 and not failed:
-        try:  # last, after everything is saved, so a problem here can never touch a reel
-            replies.send_guides(state, now(), say)
-        except (Exception, SystemExit) as e:
-            print(f"guides failed: {clean(e)}")
-        save_state(state)
-        git_push(["state"], "pipeline: guides")
+        for extra in (replies.send_guides, stats.run):
+            try:  # last, after everything is saved, so a problem here can never touch a reel
+                extra(state, now(), say)
+            except (Exception, SystemExit) as e:
+                print(f"{extra.__name__} failed: {clean(e)}")
+            save_state(state)
+            git_push(["state"], "pipeline: guides and stats")
     sys.exit(failed)
 
 
