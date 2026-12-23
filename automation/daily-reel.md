@@ -23,6 +23,20 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
 5. Go back to step 1 once: after a redo, the day's new reel still has to be made. Make at most two reels in one run.
 6. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
 
+## Direction
+
+Before building, write a shot plan in `work/plan.md`: for every line, its movement, light, camera and sound, with times taken from the voice.
+Nothing is left to a default. Then check each shot against this list:
+
+- **Movement:** nothing moves at constant speed. Start slowly, arrive slowly. Before a jump, a throw or a big move, a short move the other way.
+- **Follow-through:** when the main thing stops, loose or light parts stop later (0.3 to 0.5 s): hands, cloth, a lamp, a label.
+- **Light:** one bright point per shot, on the thing the line is about. The rest is darker. Never light everything equally.
+- **Camera:** one slow move per shot, with a reason: closer for a detail, wider for a result.
+- **Sound:** every visible impact, whoosh, step or click has its own sound, on the same frame. No music.
+- **Contrast:** when a line compares two things, show both in one frame (a split, a wipe, before and after).
+- **First two seconds:** something already moves on frame 1, and the picture makes sense without sound.
+- **Text:** new words appear with the voice. The old line is gone before the next one comes; two lines never overlap.
+
 ## Styles
 
 All the installed animation skills may be used. Read the SKILL.md of the ones you choose.
