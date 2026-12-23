@@ -36,5 +36,8 @@
     ],
     "tries": {}
   },
-  "last_published": "2026-12-22"
+  "last_published": "2026-12-22",
+  "stats": {
+    "asked": true
+  }
 }
