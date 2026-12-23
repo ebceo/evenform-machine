@@ -6,6 +6,9 @@ import requests
 
 from common import CFG, clean, env, signed_asset_url
 
+# Instagram's "AI info" label: the voice is AI, and unlabelled realistic AI is not recommended to new people.
+AI_LABEL = {"is_ai_generated": "true"} if CFG.get("ai_label") else {}
+
 
 def token_kind():
     """Instagram Login tokens start with IG; Facebook Login tokens start with EAA."""
@@ -121,7 +124,7 @@ def user_id():
 
 def _resumable(path, caption):
     box = api("POST", f"{user_id()}/media", media_type="REELS", upload_type="resumable",
-              caption=caption, share_to_feed="true")
+              caption=caption, share_to_feed="true", **AI_LABEL)
     url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{box['id']}"
     with open(path, "rb") as f:
         r = requests.post(url, data=f, timeout=600, headers={
@@ -134,7 +137,7 @@ def _resumable(path, caption):
 
 def _from_link(asset, caption):
     return api("POST", f"{user_id()}/media", media_type="REELS", video_url=signed_asset_url(asset),
-               caption=caption, share_to_feed="true")["id"]
+               caption=caption, share_to_feed="true", **AI_LABEL)["id"]
 
 
 def status(container):
@@ -172,6 +175,15 @@ def publish(container):
 
 def permalink(media_id):
     return api("GET", media_id, fields="permalink").get("permalink", "")
+
+
+def ai_label(media_id):
+    """What Instagram itself says about the AI label of a published post: on, off or unknown."""
+    try:
+        on = api("GET", media_id, fields="is_ai_generated").get("is_ai_generated")
+    except Exception:  # only a check: it must never disturb publishing
+        on = None
+    return "unknown" if on is None else "on" if on else "off"
 
 
 def find_published(caption):

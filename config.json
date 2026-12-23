@@ -1,5 +1,6 @@
 {
   "publish_enabled": true,
+  "ai_label": true,
   "publish_time": "18:30",
   "timezone": "Europe/Rome",
   "graph_version": "v26.0",

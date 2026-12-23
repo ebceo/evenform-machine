@@ -525,5 +525,29 @@ class Rules(unittest.TestCase):
         self.assertEqual([i["id"] for i in queue_next.ideas()][:4], ["02", "03", "04", "05"])
 
 
+class AiLabelTest(unittest.TestCase):
+    def test_both_upload_methods_ask_for_the_label(self):
+        sent = []
+
+        def api(method, path, **params):
+            sent.append(params)
+            return {"id": "box", "uri": "https://upload"}
+        done = mock.Mock(status_code=200, json=lambda: {"success": True})
+        with mock.patch.object(instagram, "api", api), mock.patch.object(instagram, "user_id", lambda: "me"), \
+                mock.patch.object(instagram, "signed_asset_url", lambda a: "https://x"), \
+                mock.patch.object(instagram.requests, "post", return_value=done), \
+                mock.patch.dict(os.environ, IG_ACCESS_TOKEN="EAAx"):
+            instagram._resumable(__file__, "c")
+            instagram._from_link("a", "c")
+        self.assertEqual([p.get("is_ai_generated") for p in sent], ["true", "true"])
+
+    def test_reading_the_label_never_fails(self):
+        for answer, want in (({"is_ai_generated": True}, "on"), ({"is_ai_generated": False}, "off"), ({}, "unknown")):
+            with mock.patch.object(instagram, "api", return_value=answer):
+                self.assertEqual(instagram.ai_label("m"), want)
+        with mock.patch.object(instagram, "api", side_effect=OSError("down")):
+            self.assertEqual(instagram.ai_label("m"), "unknown")
+
+
 if __name__ == "__main__":
     unittest.main()

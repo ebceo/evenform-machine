@@ -269,13 +269,13 @@ def next_due(state, when):
     return min(ready)[1] if ready else None
 
 
-def finish(state, pid, post, link):
+def finish(state, pid, post, link, note=""):
     post.update(status="published", permalink=link, published_at=now().isoformat())
     state["last_published"] = now().date().isoformat()
     with open(POSTED, "a", encoding="utf-8") as f:
         f.write(f"| {now():%Y-%m-%d %H:%M} | {pid} | {post['title'].replace('|', '/')} | {link} |\n")
     save_state(state)
-    say(f"🚀 Published {label(pid, post)}\n{link}")
+    say(f"🚀 Published {label(pid, post)}\n{link}{note}")
 
 
 def publish_due(state):
@@ -319,7 +319,7 @@ def publish_due(state):
         link = instagram.permalink(media)
     except Exception:
         link = "(link not found)"
-    finish(state, pid, post, link)
+    finish(state, pid, post, link, f"\nAI label: {instagram.ai_label(media)}" if instagram.AI_LABEL else "")
 
 
 def main():
