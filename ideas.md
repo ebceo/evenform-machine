@@ -41,7 +41,7 @@ Day one. Clean your room.
 Day two. Delete three apps you don't need.
 Day three. Go for a thirty-minute walk.
 Day four. Write down where your money went.
-Day five. Message someone you miss.
+Day five. Cook one meal at home.
 Day six. Pick one habit for January.
 Day seven. Go to bed on time.
 Comment RESET for the free guide.
