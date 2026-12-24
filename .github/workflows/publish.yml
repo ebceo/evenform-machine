@@ -1,10 +1,14 @@
 name: publish
 # Starts early and waits, because GitHub often starts scheduled jobs late.
-# Cron is UTC: 18:30 in Rome is 17:30 UTC in winter and 16:30 UTC in summer.
+# Two starts for each time in config.json "post_times". Cron is UTC: Rome is UTC+1 in winter and UTC+2 in summer.
 on:
   schedule:
-    - cron: "11 15 * * *"
+    - cron: "41 8 * * *" # 13:00
+    - cron: "41 9 * * *"
+    - cron: "11 15 * * *" # 18:30
     - cron: "41 15 * * *"
+    - cron: "11 18 * * *" # 21:30
+    - cron: "41 18 * * *"
 permissions:
   contents: write
 jobs:

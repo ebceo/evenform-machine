@@ -26,6 +26,7 @@ from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_p
                     save_state)
 
 GRACE_MIN = 45  # a press just before 18:30 may only be read a little after it
+MIN_GAP = dt.timedelta(hours=1)  # two reels are never closer than this
 
 
 # ---------------------------------------------------------------- telegram
@@ -76,11 +77,7 @@ def on_button(state, cq):
             note = "A new version is on its way. Approve that one."
         else:
             post.update(status="approved", approved_at=now().isoformat(), fails=0)
-            when = slot(now())
-            note = f"✅ {label(pid, post)}: approved for {when:%a %d %b}, {CFG['publish_time']} Rome time."
-            if sum(p["status"] == "approved" and not p.get("test") for p in state["posts"].values()) > 1 and CFG["posts_per_day"] > 1:
-                note += (f"\nMore than one reel is approved: they go out oldest first, at {CFG['early_time']} "
-                         f"and {CFG['publish_time']}, at most {CFG['posts_per_day']} a day.")
+            note = f"✅ {label(pid, post)}: approved {when_text(plan(state, now())[pid], now())}."
             if post.get("test") or not CFG["publish_enabled"]:
                 note += "\nDRY RUN: nothing will be posted on Instagram."
     elif action == "redo":
@@ -152,7 +149,9 @@ def on_text(state, msg):
         state.setdefault("stats", {})["asked"] = True  # answered at the end of this run, after publishing
         return
     if text.startswith("/"):
-        lines = [f"{label(i, p)}: {p['status']}" for i, p in state["posts"].items() if p["status"] != "published"]
+        times = plan(state, now())
+        lines = [f"{label(i, p)}: {p['status']}" + (f" {when_text(times[i], now())}" if i in times else "")
+                 for i, p in state["posts"].items() if p["status"] != "published"]
         lines += queue_lines(state)
         mode = "ON" if CFG["publish_enabled"] else "OFF (dry run)"
         say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new\nFor your numbers, send /stats")
@@ -258,36 +257,58 @@ def send_one(state, pid, sub):
 
 
 # ---------------------------------------------------------------- 3. publish
-def slot(when):
-    """The publishing time a press at `when` belongs to."""
-    h, m = map(int, CFG["publish_time"].split(":"))
-    today = when.replace(hour=h, minute=m, second=0, microsecond=0)
-    return today if when <= today + dt.timedelta(minutes=GRACE_MIN) else today + dt.timedelta(days=1)
+def slots(day):
+    """The posting times of the day `day` falls on."""
+    return [day.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in sorted(CFG["post_times"])]
+
+
+def waiting(state):
+    """Approved reels that are not out yet, oldest approval first."""
+    return [i for _, i in sorted((p["approved_at"], i) for i, p in state["posts"].items() if p["status"] in ("approved", "publishing"))]
+
+
+def published_times(state):
+    return [dt.datetime.fromisoformat(p["published_at"]) for p in state["posts"].values() if p.get("published_at")]
 
 
 def next_due(state, when):
-    """The reel to post now: the oldest approved one, from the evening slot on.
-    With two or more approved, the first may go at `early_time`. `due_at` moves one reel to its own time."""
-    def clock(name):
-        h, m = map(int, CFG[name].split(":"))
-        return when.replace(hour=h, minute=m, second=0, microsecond=0)
-    posts = [(p["approved_at"], i, p) for i, p in sorted(state["posts"].items()) if p["status"] in ("approved", "publishing")]
-    own = [x for x in posts if x[2].get("due_at") and dt.datetime.fromisoformat(x[2]["due_at"]) <= when]
-    free = [x for x in posts if not x[2].get("due_at")]
-    ready = list(own)
-    if when >= clock("publish_time"):
-        ready += [x for x in free if slot(dt.datetime.fromisoformat(x[0])) <= when]
-    elif when >= clock("early_time") and CFG["posts_per_day"] > 1 and state.get("last_published") != when.date().isoformat():
-        real = [x for x in free if not x[2].get("test")]
-        ready += real if len(real) > 1 else []
-    return min(ready)[1] if ready else None
+    """The reel to post now. Each posting time takes one reel: the oldest approved one.
+    A late start still posts, until the next posting time. An approval after the time waits for the next one."""
+    passed = [s for s in slots(when) if s <= when]
+    if not passed or any(t >= passed[-1] or when - t < MIN_GAP for t in published_times(state)):
+        return None
+    limit = passed[-1] + dt.timedelta(minutes=GRACE_MIN)
+    ready = [i for i in waiting(state) if dt.datetime.fromisoformat(state["posts"][i]["approved_at"]) <= limit]
+    return ready[0] if ready else None
 
 
-def day_full(state, when):
-    """True when today's reels are out, or the last one is too recent."""
-    times = [dt.datetime.fromisoformat(p["published_at"]) for p in state["posts"].values() if p.get("published_at")]
-    today = sum(t.date() == when.date() for t in times)
-    return today >= CFG["posts_per_day"] or any(when - t < dt.timedelta(hours=CFG["min_gap_hours"]) for t in times)
+def plan(state, when):
+    """{id: posting time} for every approved reel, as things stand at `when`."""
+    out, queue = {}, waiting(state)
+    now_due = next_due(state, when)
+    if now_due:
+        out[now_due] = when
+        queue.remove(now_due)
+    free = [s for d in range(len(queue) + 1) for s in slots(when + dt.timedelta(days=d)) if s > when]
+    return {**out, **dict(zip(queue, free))}
+
+
+def when_text(t, when):
+    return "in a few minutes" if t <= when else f"for {t:%a %d %b}, {t:%H:%M} Rome time"
+
+
+def remind(state):
+    """In the hour before a posting time: nothing is approved, but a reel has been waiting for hours. Once a day."""
+    today = now().date().isoformat()
+    if waiting(state) or state.get("reminded") == today:
+        return
+    old = [(p["sent_at"], i) for i, p in state["posts"].items() if p["status"] == "pending" and not p.get("test")
+           and now() - dt.datetime.fromisoformat(p["sent_at"]) > dt.timedelta(hours=3)]
+    soon = next((s for s in slots(now()) if dt.timedelta(0) < s - now() <= dt.timedelta(hours=1)), None)
+    if old and soon:
+        pid = min(old)[1]
+        state["reminded"] = today
+        say(f"⏰ {label(pid, state['posts'][pid])} is not approved yet. Press ✅ Publish on the video and it goes out at {soon:%H:%M}.")
 
 
 def finish(state, pid, post, link, note=""):
@@ -307,8 +328,6 @@ def publish_due(state):
     if post.get("test") or not CFG["publish_enabled"]:
         post["status"] = "rehearsed"
         say(f"🧪 DRY RUN: {label(pid, post)} would have been published now. Nothing was posted.")
-        return
-    if day_full(state, now()):
         return
     try:
         box = post.get("container")
@@ -346,7 +365,7 @@ def publish_due(state):
 def main():
     state = load_state()
     failed = False
-    steps = [poll, send_new, publish_due] if env("TELEGRAM_CHAT_ID", False) else [poll]
+    steps = [poll, send_new, publish_due, remind] if env("TELEGRAM_CHAT_ID", False) else [poll]
     if len(steps) == 1:
         print("TELEGRAM_CHAT_ID is not set. Send the bot a message and run this again: it replies with your chat ID.")
     for step in steps:

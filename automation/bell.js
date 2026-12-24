@@ -19,17 +19,19 @@ function github(env, path, init = {}) {
   });
 }
 
-async function startTick(env) {
+async function startTick(env, always = false) {
   const r = await github(env, "runs?per_page=5");
   if (!r.ok) throw new Error(`GitHub refused the token: ${r.status}`);
   const { workflow_runs: runs } = await r.json();
-  if (runs.some((x) => x.status !== "completed")) return "already running";
+  if (!always && runs.some((x) => x.status !== "completed")) return "already running";
   const go = await github(env, "dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) });
   if (!go.ok) throw new Error(`GitHub did not start the run: ${go.status}`);
   return "started";
 }
 
 export async function ring(env, minute) {
+  // At :00, :15, :30 and :45 first, so posts leave on the minute and a failed try is repeated.
+  if (minute % 15 === 0) await startTick(env, true).catch((e) => console.log(String(e)));
   // No offset: the messages stay on Telegram until `tick` has read and saved them.
   const got = await telegram(env, "getUpdates", { timeout: WAIT, allowed_updates: ["message", "callback_query"] });
   const mine = (got.ok ? got.result : []).filter((u) => {
@@ -41,7 +43,7 @@ export async function ring(env, minute) {
       await telegram(env, "answerCallbackQuery", { callback_query_id: u.callback_query.id, text: "Got it. Confirmation in about a minute." });
     }
   }
-  if (mine.length || minute % 15 === 2) return startTick(env); // every 15 minutes anyway, so posts leave on time
+  if (mine.length) return startTick(env);
   return "quiet";
 }
 

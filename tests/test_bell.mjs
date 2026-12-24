@@ -23,6 +23,7 @@ assert(!r.calls[0][1].includes("offset")); // must not swallow messages
 assert.equal((await run(ok([press(42)]), [{ status: "in_progress" }], 5)).said, "already running");
 assert.equal((await run(ok([press(666)]), idle, 5)).said, "quiet"); // strangers
 assert.equal((await run({ ok: false, error_code: 409 }, idle, 5)).said, "quiet"); // tick is reading
-assert.equal((await run(ok([]), idle, 17)).said, "started");
+r = await run(ok([]), [{ status: "in_progress" }], 30); // posting time: starts before listening, whatever is running
+assert.deepEqual(r.names, ["runs?per_page=5", "dispatches", "getUpdates"]);
 await assert.rejects(run(ok([press(42)]), idle, 5, 401), /refused the token/);
 console.log("bell ok");

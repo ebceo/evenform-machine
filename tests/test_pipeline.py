@@ -42,7 +42,7 @@ class Base(unittest.TestCase):
         def tg(method, files=None, **p):
             self.calls.append((method, p))
             return self.updates if method == "getUpdates" else {"message_id": 100 + len(self.calls)}
-        self.cfg = dict(common.CFG, publish_enabled=True)
+        self.cfg = dict(common.CFG, publish_enabled=True, post_times=["18:30"])
         for target, name, value in [
                 (tick, "tg", tg), (tick, "now", lambda: self.clock), (tick, "CFG", self.cfg),
                 (tick, "load_inbox", lambda: self.inbox), (tick, "save_state", lambda s: None),
@@ -212,43 +212,64 @@ class Flow(Base):
         self.assertNotIn("987654", out.getvalue() + str(self.state))
 
 
-class TwoInOneDay(Base):
-    def reel(self, pid, **kw):
-        return {"rev": 1, "title": "T" + pid, "caption": GOOD, "asset": "a.mp4", "status": "approved",
-                "approved_at": at(9, 0).isoformat(), "fails": 0, **kw}
+class PostingTimes(Base):
+    def setUp(self):
+        super().setUp()
+        self.cfg["post_times"] = ["13:00", "18:30", "21:30"]
 
-    def published(self):
-        return [i for i, p in self.state["posts"].items() if p["status"] == "published"]
+    def reel(self, pid, approved=at(9, 0), **kw):
+        return {"rev": 1, "title": "T" + pid, "caption": GOOD, "asset": "a.mp4", "status": "approved",
+                "approved_at": approved.isoformat(), "fails": 0, **kw}
 
     def run_at(self, h, m, day=10):
         self.clock = at(h, m, day)
         tick.publish_due(self.state)
-        return self.published()
+        return [i for i, p in self.state["posts"].items() if p["status"] == "published"]
 
-    def test_two_approved_go_at_midday_and_evening(self):
-        self.state["posts"] = {i: self.reel(i) for i in ("06", "07", "08")}
-        self.assertEqual(self.run_at(12, 50), [])
-        self.assertEqual(self.run_at(13, 5), ["06"])
-        self.assertEqual(self.run_at(17, 0), ["06"])
-        self.assertEqual(self.run_at(18, 31), ["06", "07"])
-        self.assertEqual(self.run_at(22, 0), ["06", "07"])  # never a third
-        self.assertEqual(self.run_at(0, 7, day=11), ["06", "07"])  # and never at night
-        self.assertEqual(self.run_at(13, 5, day=11), ["06", "07"])  # one alone waits for the evening
-        self.assertEqual(self.run_at(18, 31, day=11), ["06", "07", "08"])
+    def test_each_time_takes_one(self):
+        ids = ["06", "07", "08", "09"]
+        self.state["posts"] = {i: self.reel(i) for i in ids}
+        for h, m, day, out in [(12, 59, 10, 0), (13, 0, 10, 1), (13, 15, 10, 1), (18, 29, 10, 1), (18, 30, 10, 2), (21, 31, 10, 3),
+                               (23, 50, 10, 3), (0, 7, 11, 3), (12, 0, 11, 3), (13, 1, 11, 4)]:
+            self.assertEqual(self.run_at(h, m, day), ids[:out], (h, m, day))
 
-    def test_own_time_and_gap(self):
-        self.state["posts"] = {"06": self.reel("06", due_at=at(13, 0).isoformat()), "07": self.reel("07")}
-        self.assertEqual(self.run_at(12, 59), [])
-        self.assertEqual(self.run_at(17, 0), ["06"])  # GitHub woke up late
-        self.assertEqual(self.run_at(18, 31), ["06"])  # too close
-        self.assertEqual(self.run_at(20, 5), ["06", "07"])
-
-    def test_limit_of_one(self):
-        self.cfg["posts_per_day"] = 1
+    def test_late_start_still_posts_but_never_two_together(self):
         self.state["posts"] = {i: self.reel(i) for i in ("06", "07")}
-        self.assertEqual(self.run_at(13, 5), [])
+        self.assertEqual(self.run_at(18, 20), ["06"])
         self.assertEqual(self.run_at(18, 31), ["06"])
-        self.assertEqual(self.run_at(22, 0), ["06"])
+        self.assertEqual(self.run_at(19, 21), ["06", "07"])
+
+    def test_plan_is_what_happens(self):
+        self.state["posts"] = {i: self.reel(i) for i in ("06", "07", "08", "09")}
+        want = tick.plan(self.state, at(10, 0))
+        self.assertEqual(want, {"06": at(13, 0), "07": at(18, 30), "08": at(21, 30), "09": at(13, 0, 11)})
+        for pid, t in want.items():
+            self.clock = t
+            self.assertEqual(tick.next_due(self.state, t), pid)
+            tick.publish_due(self.state)
+
+    def test_approval_message(self):
+        tick.send_new(self.state)
+        self.press("publish:02:1")
+        self.assertIn("for Sun 10 Jan, 13:00", self.texts())
+        self.write("/status")
+        self.assertIn("approved for Sun 10 Jan, 13:00", self.texts())
+
+    def test_reminder_once(self):
+        tick.send_new(self.state)  # at 12:00
+        for h, m in [(12, 30), (17, 0), (17, 40), (18, 0), (21, 0)]:
+            self.clock = at(h, m)
+            tick.remind(self.state)
+        self.assertEqual(self.texts().count("not approved yet"), 1)
+        self.assertIn("18:30", self.texts())
+
+    def test_reserve_job_waits_for_the_next_time(self):
+        import wait_until
+        left = lambda h, m: wait_until.seconds_left(at(h, m), self.cfg["post_times"]) / 60
+        self.assertAlmostEqual(left(10, 41), 139, delta=1)
+        self.assertEqual(left(13, 20), 0)
+        self.assertAlmostEqual(left(19, 41), 109, delta=1)
+        self.assertEqual(left(22, 40), 0)
 
 
 class NewScripts(Base):
