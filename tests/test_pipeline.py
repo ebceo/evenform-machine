@@ -50,6 +50,7 @@ class Base(unittest.TestCase):
                 (tick, "download_asset", lambda *a: None), (tick, "asset_exists", lambda n: False),
                 (instagram, "prepare", lambda *a: self.calls.append(("prepare", {})) or ("box1", "resumable")),
                 (instagram, "publish", lambda box: self.calls.append(("IG_PUBLISH", {"box": box})) or "m1"),
+                (instagram, "ai_label", lambda m: "on"),
                 (instagram, "permalink", lambda m: "https://instagram.com/reel/x")]:
             p = mock.patch.object(target, name, value)
             p.start()
@@ -209,6 +210,36 @@ class Flow(Base):
             self.write("hi", chat=987654)
         self.assertIn("987654", self.texts())
         self.assertNotIn("987654", out.getvalue() + str(self.state))
+
+
+class TwoInOneDay(Base):
+    def reel(self, pid, **kw):
+        return {"rev": 1, "title": "T" + pid, "caption": GOOD, "asset": "a.mp4", "status": "approved",
+                "approved_at": at(9, 0).isoformat(), "fails": 0, **kw}
+
+    def published(self):
+        return [i for i, p in self.state["posts"].items() if p["status"] == "published"]
+
+    def run_at(self, h, m, day=10):
+        self.clock = at(h, m, day)
+        tick.publish_due(self.state)
+        return self.published()
+
+    def test_two_reels_on_an_allowed_date(self):
+        self.cfg["posts_on"] = {"2027-01-10": 2}
+        self.state["posts"] = {"06": self.reel("06", due_at=at(13, 0).isoformat()), "07": self.reel("07"), "08": self.reel("08")}
+        self.assertEqual(self.run_at(12, 50), [])
+        self.assertEqual(self.run_at(13, 5), ["06"])
+        self.assertEqual(self.run_at(17, 0), ["06"])
+        self.assertEqual(self.run_at(18, 31), ["06", "07"])
+        self.assertEqual(self.run_at(19, 30), ["06", "07"])  # never a third
+        self.assertEqual(self.run_at(18, 31, day=11), ["06", "07", "08"])
+
+    def test_other_dates_stay_at_one(self):
+        self.cfg["posts_on"] = {"2027-01-09": 2}
+        self.state["posts"] = {"06": self.reel("06", due_at=at(13, 0).isoformat()), "07": self.reel("07")}
+        self.run_at(13, 5)
+        self.assertEqual(self.run_at(18, 31), ["06"])
 
 
 class NewScripts(Base):

@@ -265,8 +265,22 @@ def slot(when):
 def next_due(state, when):
     ready = [(p["approved_at"], i) for i, p in state["posts"].items()
              if p["status"] in ("approved", "publishing")
-             and slot(dt.datetime.fromisoformat(p["approved_at"])) <= when]
+             and due_time(p) <= when]
     return min(ready)[1] if ready else None
+
+
+def due_time(post):
+    """Normally the evening slot after the approval. `due_at` moves one reel to another time."""
+    if post.get("due_at"):
+        return dt.datetime.fromisoformat(post["due_at"])
+    return slot(dt.datetime.fromisoformat(post["approved_at"]))
+
+
+def day_full(state, today):
+    """One reel a day, unless config.json allows more on this date."""
+    done = sum((p.get("published_at") or "")[:10] == today for p in state["posts"].values())
+    done = max(done, int(state.get("last_published") == today))
+    return done >= CFG.get("posts_on", {}).get(today, 1)
 
 
 def finish(state, pid, post, link, note=""):
@@ -287,8 +301,8 @@ def publish_due(state):
         post["status"] = "rehearsed"
         say(f"🧪 DRY RUN: {label(pid, post)} would have been published now. Nothing was posted.")
         return
-    if state.get("last_published") == now().date().isoformat():
-        return  # one a day
+    if day_full(state, now().date().isoformat()):
+        return
     try:
         box = post.get("container")
         if box:
