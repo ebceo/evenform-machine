@@ -46,46 +46,44 @@ Stress, too little sleep and late caffeine may make it more likely.
 For most people, it's harmless.
 Send this to someone who kicks in their sleep.
 
-## 08 | last-coffee | When should you have your last coffee?
-When should you have your last coffee?
-Earlier than you think.
-In one small study, people took caffeine six hours before bed.
-They slept over an hour less.
-And most didn't notice.
-So count back from your bedtime.
-Bed at eleven? Last coffee before five.
-Sensitive to caffeine? Stop at lunch.
+## 08 | coffee-rules | 4 coffee rules for better sleep
+
+4 coffee rules for better sleep.
+One. Stop at least six hours before bed.
+Bed at eleven? Last cup before five.
+Two. Sensitive to caffeine? Stop at lunch.
+Three. Count tea, cola and energy drinks too.
+Four. Want something warm at night? Choose a caffeine-free tea.
 Save this for tomorrow afternoon.
 
-## 09 | phone-loop | You closed the app. You opened it again.
-You closed the app. You opened it again.
-Same app. Ten seconds later.
-You weren't looking for anything.
-Your thumb just knows the way.
-So make the way longer.
-Move the app off your first screen.
-Log out when you're done.
-And thirty minutes before bed, leave the phone in another room.
-Send this to someone who just did it.
+## 09 | stop-opening-the-app | 4 ways to stop opening the same app
 
-## 10 | bedroom-check | Five things to check in your bedroom tonight
-Five things to check in your bedroom tonight.
+4 ways to stop opening the same app.
+One. Move it off your first screen.
+Two. Log out when you're done.
+Three. Turn off its notifications.
+Four. Thirty minutes before bed, leave the phone in another room.
+Start with one, today.
+Send this to someone who just opened it again.
+
+## 10 | bedroom-check | 5 things to fix in your bedroom tonight
+
+5 things to fix in your bedroom tonight.
 One. Light. Close the curtains, cover the little lamps.
 Two. Noise. Shut the door.
 Three. Heat. Keep it cool.
 Four. The phone. Charge it somewhere else.
 Five. The bed. Keep it for sleep, not for work.
-Two minutes, and the room is ready.
-Which one is yours missing?
+Which one will you fix first?
 Comment RESET for the free guide.
 
-## 11 | nap-length | How long should a nap be?
-How long should a nap be?
-Twenty to thirty minutes.
-Sleep longer, and you may wake up foggy.
-Nap before three in the afternoon.
-Later than that, and tonight gets harder.
-So set the alarm before you lie down.
-Quiet room. Lights low.
-Then give yourself a few minutes to wake up.
+## 11 | nap-rules | 5 rules for a good nap
+
+5 rules for a good nap.
+One. Keep it to twenty or thirty minutes.
+Longer, and you may wake up foggy.
+Two. Nap before three in the afternoon.
+Three. Set the alarm before you lie down.
+Four. Quiet room, lights low.
+Five. Take a few minutes to wake up.
 Save this for your next slow afternoon.
