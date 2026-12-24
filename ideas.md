@@ -34,27 +34,27 @@ Up at seven? Be asleep by midnight.
 That's your latest, not your goal.
 Save this, and set a bedtime alarm tonight.
 
-## 07 | why-you-twitch | Why do you twitch before falling asleep?
-Why do you twitch before falling asleep?
-You're drifting off. Then your leg kicks.
-It's called a hypnic jerk.
-Up to seven in ten people get them.
-Nobody knows the exact cause.
-One idea: your muscles let go, and your brain thinks you're falling.
-So it catches you.
-Stress, too little sleep and late caffeine may make it more likely.
-For most people, it's harmless.
-Send this to someone who kicks in their sleep.
+## 07 | seven-days-left | 7 days left in 2026. Use them like this.
 
-## 08 | coffee-rules | 4 coffee rules for better sleep
+7 days left in 2026. Use them like this.
+Day one. Clean your room.
+Day two. Delete three apps you don't need.
+Day three. Go for a thirty-minute walk.
+Day four. Write down where your money went.
+Day five. Message someone you miss.
+Day six. Pick one habit for January.
+Day seven. Go to bed on time.
+Comment RESET for the free guide.
 
-4 coffee rules for better sleep.
-One. Stop at least six hours before bed.
-Bed at eleven? Last cup before five.
-Two. Sensitive to caffeine? Stop at lunch.
-Three. Count tea, cola and energy drinks too.
-Four. Want something warm at night? Choose a caffeine-free tea.
-Save this for tomorrow afternoon.
+## 12 | keep-a-habit | 5 rules to keep a new habit
+
+5 rules to keep a new habit.
+One. Pick one. Not five.
+Two. Make it so small it feels silly. One page. Five push-ups.
+Three. Tie it to something you already do. After I brush my teeth, I read one page.
+Four. Put it where you can see it. Book on the pillow, shoes by the door.
+Five. Missed a day? Do it the next day. Don't start over.
+Save this for January.
 
 ## 09 | stop-opening-the-app | 4 ways to stop opening the same app
 
@@ -65,6 +65,36 @@ Three. Turn off its notifications.
 Four. Thirty minutes before bed, leave the phone in another room.
 Start with one, today.
 Send this to someone who just opened it again.
+
+## 14 | sunday-reset | A 5-step Sunday reset
+
+A 5-step Sunday reset.
+One. Empty your bag and your pockets.
+Two. Write down the three things that matter this week.
+Three. Pick your clothes for tomorrow.
+Four. Delete ten photos you don't need.
+Five. Set one alarm. Not six.
+Save this for Sunday.
+
+## 13 | save-a-bad-day | How to save a bad day in 4 steps
+
+How to save a bad day in 4 steps.
+One. Put the phone in another room.
+Two. Drink some water and wash your face.
+Three. Clear one surface. Just one.
+Four. Do the smallest task on your list.
+The day isn't over. Start with step one.
+Save this for the next bad day.
+
+## 08 | coffee-rules | 4 coffee rules for better sleep
+
+4 coffee rules for better sleep.
+One. Stop at least six hours before bed.
+Bed at eleven? Last cup before five.
+Two. Sensitive to caffeine? Stop at lunch.
+Three. Count tea, cola and energy drinks too.
+Four. Want something warm at night? Choose a caffeine-free tea.
+Save this for tomorrow afternoon.
 
 ## 10 | bedroom-check | 5 things to fix in your bedroom tonight
 
