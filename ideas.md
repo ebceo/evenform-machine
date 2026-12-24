@@ -46,6 +46,20 @@ Day six. Pick one habit for January.
 Day seven. Go to bed on time.
 Comment RESET for the free guide.
 
+## 15 | bedtime-by-alarm | What time should you go to bed?
+
+Style: kurzgesagt
+What time should you go to bed?
+It depends on your alarm.
+Up at five? Be asleep by ten.
+Up at six? Be asleep by eleven.
+Up at seven? Be asleep by midnight.
+Up at eight? Be asleep by one.
+That's seven hours, the minimum for adults.
+Teens need eight to ten.
+And falling asleep takes time. So get in bed twenty minutes earlier.
+Save this, and set a bedtime alarm tonight.
+
 ## 12 | keep-a-habit | 5 rules to keep a new habit
 
 5 rules to keep a new habit.
