@@ -383,7 +383,7 @@ def main():
         except Exception as e:
             print(f"messages not confirmed: {clean(e)}")
     if len(steps) > 1 and not failed:
-        for extra in (replies.send_guides, stats.run):
+        for extra in (replies.send_guides, replies.thank_commenters, stats.run):
             try:  # last, after everything is saved, so a problem here can never touch a reel
                 extra(state, now(), say)
             except (Exception, SystemExit) as e:

@@ -30,6 +30,7 @@ Its three secrets are saved in Cloudflare only: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_
 Who comments `guide_keyword` (config.json) on a post gets one private message with `guide_url`, at the next `tick`.
 The Meta app must be published (Live). People are remembered only as keyed hashes. An empty `guide_url` turns it off.
 Off since 22 Dec 2026: Beacons answers RESET comments itself. To use it as a backup, set `guide_url` to `https://beacons.ai/evenform`.
+To like the recent comments and offer the guide to everyone who commented, once: set `"thank": true` in `state/pipeline.json` and run `tick`.
 
 ## Numbers
 After `stats_time` (config.json) the bot sends followers, reach and the last three reels; on Mondays also the week.

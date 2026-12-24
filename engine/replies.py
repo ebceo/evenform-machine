@@ -104,3 +104,42 @@ def send_guides(state, now, say):
         box["problem"] = problem
         say(f"⚠️ Somebody commented {CFG['guide_keyword']}, but Instagram refused the message with the guide.\n{problem}")
     print(f"guides sent: {sent}")
+
+
+def thank_commenters(state, now, say):
+    """Only when the owner asked (state["thank"]): like recent comments, and offer the guide to who has not had it."""
+    if not state.get("thank"):
+        return
+    state.pop("thank")  # once, whatever happens: nobody gets a second message because of a retry
+    box = state.setdefault("guides", {"sent": [], "tries": {}})
+    me = instagram.user_id()
+    mine = instagram.api("GET", me, fields="username").get("username")
+    count = {"found": 0, "liked": 0, "sent": 0}
+    problems = {}
+    for post in instagram.api("GET", f"{me}/media", fields="id,comments_count", limit=25).get("data", []):
+        for c in comments(post["id"]) if post.get("comments_count") else ():
+            name = c.get("username") or (c.get("from") or {}).get("username")
+            person = (c.get("from") or {}).get("id") or name
+            if not person or name == mine or now - dt.datetime.strptime(c["timestamp"], "%Y-%m-%dT%H:%M:%S%z") > MAX_AGE:
+                continue
+            count["found"] += 1
+            if "like" not in problems:
+                try:
+                    instagram.api("POST", f"{me}/likes", comment_id=c["id"])
+                    count["liked"] += 1
+                except (RuntimeError, requests.RequestException) as e:
+                    problems["like"] = clean(e)
+            key = mark(person)
+            if key in box["sent"] or asked(c.get("text")) or "guide" in problems:  # Beacons answers the keyword
+                continue
+            try:
+                instagram.api("POST", f"{me}/messages", recipient=json.dumps({"comment_id": c["id"]}), message=json.dumps(
+                    {"text": f"Hey, thanks for your comment! Here's our free 7-Day Reset Guide, if you'd like it:\n{CFG['guide_page']}"}))
+                box["sent"].append(key)
+                count["sent"] += 1
+            except (RuntimeError, requests.RequestException) as e:
+                problems["guide"] = clean(e)
+    lines = [f"💬 {count['found']} recent comments: {count['liked']} liked, guide sent to {count['sent']}."]
+    lines += [f"⚠️ Instagram refused the {k}: {v}" for k, v in problems.items()]
+    say("\n".join(lines))
+    print("\n".join(lines))

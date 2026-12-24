@@ -380,7 +380,7 @@ class Guides(unittest.TestCase):
         if method == "POST":
             if self.fail:
                 raise RuntimeError(self.fail)
-            self.posted.append((path, p["recipient"], p["message"]))
+            self.posted.append((path, p.get("recipient") or p["comment_id"], p.get("message")))
             return {}
         if path.endswith("/media"):
             return {"data": [{"id": "m1", "comments_count": 6}, {"id": "m2", "comments_count": 0}]}
@@ -424,6 +424,20 @@ class Guides(unittest.TestCase):
         for _ in range(3):
             self.run_once()
         self.assertEqual(len(self.state["guides"]["sent"]), 2)
+
+    def test_thank_is_once_and_skips_who_had_the_guide(self):
+        self.state = {"thank": True, "guides": {"sent": [], "tries": {}}}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            for _ in range(2):
+                replies.thank_commenters(self.state, self.now, self.said.append)
+        likes = [p for p in self.posted if p[0].endswith("/likes")]
+        sent = [p[1] for p in self.posted if p[0].endswith("/messages")]
+        self.assertNotIn("5", [p[1] for p in likes])  # our own comment
+        self.assertIn('{"comment_id": "4"}', sent)
+        self.assertNotIn('{"comment_id": "1"}', sent)  # asked with the keyword: answered elsewhere
+        self.assertEqual((len(self.said), "thank" in self.state), (1, False))
+        self.assertNotIn("cat", out.getvalue() + str(self.state) + str(self.said))
 
 
 class Stats(unittest.TestCase):
