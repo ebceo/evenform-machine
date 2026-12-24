@@ -225,21 +225,30 @@ class TwoInOneDay(Base):
         tick.publish_due(self.state)
         return self.published()
 
-    def test_two_reels_on_an_allowed_date(self):
-        self.cfg["posts_on"] = {"2027-01-10": 2}
-        self.state["posts"] = {"06": self.reel("06", due_at=at(13, 0).isoformat()), "07": self.reel("07"), "08": self.reel("08")}
+    def test_two_approved_go_at_midday_and_evening(self):
+        self.state["posts"] = {i: self.reel(i) for i in ("06", "07", "08")}
         self.assertEqual(self.run_at(12, 50), [])
         self.assertEqual(self.run_at(13, 5), ["06"])
         self.assertEqual(self.run_at(17, 0), ["06"])
         self.assertEqual(self.run_at(18, 31), ["06", "07"])
-        self.assertEqual(self.run_at(19, 30), ["06", "07"])  # never a third
+        self.assertEqual(self.run_at(22, 0), ["06", "07"])  # never a third
+        self.assertEqual(self.run_at(0, 7, day=11), ["06", "07"])  # and never at night
+        self.assertEqual(self.run_at(13, 5, day=11), ["06", "07"])  # one alone waits for the evening
         self.assertEqual(self.run_at(18, 31, day=11), ["06", "07", "08"])
 
-    def test_other_dates_stay_at_one(self):
-        self.cfg["posts_on"] = {"2027-01-09": 2}
+    def test_own_time_and_gap(self):
         self.state["posts"] = {"06": self.reel("06", due_at=at(13, 0).isoformat()), "07": self.reel("07")}
-        self.run_at(13, 5)
+        self.assertEqual(self.run_at(12, 59), [])
+        self.assertEqual(self.run_at(17, 0), ["06"])  # GitHub woke up late
+        self.assertEqual(self.run_at(18, 31), ["06"])  # too close
+        self.assertEqual(self.run_at(20, 5), ["06", "07"])
+
+    def test_limit_of_one(self):
+        self.cfg["posts_per_day"] = 1
+        self.state["posts"] = {i: self.reel(i) for i in ("06", "07")}
+        self.assertEqual(self.run_at(13, 5), [])
         self.assertEqual(self.run_at(18, 31), ["06"])
+        self.assertEqual(self.run_at(22, 0), ["06"])
 
 
 class NewScripts(Base):

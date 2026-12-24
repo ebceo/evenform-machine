@@ -78,6 +78,9 @@ def on_button(state, cq):
             post.update(status="approved", approved_at=now().isoformat(), fails=0)
             when = slot(now())
             note = f"✅ {label(pid, post)}: approved for {when:%a %d %b}, {CFG['publish_time']} Rome time."
+            if sum(p["status"] == "approved" and not p.get("test") for p in state["posts"].values()) > 1 and CFG["posts_per_day"] > 1:
+                note += (f"\nMore than one reel is approved: they go out oldest first, at {CFG['early_time']} "
+                         f"and {CFG['publish_time']}, at most {CFG['posts_per_day']} a day.")
             if post.get("test") or not CFG["publish_enabled"]:
                 note += "\nDRY RUN: nothing will be posted on Instagram."
     elif action == "redo":
@@ -263,24 +266,28 @@ def slot(when):
 
 
 def next_due(state, when):
-    ready = [(p["approved_at"], i) for i, p in state["posts"].items()
-             if p["status"] in ("approved", "publishing")
-             and due_time(p) <= when]
+    """The reel to post now: the oldest approved one, from the evening slot on.
+    With two or more approved, the first may go at `early_time`. `due_at` moves one reel to its own time."""
+    def clock(name):
+        h, m = map(int, CFG[name].split(":"))
+        return when.replace(hour=h, minute=m, second=0, microsecond=0)
+    posts = [(p["approved_at"], i, p) for i, p in sorted(state["posts"].items()) if p["status"] in ("approved", "publishing")]
+    own = [x for x in posts if x[2].get("due_at") and dt.datetime.fromisoformat(x[2]["due_at"]) <= when]
+    free = [x for x in posts if not x[2].get("due_at")]
+    ready = list(own)
+    if when >= clock("publish_time"):
+        ready += [x for x in free if slot(dt.datetime.fromisoformat(x[0])) <= when]
+    elif when >= clock("early_time") and CFG["posts_per_day"] > 1 and state.get("last_published") != when.date().isoformat():
+        real = [x for x in free if not x[2].get("test")]
+        ready += real if len(real) > 1 else []
     return min(ready)[1] if ready else None
 
 
-def due_time(post):
-    """Normally the evening slot after the approval. `due_at` moves one reel to another time."""
-    if post.get("due_at"):
-        return dt.datetime.fromisoformat(post["due_at"])
-    return slot(dt.datetime.fromisoformat(post["approved_at"]))
-
-
-def day_full(state, today):
-    """One reel a day, unless config.json allows more on this date."""
-    done = sum((p.get("published_at") or "")[:10] == today for p in state["posts"].values())
-    done = max(done, int(state.get("last_published") == today))
-    return done >= CFG.get("posts_on", {}).get(today, 1)
+def day_full(state, when):
+    """True when today's reels are out, or the last one is too recent."""
+    times = [dt.datetime.fromisoformat(p["published_at"]) for p in state["posts"].values() if p.get("published_at")]
+    today = sum(t.date() == when.date() for t in times)
+    return today >= CFG["posts_per_day"] or any(when - t < dt.timedelta(hours=CFG["min_gap_hours"]) for t in times)
 
 
 def finish(state, pid, post, link, note=""):
@@ -301,7 +308,7 @@ def publish_due(state):
         post["status"] = "rehearsed"
         say(f"🧪 DRY RUN: {label(pid, post)} would have been published now. Nothing was posted.")
         return
-    if day_full(state, now().date().isoformat()):
+    if day_full(state, now()):
         return
     try:
         box = post.get("container")
@@ -351,6 +358,11 @@ def main():
             break  # never publish without having read the latest buttons
     save_state(state)
     git_push(["state", "posted.md", "ideas.md"], "pipeline: update")
+    if state["tg_offset"]:
+        try:  # saved, so Telegram can forget these messages; otherwise automation/bell.js keeps ringing for them
+            tg("getUpdates", offset=state["tg_offset"], timeout=0, limit=1)
+        except Exception as e:
+            print(f"messages not confirmed: {clean(e)}")
     if len(steps) > 1 and not failed:
         for extra in (replies.send_guides, stats.run):
             try:  # last, after everything is saved, so a problem here can never touch a reel

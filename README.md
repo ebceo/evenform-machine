@@ -4,13 +4,20 @@ Makes one @even.form reel a day, asks for approval on Telegram and publishes it 
 
 | When (Rome) | What | Where |
 |---|---|---|
-| 10:00 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
-| about every 15 min | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
-| 18:30 | Publishes the oldest approved reel, one a day | `publish` workflow |
+| 11:55 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
+| within about a minute | Hears a button or message on Telegram and starts `tick` | `automation/bell.js` on Cloudflare |
+| at a button, or about hourly without the bell | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
+| 18:30 | Publishes the oldest approved reel | `publish` workflow |
+| 13:00 | Publishes one too, only when two or more are approved. At most `posts_per_day` a day | `tick` workflow |
 | Monday | Renews the Instagram token | `refresh-token` workflow |
 
-GitHub often starts scheduled runs late, so a button press can take up to an hour to be read.
+GitHub often starts scheduled runs late, so without the bell a button press can take up to an hour to be read.
 To read it now: Actions > tick > Run workflow.
+
+## The bell
+A free Cloudflare Worker with the code of `automation/bell.js` and the Cron Trigger `* * * * *`.
+Its three secrets are saved in Cloudflare only: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` and `GITHUB_TOKEN`
+(fine-grained, this repo only, "Actions: read and write"). If it stops, everything still works, only slower.
 
 ## On Telegram
 - **✅ Publish** approves the reel for the next 18:30.
@@ -56,4 +63,4 @@ This repo and its Actions logs are public. Never put a secret in a file, an issu
 `handoff.crt` is the public half of the key that encrypts videos on their way from Claude to GitHub (safe to be public).
 Videos are stored on the draft release `reel-drafts`. Keep it a draft: publishing it makes the videos public.
 
-Tests: `python -m unittest discover tests`
+Tests: `python -m unittest discover tests` and `node tests/test_bell.mjs`
