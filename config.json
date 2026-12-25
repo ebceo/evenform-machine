@@ -1,7 +1,7 @@
 {
   "publish_enabled": true,
   "ai_label": true,
-  "post_times": ["13:00", "18:30", "21:30"],
+  "post_times": ["13:00", "21:30"],
   "timezone": "Europe/Rome",
   "graph_version": "v26.0",
   "release_name": "reel-drafts",

@@ -7,7 +7,7 @@ Makes one @even.form reel a day, asks for approval on Telegram and publishes it 
 | 11:55 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
 | within about a minute | Hears a button or message on Telegram and starts `tick` | `automation/bell.js` on Cloudflare |
 | at a button, or about hourly without the bell | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
-| 13:00, 18:30, 21:30 (`post_times`) | Publishes the oldest approved reel, one each time | the bell, with the `publish` workflow as a reserve |
+| 13:00, 21:30 (`post_times`) | Publishes the oldest approved reel, one each time | the bell, with the `publish` workflow as a reserve |
 | Monday | Renews the Instagram token | `refresh-token` workflow |
 
 GitHub often starts scheduled runs late, so without the bell a button press can take up to an hour to be read.

@@ -60,6 +60,41 @@ Teens need eight to ten.
 And falling asleep takes time. So get in bed twenty minutes earlier.
 Save this, and set a bedtime alarm tonight.
 
+## 17 | dangerously-disciplined | How to become dangerously disciplined
+
+Style: kurzgesagt
+How to become dangerously disciplined.
+Wake up at the same time.
+Make your bed.
+Drink water before coffee.
+Do the hardest task first.
+Leave your phone in another room.
+Focus for twenty-five minutes.
+Walk outside every day.
+Train three times a week.
+Cook your own food.
+Read ten pages.
+Say no without explaining.
+Write down what you spend.
+Plan tomorrow tonight.
+Go to bed on time.
+Miss one day? Never miss two.
+And do it when you don't feel like it.
+Send this to the friend who'd actually do it.
+
+## 16 | ten-minutes-a-day | What does 10 minutes a day become in a year?
+
+Style: kurzgesagt
+What does ten minutes a day become in a year?
+Read. About ten books.
+Walk. About one hundred and eighty miles.
+Write two hundred words. That's a whole book.
+Learn ten new words. That's over three thousand six hundred.
+Do thirty push-ups. That's almost eleven thousand.
+Or scroll. Sixty hours, gone.
+Same ten minutes. You choose.
+Save this, pick one, and start today.
+
 ## 12 | keep-a-habit | 5 rules to keep a new habit
 
 5 rules to keep a new habit.
