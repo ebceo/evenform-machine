@@ -7,3 +7,4 @@
 | 2026-12-24 18:31 | 07 | 7 days left in 2026. Use them like this. | https://www.instagram.com/reel/DhVvpwPIjHp/ |
 | 2026-12-25 13:02 | 15 | What time should you go to bed? | https://www.instagram.com/reel/DhXuvYTMQkB/ |
 | 2026-12-25 21:30 | 17 | How to become dangerously disciplined | https://www.instagram.com/reel/DhYo9auAkE-/ |
+| 2026-12-26 13:41 | 16 | What does 10 minutes a day become in a year? | https://www.instagram.com/reel/DhaYDx_hnOR/ |
