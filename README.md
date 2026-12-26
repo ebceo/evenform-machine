@@ -1,13 +1,13 @@
 # Evenform machine
 
-Makes one @even.form reel a day, asks for approval on Telegram and publishes it on Instagram.
+Makes up to three @even.form reels a day (`reels_per_day`), asks for approval on Telegram and publishes it on Instagram.
 
 | When (Rome) | What | Where |
 |---|---|---|
-| 11:55 | Makes the next reel in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
+| 11:55 | Makes the next reels in `ideas.md` with `/evenform-reel` (`automation/daily-reel.md`) | Claude scheduled task |
 | within about a minute | Hears a button or message on Telegram and starts `tick` | `automation/bell.js` on Cloudflare |
 | at a button, or about hourly without the bell | Sends new reels to Telegram, reads buttons and replies | `tick` workflow |
-| 13:00, 21:30 (`post_times`) | Publishes the oldest approved reel, one each time | the bell, with the `publish` workflow as a reserve |
+| 13:00, 18:30, 21:30 (`post_times`) | Publishes the oldest approved reel, one each time | the bell, with the `publish` workflow as a reserve |
 | Monday | Renews the Instagram token | `refresh-token` workflow |
 
 GitHub often starts scheduled runs late, so without the bell a button press can take up to an hour to be read.
@@ -31,6 +31,9 @@ Who comments `guide_keyword` (config.json) on a post gets one private message wi
 The Meta app must be published (Live). People are remembered only as keyed hashes. An empty `guide_url` turns it off.
 Off since 22 Dec 2026: Beacons answers RESET comments itself. To use it as a backup, set `guide_url` to `https://beacons.ai/evenform`.
 To like the recent comments and offer the guide to everyone who commented, once: set `"thank": true` in `state/pipeline.json` and run `tick`.
+
+## Growth
+`.claude/skills/evenform-growth` improves every script, video and caption for the right followers, comments and the guide.
 
 ## Numbers
 After `stats_time` (config.json) the bot sends followers, reach and the last three reels; on Mondays also the week.

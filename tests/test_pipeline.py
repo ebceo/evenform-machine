@@ -300,6 +300,17 @@ class NewScripts(Base):
         self.write("/status")
         self.assertIn("#08 Win | the day: script ready", self.texts())
 
+    def test_stops_after_the_reels_of_the_day(self):
+        self.write("/new Focus\nOne")
+        today = common.now().isoformat()
+        for n, do in ((0, "new"), (2, "new"), (3, "nothing")):
+            inbox = {f"9{i}": {"submitted_at": today, "rev": 1} for i in range(n)}
+            with mock.patch.object(queue_next, "load_state", lambda: self.state), \
+                    mock.patch.object(queue_next, "load_inbox", lambda: inbox), \
+                    mock.patch.dict(queue_next.CFG, {"reels_per_day": 3}), \
+                    mock.patch.object(queue_next, "CERT", pathlib.Path(__file__)):
+                self.assertEqual(queue_next.pick()["do"], do)
+
     def test_same_title_fills_the_empty_idea_only_once(self):
         self.write("/New sleep needs\nFirst")
         self.assertEqual(self.ideas()["02"]["script"], "First")

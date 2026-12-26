@@ -8,7 +8,7 @@ import json
 import re
 import sys
 
-from common import ROOT, load_inbox, load_state, now
+from common import CFG, ROOT, load_inbox, load_state, now
 from handoff import CERT
 
 PLACEHOLDER = "PASTE SCRIPT HERE"
@@ -79,8 +79,10 @@ def pick(redo_only=False):
                     "style": by_id[pid].get("style") or sub.get("style", "evenform")}
     if redo_only:
         return {"do": "nothing", "why": "no redo requested"}
-    if any(s["submitted_at"][:10] == now().date().isoformat() and s["rev"] == 1 and not s.get("test") for s in inbox.values()):
-        return {"do": "nothing", "why": "today's new reel is already submitted"}
+    today = [s for s in inbox.values()
+             if s["submitted_at"][:10] == now().date().isoformat() and s["rev"] == 1 and not s.get("test")]
+    if len(today) >= CFG.get("reels_per_day", 1):
+        return {"do": "nothing", "why": f"today's new reels are already submitted ({len(today)})"}
     open_ideas = [i for i in by_id.values() if i["id"] not in inbox]
     for idea in open_ideas:
         if ready(idea):

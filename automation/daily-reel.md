@@ -6,7 +6,10 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
 1. In the repo, on an up-to-date `main`: `pip install -q -r requirements.txt`, then `python engine/queue_next.py`
    (add `--redo-only` if your prompt says so). If it says `nothing`, stop there.
    Then run `git push --dry-run origin HEAD:refs/heads/handoff/test`. If it is refused, stop and say so: a reel made now could not be delivered.
-2. Choose the style first (see "Styles" below). Then make the reel, using `script` word for word and `title` as the hook title.
+2. Read `.claude/skills/evenform-growth/SKILL.md` and use it on every reel: pass 1 on the script, pass 2 on the finished base video,
+   pass 3 on the caption. In pass 1 you may shorten or reorder lines of `script`, never add a fact you did not verify.
+   The last spoken line is always "Comment reset, for your free guide.", over the recap with the blue RESET button.
+   Choose the style first (see "Styles" below). Then make the reel, using `script` and `title` as the hook title.
    Work in `work/` (git-ignored). `/evenform-reel` gives the rules for every style: brand colours, on-screen text, recap, sound, export.
    - Voice: Kokoro `bm_george`, speed 1.0. Do not use vidIQ or any paid generator.
    - This machine has no GPU: use `GL=swiftshader`, and render time ranges in parallel.
@@ -14,13 +17,14 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
    - For `redo`: apply `note`. If it is empty, change the camera angles and staging, and keep the script.
    - If the script has a fact you can't verify, or a health claim that is not general and safe, do not make the reel. Stop and say why.
 3. Write `work/caption.txt`, at most 1,000 characters, in plain English:
-   hook line; the points as a short list; a line with "Save this"; one question;
-   `Comment RESET for the free 7-Day Reset Guide`; exactly 5 hashtags.
+   hook line; the points as a short list; a line with "Save this"; one question that one word or number can answer;
+   `Comment RESET for the free 7-Day Reset Guide`; `It's also at the link in our bio.`; exactly 5 hashtags.
    No "best", "proven" or promises, and only claims a reader can check. For `redo`, start from `previous_caption`.
 4. Submit: `python engine/submit.py work/<file>.mp4 work/caption.txt --id <id> --slug <slug> --title "<title>" --rev <rev> --style "<style>"`
    It checks the caption and video, pushes the video encrypted to a temporary branch, and pushes `inbox/<id>.json`
    to `main`. GitHub then stores it on the draft release and sends it to Telegram. If a check fails, fix the cause; never edit the checks.
-5. Go back to step 1 once: after a redo, the day's new reel still has to be made. Make at most two reels in one run.
+5. Go back to step 1 until it says `nothing`. Make at most three reels in one run, and submit each one as soon as it is ready:
+   the first is needed at 13:00. Quality comes first: two good reels are better than three, so stop early rather than submit a weak one.
 6. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
 
 ## Direction
@@ -55,7 +59,8 @@ All the installed animation skills may be used. Read the SKILL.md of the ones yo
 | a mood or a game joke that fits the topic | `low-poly`, `ps2`, `minecraft`, `roblox`, `sims`, `anthropic` |
 
 - `style` in the output of `queue_next.py` is the owner's choice: use it. If it is empty, choose with the table.
-- `recent_styles` lists the last ones, newest first. Do not use the same main style twice in a row, unless the owner asked for it.
+- `recent_styles` lists the last ones, newest first. Do not use the same main style twice in a row, unless the owner asked for it
+  (`style` in the idea counts as asked).
 - One main style per reel. A second one is allowed for one or two shots when it shows a line better, for example a `graph` for a number.
   Never put many styles in one reel: it must look like one film.
 - Most of these skills come with a short built-in scene. Build new scenes for the script, one shot per line, as the skill explains.

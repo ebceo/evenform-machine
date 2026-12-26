@@ -95,6 +95,47 @@ Or scroll. Sixty hours, gone.
 Same ten minutes. You choose.
 Save this, pick one, and start today.
 
+## 18 | phone-year | How much of your year goes to your phone?
+
+Style: kurzgesagt
+How much of your year goes to your phone?
+One hour a day? Fifteen full days.
+Two hours a day? Thirty days.
+Three hours a day? Forty-five days.
+Four hours a day? Sixty days. That's two months.
+Want some back? Give your phone a home, outside the bedroom.
+One hour less a day gives you fifteen days a year.
+Check your screen time, and save this.
+Comment reset, for your free guide.
+
+## 20 | seven-day-reset | How to reset your routine in 7 days
+
+Style: kurzgesagt
+How to reset your routine in seven days.
+Day one. Your phone sleeps outside the bedroom.
+Day two. Write tomorrow's plan before you stop working.
+Day three. Pick one bedtime and one wake-up time.
+Day four. Choose one easy dinner for tired nights.
+Day five. Move for five minutes.
+Day six. Twenty minutes without your phone after you wake up.
+Day seven. Write down everything on your mind.
+Bad day? Do the two-minute version. It still counts.
+Comment reset, for your free guide.
+
+## 19 | habit-days | How long does it take to build a habit?
+
+Style: kurzgesagt
+How long does it take to build a habit?
+Not twenty-one days.
+In one study, the average was sixty-six.
+The fastest person? Eighteen days.
+The slowest? An estimated two hundred and fifty-four.
+And missing one day didn't ruin it.
+So make it small. Do it after something you already do.
+Miss a day? Start again tomorrow.
+Save this for the day you want to quit.
+Comment reset, for your free guide.
+
 ## 12 | keep-a-habit | 5 rules to keep a new habit
 
 5 rules to keep a new habit.
