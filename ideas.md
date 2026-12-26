@@ -113,13 +113,13 @@ Comment reset, for your free guide.
 Style: kurzgesagt
 How to reset your routine in seven days.
 Day one. Your phone sleeps outside the bedroom.
-Day two. Write tomorrow's plan before you stop working.
+Day two. Write tomorrow's plan before you finish work.
 Day three. Pick one bedtime and one wake-up time.
 Day four. Choose one easy dinner for tired nights.
 Day five. Move for five minutes.
 Day six. Twenty minutes without your phone after you wake up.
 Day seven. Write down everything on your mind.
-Bad day? Do the two-minute version. It still counts.
+Bad day? Do just two minutes. It still counts.
 Comment reset, for your free guide.
 
 ## 19 | habit-days | How long does it take to build a habit?
