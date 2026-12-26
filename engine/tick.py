@@ -5,7 +5,7 @@
 3. after 18:30 Rome time, publish the oldest approved reel (one a day)
 4. send the free guide to people who commented the keyword
 5. send the Instagram numbers: every morning, on Mondays for the week, and on /stats
-6. post published reels on YouTube Shorts, judge reels after three days, and look at other pages twice a week
+6. post published reels on YouTube Shorts, judge reels after three days, and look at other pages every day, and check that everything ran
 
 Everything is driven by state/pipeline.json, so running it twice is safe.
 """
@@ -18,6 +18,7 @@ import tempfile
 import requests
 
 import handoff
+import health
 import instagram
 import learn
 import queue_next
@@ -393,7 +394,7 @@ def main():
         except Exception as e:
             print(f"messages not confirmed: {clean(e)}")
     if len(steps) > 1 and not failed:
-        for extra in (replies.send_guides, replies.thank_commenters, youtube.run, stats.run, learn.run, research.run):
+        for extra in (replies.send_guides, replies.thank_commenters, youtube.run, stats.run, learn.run, research.run, health.run):
             try:  # last, after everything is saved, so a problem here can never touch a reel
                 extra(state, now(), say)
             except (Exception, SystemExit) as e:

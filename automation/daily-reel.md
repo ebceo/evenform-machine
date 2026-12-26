@@ -35,6 +35,7 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
      Health tips stay general and safe. If you can't verify it, write a script without that number.
    - For an outlier, study only its structure (`/watch` with the link, if it opens) and add a new structure to the hook bank.
      Never use its words, pictures, sound or its claims.
+   - Run `graphify update .` if `graphify` is installed: it refreshes the local map of the code.
    - Commit `ideas.md` and `strategy/` together with the message "plan: next scripts" and push to `main`. Before pushing, check that no `tick` run is active.
 7. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
 

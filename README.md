@@ -43,8 +43,12 @@ hit (remake with 3 new hooks), normal, or flop (what to change). It needs at lea
 The repo keeps only the verdict; the numbers stay on Telegram.
 
 ## Research
-On `research_days` (0 = Monday) and on `/research`, `engine/research.py` reads the last 30 reels of the pages in `strategy/accounts.json`
+Every morning (`research_days`, 0 = Monday) and on `/research`, `engine/research.py` reads the last 30 reels of the pages in `strategy/accounts.json`
 through Instagram's official Business Discovery, and lists those with at least 3 times the page's usual views. We study their structure only.
+
+## Daily check
+After the last posting time the bot says what worked that day (`engine/health.py`). If no reel was made by 13:30 it warns you,
+and a second Claude scheduled task tries again in the afternoon.
 
 ## YouTube Shorts
 Every reel published on Instagram is posted on YouTube too, and comments with the keyword get the guide link (`engine/youtube.py`).

@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "engine"))
 import caption  # noqa: E402
 import common  # noqa: E402
 import instagram  # noqa: E402
+import health  # noqa: E402
 import learn  # noqa: E402
 import research  # noqa: E402
 import youtube  # noqa: E402
@@ -602,11 +603,11 @@ class Research(unittest.TestCase):
                   "view_count": 1000 if i == 3 else 100, "like_count": 1} for i in range(12)]
         return {"business_discovery": {"media": {"data": media}}}
 
-    def test_finds_the_outlier_twice_a_week_and_on_request(self):
+    def test_finds_the_outlier_once_a_day_and_on_request(self):
         state = {}
         say = lambda text, **kw: self.said.append(text)  # noqa: E731
         with contextlib.redirect_stdout(io.StringIO()):
-            research.run(state, at(9, 0, 10), say)  # a Sunday
+            research.run(state, at(5, 0, 11), say)  # too early
             self.assertEqual(self.said, [])
             research.run(state, at(9, 0, 11), say)
             research.run(state, at(9, 15, 11), say)
@@ -616,6 +617,28 @@ class Research(unittest.TestCase):
             research.run(state, at(9, 30, 11), say)
         self.assertIn("0 new", self.said[1])
         self.assertEqual(research.FOUND.read_text().count("https://ig/"), 1)
+
+
+class Health(unittest.TestCase):
+    def test_warns_without_a_reel_and_reports_in_the_evening(self):
+        said, state, inbox = [], {"posts": {}}, {}
+        cfg = dict(common.CFG, post_times=["13:00", "21:30"], reels_per_day=2)
+        with mock.patch.object(health, "load_inbox", lambda: inbox), mock.patch.object(health, "CFG", cfg):
+            for when in (at(13, 0), at(13, 40), at(14, 0), at(21, 50)):
+                health.run(state, when, said.append)
+            self.assertEqual(len(said), 1)
+            self.assertIn("has not made a reel", said[0])
+            inbox["02"] = {"id": "02", "submitted_at": at(15, 0).isoformat()}
+            state["posts"] = {"02": {"status": "published", "published_at": at(21, 31).isoformat()}, "03": {"status": "pending"}}
+            state["research"] = {"day": "2027-01-10"}
+            health.run(state, at(22, 6), said.append)
+            health.run(state, at(22, 20), said.append)
+            self.assertEqual(len(said), 2)
+            self.assertIn("⚠️ Reels published: 1 of 2", said[1])
+            self.assertIn("✅ Research", said[1])
+            self.assertIn("#03", said[1])
+            health.run(state, at(14, 0, 11), said.append)
+            self.assertIn("1 from before", said[2])
 
 
 class YouTube(Base):

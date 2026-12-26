@@ -1,4 +1,4 @@
-"""Twice a week: which reels of other pages in our niche did far better than that page's usual?
+"""Every morning: which reels of other pages in our niche did far better than that page's usual?
 
 Uses Instagram's official Business Discovery (public numbers of professional accounts; free, no scraping).
 The list goes to Telegram. strategy/outliers.json keeps only links and "times its usual", so the daily run can
