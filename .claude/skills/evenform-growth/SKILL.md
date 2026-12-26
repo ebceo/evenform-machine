@@ -84,7 +84,9 @@ Compare reels at the same age. Look at follows and sends for each 1,000 people r
 - Few views, good reactions: keep the topic, change the hook and the first 3 seconds.
 - Few seconds watched: cut the start, shorten the lines.
 - Both good: make the next one of the same series within 3 days.
-Change one thing at a time (topic, hour or style). Never write results in this repo.
+The bot does this comparison three days after each reel: `python engine/queue_next.py --plan` shows the verdicts and what to do.
+Hooks come from `strategy/hook-bank.md`, topics from `strategy/content-map.md`.
+Change one thing at a time (topic, hour or style). Never write numbers in this repo.
 
 ## Report
 End with: score before and after, what was changed, and the one thing this reel tests.

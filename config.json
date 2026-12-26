@@ -8,6 +8,7 @@
   "release_name": "reel-drafts",
   "max_video_mb": 19.5,
   "stats_time": "10:00",
+  "research_days": [0, 3],
   "guide_keyword": "RESET",
   "guide_url": "",
   "guide_page": "https://beacons.ai/evenform"

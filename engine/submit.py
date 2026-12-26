@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--title", required=True)
     ap.add_argument("--rev", type=int, default=1)
     ap.add_argument("--style", required=True, help='main style, then the second one if there is one: "kurzgesagt, graph"')
+    ap.add_argument("--cover", type=float, help="second of the video to show on the profile")
     ap.add_argument("--test", action="store_true", help="test clip: can never be published")
     a = ap.parse_args()
 
@@ -55,6 +56,8 @@ def main():
         bad.append("video has no sound")
     if not 3 <= seconds <= 90:
         bad.append(f"video is {seconds:.0f} s, expected 3 to 90")
+    if a.cover is not None and not 0 <= a.cover < seconds:
+        bad.append(f"the cover must be between 0 and {seconds:.0f} s")
     if bad:
         sys.exit("Not submitted:\n- " + "\n- ".join(bad))
 
@@ -67,11 +70,11 @@ def main():
         size = os.path.getsize(path) / 1024 / 1024
         if size >= 20:
             sys.exit(f"Not submitted: still {size:.1f} MB after re-encoding")
-        extra = {}
+        extra = {} if a.cover is None else {"cover": a.cover}
         if os.environ.get("GITHUB_ACTIONS"):
             upload_asset(path, asset)
         else:  # a Claude session: hand the video over encrypted
-            extra = {"sha256": handoff.sha256(path), "handoff": handoff.send(path, asset)}
+            extra |= {"sha256": handoff.sha256(path), "handoff": handoff.send(path, asset)}
     (INBOX / f"{a.id}.json").write_text(json.dumps({
         "id": a.id, "rev": a.rev, "title": a.title, "caption": text, "asset": asset, "test": a.test,
         "style": a.style.strip().lower(),

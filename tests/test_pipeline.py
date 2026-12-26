@@ -15,6 +15,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "engine"))
 import caption  # noqa: E402
 import common  # noqa: E402
 import instagram  # noqa: E402
+import learn  # noqa: E402
+import research  # noqa: E402
+import youtube  # noqa: E402
 import handoff  # noqa: E402
 import queue_next  # noqa: E402
 import replies  # noqa: E402
@@ -536,6 +539,160 @@ class Stats(unittest.TestCase):
                 self.assertEqual(stats_mod.load_history()["2027-01-10"]["followers"], 7654321)
 
 
+class Learning(unittest.TestCase):
+    def setUp(self):
+        self.said, self.history = [], {}
+        p = mock.patch.object(stats, "load_history", lambda: self.history)
+        p.start()
+        self.addCleanup(p.stop)
+        self.state = {"stats": {"day": "2027-01-10"}, "posts": {f"0{i}": {"title": f"T{i}", "status": "published"} for i in range(1, 7)}}
+        self.reels = {str(i): self.reel(i, 100) for i in range(1, 6)}
+
+    def reel(self, i, views, day=7, **kw):
+        return {"title": f"#0{i} T{i} [evenform]", "posted": at(13, 0, day).isoformat(), "views": views, "reach": 100,
+                "saved": 2, "shares": 1, "comments": 0, "ig_reels_avg_watch_time": 9000, **kw}
+
+    def go(self, when=None):
+        self.history = {"2027-01-10": {"reels": self.reels}}
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            learn.run(self.state, when or at(10, 5), self.said.append)
+        return out.getvalue()
+
+    def test_hit_is_told_once_and_only_words_are_public(self):
+        self.reels["1"] = self.reel(1, 987, saved=9)
+        log = self.go() + self.go()
+        self.assertEqual(len(self.said), 1)
+        self.assertIn("🔥 #01 T1\n987 views in 3 days, 9.9x", self.said[0])
+        self.assertEqual(self.state["learned"]["01"], {"verdict": "hit", "next": "remake"})
+        self.assertNotIn("987", log + str(self.state))
+        self.assertIn("3 new hooks", learn.lessons(self.state)[-1]["do"])
+
+    def test_flop_says_what_to_change(self):
+        others = [self.reel(i, 100) for i in range(2, 6)]
+        self.assertEqual(learn.judge(self.reel(1, 20, saved=9), others)[:2], ("flop", "hook"))
+        self.assertEqual(learn.judge(self.reel(1, 20, saved=0, ig_reels_avg_watch_time=3000), others)[:2], ("flop", "start"))
+        self.assertEqual(learn.judge(self.reel(1, 20, saved=0), others)[:2], ("flop", "topic"))
+
+    def test_too_young_or_too_few_to_judge(self):
+        self.reels["1"] = self.reel(1, 987, day=9)
+        self.go()
+        self.assertEqual((self.said, self.state["learned"]), ([], {}))  # 1 is young, the others have only 3 to compare with
+        self.state["learn_day"] = ""
+        self.state["stats"] = {"day": "2027-01-09"}
+        self.go()
+        self.assertEqual(self.state["learn_day"], "")  # waits for the morning numbers
+
+
+class Research(unittest.TestCase):
+    def setUp(self):
+        self.said, self.tmp = [], tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = pathlib.Path(self.tmp.name)
+        (d / "a.json").write_text('["one", "gone"]')
+        for target, name, val in [(research, "ACCOUNTS", d / "a.json"), (research, "FOUND", d / "o.json"),
+                                  (instagram, "user_id", lambda: "me"), (instagram, "api", self.api)]:
+            p = mock.patch.object(target, name, val)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def api(self, method, path, fields):
+        if "(gone)" in fields:
+            raise RuntimeError("Instagram error 110/None: not found")
+        media = [{"permalink": f"https://ig/{i}", "timestamp": "2027-01-05T10:00:00+0000", "media_product_type": "REELS",
+                  "view_count": 1000 if i == 3 else 100, "like_count": 1} for i in range(12)]
+        return {"business_discovery": {"media": {"data": media}}}
+
+    def test_finds_the_outlier_twice_a_week_and_on_request(self):
+        state = {}
+        say = lambda text, **kw: self.said.append(text)  # noqa: E731
+        with contextlib.redirect_stdout(io.StringIO()):
+            research.run(state, at(9, 0, 10), say)  # a Sunday
+            self.assertEqual(self.said, [])
+            research.run(state, at(9, 0, 11), say)
+            research.run(state, at(9, 15, 11), say)
+            self.assertEqual(len(self.said), 1)
+            self.assertIn("10.0x · @one · https://ig/3", self.said[0])
+            state["research"]["asked"] = True
+            research.run(state, at(9, 30, 11), say)
+        self.assertIn("0 new", self.said[1])
+        self.assertEqual(research.FOUND.read_text().count("https://ig/"), 1)
+
+
+class YouTube(Base):
+    def setUp(self):
+        super().setUp()
+        self.web, self.refuse, self.said = [], None, []
+        self.threads = []
+        self.state["posts"]["02"] = {"title": "T2", "status": "published", "caption": GOOD + "\nIt's also at the link in our bio.",
+                                     "asset": "a.mp4", "published_at": at(11, 0).isoformat()}
+        for name, val in [("download_asset", lambda a, p: pathlib.Path(p).write_bytes(b"video")), ("save_state", lambda s: None),
+                          ("git_push", lambda *a: self.web.append(("push", dict(self.state["posts"]["02"])))),
+                          ("token", lambda: "acc"), ("api", self.api)]:
+            p = mock.patch.object(youtube, name, val)
+            p.start()
+            self.addCleanup(p.stop)
+        self.secrets = mock.patch.dict(os.environ, YT_CLIENT_ID="i", YT_CLIENT_SECRET="s", YT_REFRESH_TOKEN="r")
+
+    def api(self, method, url, access, **kw):
+        self.web.append((method, url, kw))
+        if self.refuse and method == "POST" and "/upload/" in url:
+            raise self.refuse
+        body = {"id": "vid", "status": {"privacyStatus": "public"}, "items": [{"id": "me"}]}
+        if "commentThreads" in url:
+            body = {"items": self.threads}
+        return mock.Mock(headers={"Location": "https://up"}, json=lambda: body)
+
+    def go(self, when=None):
+        with self.secrets, contextlib.redirect_stdout(io.StringIO()):
+            youtube.run(self.state, when or at(12, 0), self.said.append)
+
+    def uploads(self):
+        return sum(c[0] == "PUT" for c in self.web)
+
+    def test_off_without_secrets(self):
+        youtube.run(self.state, at(12, 0), self.said.append)
+        self.assertEqual((self.web, self.said), ([], []))
+
+    def test_posted_once_with_its_own_text(self):
+        self.go()
+        self.go()
+        self.assertEqual(self.uploads(), 1)
+        self.assertEqual(self.web[0][1]["youtube"], "uploading")  # saved before the upload
+        text = next(c[2]["json"]["snippet"]["description"] for c in self.web if "/upload/" in c[1])
+        self.assertIn("beacons.ai/evenform", text)
+        self.assertNotIn("Comment RESET", text)
+        self.assertNotIn("our bio", text)
+        self.assertIn("youtube.com/shorts/vid", self.said[0])
+
+    def test_old_test_and_unpublished_reels_stay_out(self):
+        post = self.state["posts"]["02"]
+        self.assertIsNone(youtube.due(self.state, at(12, 0, 13)))
+        self.assertIsNone(youtube.due({"posts": {"02": {**post, "test": True}}}, at(12, 0)))
+        self.assertIsNone(youtube.due({"posts": {"02": {**post, "status": "approved"}}}, at(12, 0)))
+
+    def test_refused_three_times_then_stops(self):
+        self.refuse = RuntimeError("YouTube error 403: quota")
+        for _ in range(5):
+            self.go()
+        self.assertEqual((len(self.said), self.state["posts"]["02"]["youtube"]), (3, "failed"))
+
+    def test_broken_connection_never_makes_a_second_copy(self):
+        self.refuse = youtube.requests.ConnectionError("lost")
+        self.go()
+        self.refuse = None
+        self.go()
+        self.assertEqual((self.uploads(), self.state["posts"]["02"]["youtube"]), (0, "unclear"))
+
+    def test_keyword_gets_one_answer(self):
+        def thread(i, text, who="x"):
+            return {"id": i, "snippet": {"topLevelComment": {"snippet": {"textDisplay": text, "authorChannelId": {"value": who}}}}}
+        self.threads = [thread("a", "Reset!"), thread("b", "nice"), thread("c", "RESET", "me")]
+        self.go()
+        self.go()
+        replies_sent = [c for c in self.web if c[0] == "POST" and "/comments" in c[1]]
+        self.assertEqual([r[2]["json"]["snippet"]["parentId"] for r in replies_sent], ["a"])
+
+
 class Styles(unittest.TestCase):
     def test_style_line_is_not_spoken(self):
         with tempfile.TemporaryDirectory() as d:
@@ -609,6 +766,13 @@ class Rules(unittest.TestCase):
 
     def test_ideas_without_script_are_skipped(self):
         self.assertEqual([i["id"] for i in queue_next.ideas()][:4], ["02", "03", "04", "05"])
+
+
+class Cover(unittest.TestCase):
+    def test_cover_is_sent_in_milliseconds_or_left_out(self):
+        self.assertEqual(instagram._cover(2.5), {"thumb_offset": "2500"})
+        self.assertEqual(instagram._cover(0), {"thumb_offset": "0"})
+        self.assertEqual(instagram._cover(None), {})
 
 
 class AiLabelTest(unittest.TestCase):

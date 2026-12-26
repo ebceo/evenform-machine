@@ -3,11 +3,14 @@
 {"do": "redo", ...}  a reel you sent back with 🔁, with your note
 {"do": "new", ...}   the next idea in ideas.md that has a script
 {"do": "nothing", "why": ...}
+
+With --plan it prints what the plan step needs instead: scripts left, lessons and outliers.
 """
 import json
 import re
 import sys
 
+import learn
 from common import CFG, ROOT, load_inbox, load_state, now
 from handoff import CERT
 
@@ -90,5 +93,13 @@ def pick(redo_only=False):
     return {"do": "nothing", "why": f"no idea with a script ({len(open_ideas)} waiting for one)"}
 
 
+def outlook():
+    state, inbox = load_state(), load_inbox()
+    left = [i["id"] for i in ideas() if ready(i) and i["id"] not in inbox]
+    found = ROOT / "strategy" / "outliers.json"
+    return {"scripts_left": left, "scripts_wanted": 3 * CFG.get("reels_per_day", 1), "lessons": learn.lessons(state)[:12],
+            "outliers": json.loads(found.read_text(encoding="utf-8"))[:12] if found.exists() else []}
+
+
 if __name__ == "__main__":
-    print(json.dumps(pick("--redo-only" in sys.argv), indent=2, ensure_ascii=False))
+    print(json.dumps(outlook() if "--plan" in sys.argv else pick("--redo-only" in sys.argv), indent=2, ensure_ascii=False))

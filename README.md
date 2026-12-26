@@ -35,6 +35,27 @@ To like the recent comments and offer the guide to everyone who commented, once:
 ## Growth
 `.claude/skills/evenform-growth` improves every script, video and caption for the right followers, comments and the guide.
 
+Topics are chosen from `strategy/content-map.md`, openings from `strategy/hook-bank.md`.
+
+## Learning
+About three days after a reel is out, the bot compares it with our other reels at the same age (`engine/learn.py`) and says on Telegram:
+hit (remake with 3 new hooks), normal, or flop (what to change). It needs at least 4 other reels to compare with.
+The repo keeps only the verdict; the numbers stay on Telegram.
+
+## Research
+On `research_days` (0 = Monday) and on `/research`, `engine/research.py` reads the last 30 reels of the pages in `strategy/accounts.json`
+through Instagram's official Business Discovery, and lists those with at least 3 times the page's usual views. We study their structure only.
+
+## YouTube Shorts
+Every reel published on Instagram is posted on YouTube too, and comments with the keyword get the guide link (`engine/youtube.py`).
+Off until these three secrets exist: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+1. console.cloud.google.com: new project, enable "YouTube Data API v3".
+2. OAuth consent screen: External, then "Publish app". In "Testing" the token stops after 7 days.
+3. Credentials: OAuth client ID, type "Web application", redirect URI `https://developers.google.com/oauthplayground`.
+4. developers.google.com/oauthplayground: gear icon, "Use your own OAuth credentials". Scope
+   `https://www.googleapis.com/auth/youtube.force-ssl`. Sign in with the channel's Google account, then "Exchange authorization code for tokens".
+5. Save the client ID, the client secret and the refresh token as secrets in GitHub. Never write them in a file or a chat.
+
 ## Numbers
 After `stats_time` (config.json) the bot sends followers, reach and the last three reels; on Mondays also the week.
 `/stats` asks for them at any time. The history is encrypted (`state/stats.enc`), because this repo is public.

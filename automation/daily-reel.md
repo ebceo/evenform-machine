@@ -4,7 +4,7 @@ Instructions for the scheduled Claude session. Nobody is watching, so do not ask
 The owner approves every reel on Telegram, which replaces the "wait for approval" stops in /evenform-reel.
 
 1. In the repo, on an up-to-date `main`: `pip install -q -r requirements.txt`, then `python engine/queue_next.py`
-   (add `--redo-only` if your prompt says so). If it says `nothing`, stop there.
+   (add `--redo-only` if your prompt says so). If it says `nothing`, make no reel and go to the plan step (6).
    Then run `git push --dry-run origin HEAD:refs/heads/handoff/test`. If it is refused, stop and say so: a reel made now could not be delivered.
 2. Read `.claude/skills/evenform-growth/SKILL.md` and use it on every reel: pass 1 on the script, pass 2 on the finished base video,
    pass 3 on the caption. In pass 1 you may shorten or reorder lines of `script`, never add a fact you did not verify.
@@ -20,12 +20,23 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
    hook line; the points as a short list; a line with "Save this"; one question that one word or number can answer;
    `Comment RESET for the free 7-Day Reset Guide`; `It's also at the link in our bio.`; exactly 5 hashtags.
    No "best", "proven" or promises, and only claims a reader can check. For `redo`, start from `previous_caption`.
-4. Submit: `python engine/submit.py work/<file>.mp4 work/caption.txt --id <id> --slug <slug> --title "<title>" --rev <rev> --style "<style>"`
+4. Submit: `python engine/submit.py work/<file>.mp4 work/caption.txt --id <id> --slug <slug> --title "<title>" --rev <rev> --style "<style>" --cover <second>`
+   `--cover` is the clearest frame of the video for the profile grid: the full title and a strong picture, nothing half drawn. Look at it.
    It checks the caption and video, pushes the video encrypted to a temporary branch, and pushes `inbox/<id>.json`
    to `main`. GitHub then stores it on the draft release and sends it to Telegram. If a check fails, fix the cause; never edit the checks.
 5. Go back to step 1 until it says `nothing`. Make at most three reels in one run, and submit each one as soon as it is ready:
    the first is needed at 13:00. Quality comes first: two good reels are better than three, so stop early rather than submit a weak one.
-6. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
+6. Plan step, after the reels: `python engine/queue_next.py --plan`.
+   - Write each new lesson as one line under "Lessons" in `strategy/content-map.md` (words only, no numbers) and move finished reels to "Made".
+   - If `scripts_left` has fewer than `scripts_wanted`, write at most 3 new scripts at the end of `ideas.md`, in the same form as the others.
+     Choose the topics with "Choosing the next one" in the content map and the openings with `strategy/hook-bank.md`.
+     A hit (`"next": "remake"`) becomes 3 ideas with the same facts and 3 different hooks, spread over the next days.
+   - Every number must come from a source you opened today: put the link in `<!-- source: ... -->` under the script.
+     Health tips stay general and safe. If you can't verify it, write a script without that number.
+   - For an outlier, study only its structure (`/watch` with the link, if it opens) and add a new structure to the hook bank.
+     Never use its words, pictures, sound or its claims.
+   - Commit `ideas.md` and `strategy/` together with the message "plan: next scripts" and push to `main`. Before pushing, check that no `tick` run is active.
+7. Commit nothing else. Never publish the draft release, and never write a token, key or chat ID anywhere.
 
 ## Direction
 

@@ -1,0 +1,23 @@
+# Hook bank
+
+Openings by structure, never somebody's sentence. Fill the slots with our topic and our verified facts.
+"Used" lists our reels. Do not use the same structure in two reels in a row.
+A row without a source link comes from our own reels. When research finds a new structure, add a row.
+
+| # | Structure | Why it works | Seen in | Used |
+|---|---|---|---|---|
+| H1 | What [time / amount] should you [daily thing]? | the viewer looks up their own case | own | 06, 15 |
+| H2 | What does [small thing] a day become in a year? | small cost, big number | own | 16 |
+| H3 | How much of your [year / life] goes to [habit]? | a number about me I don't know | own | 18 |
+| H4 | How to [reset / fix X] in [N] days | clear end, one step a day | own | 20 |
+| H5 | [N] rules to [result] | easy to save | own | 01, 07, 17 |
+| H6 | What would happen if you actually [did X] for [N] days? | a story with stages | https://www.instagram.com/reel/DgnjSTlx1AV/ | |
+| H7 | If you keep [removing / adding] one [object]... (one object stands for the habit) | the picture explains it without sound | https://www.instagram.com/reel/Dgy7690N2OP/ | |
+| H8 | The person who does [good habit] and also [bad habit] | a contradiction that needs an answer | https://www.instagram.com/reel/Dg631nFyyoW/ | |
+| H9 | [Small daily action] sounds ridiculous. (then the honest reason it works) | says the doubt first | https://www.instagram.com/reel/Dgxv2uWoo56/ | |
+| H10 | [N] daily [wins / musts], one for each part of life | a checklist to copy | https://www.instagram.com/reel/DglTlR0Kacw/ | |
+| H11 | In [N] days... with the days counting on screen | progress is visible | https://www.instagram.com/reel/DhPb5HGIkf3/ | |
+| H12 | A sum that looks wrong ([x] = [y]?) | the viewer stops to check it | https://www.instagram.com/reel/DgoHiOVIyJ1/ | |
+| H13 | Not [the number everybody says]. | corrects a common belief | own | 19 |
+
+Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.

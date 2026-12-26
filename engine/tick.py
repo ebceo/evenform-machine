@@ -5,6 +5,7 @@
 3. after 18:30 Rome time, publish the oldest approved reel (one a day)
 4. send the free guide to people who commented the keyword
 5. send the Instagram numbers: every morning, on Mondays for the week, and on /stats
+6. post published reels on YouTube Shorts, judge reels after three days, and look at other pages twice a week
 
 Everything is driven by state/pipeline.json, so running it twice is safe.
 """
@@ -18,9 +19,12 @@ import requests
 
 import handoff
 import instagram
+import learn
 import queue_next
 import replies
+import research
 import stats
+import youtube
 from caption import problems
 from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_push, load_inbox, load_state, now,
                     save_state)
@@ -148,13 +152,17 @@ def on_text(state, msg):
     if re.match(r"/stats(?:@\w+)?(?=\s|$)", text, flags=re.I):
         state.setdefault("stats", {})["asked"] = True  # answered at the end of this run, after publishing
         return
+    if re.match(r"/research(?:@\w+)?(?=\s|$)", text, flags=re.I):
+        state.setdefault("research", {})["asked"] = True
+        say("🔎 I'm looking at the other pages. The list comes in a moment.")
+        return
     if text.startswith("/"):
         times = plan(state, now())
         lines = [f"{label(i, p)}: {p['status']}" + (f" {when_text(times[i], now())}" if i in times else "")
                  for i, p in state["posts"].items() if p["status"] != "published"]
         lines += queue_lines(state)
         mode = "ON" if CFG["publish_enabled"] else "OFF (dry run)"
-        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new\nFor your numbers, send /stats")
+        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new\nFor your numbers, send /stats\nFor reels that work on other pages, send /research")
         return
     waiting = state.get("awaiting") or {}
     reply_to = (msg.get("reply_to_message") or {}).get("message_id")
@@ -240,6 +248,8 @@ def send_one(state, pid, sub):
         handoff.store(sub)
     # a rehearsed reel needs a fresh approval once publishing is real; keep its edited caption
     new = {k: sub[k] for k in ("rev", "title", "caption", "asset")}
+    if sub.get("cover") is not None:
+        new["cover"] = sub["cover"]
     if rehearsed:
         new["caption"] = post["caption"]
     new.update(status="pending", test=sub.get("test", False), sent_at=now().isoformat())
@@ -342,7 +352,7 @@ def publish_due(state):
         if not box:
             with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:
                 download_asset(post["asset"], tmp.name)
-                box, _ = instagram.prepare(tmp.name, post["asset"], post["caption"])
+                box, _ = instagram.prepare(tmp.name, post["asset"], post["caption"], post.get("cover"))
             post.update(status="publishing", container=box, container_caption=post["caption"])
             save_state(state)
             git_push(["state"], f"pipeline: publishing {pid}")  # saved before posting, so a crash can't post twice
@@ -383,13 +393,13 @@ def main():
         except Exception as e:
             print(f"messages not confirmed: {clean(e)}")
     if len(steps) > 1 and not failed:
-        for extra in (replies.send_guides, replies.thank_commenters, stats.run):
+        for extra in (replies.send_guides, replies.thank_commenters, youtube.run, stats.run, learn.run, research.run):
             try:  # last, after everything is saved, so a problem here can never touch a reel
                 extra(state, now(), say)
             except (Exception, SystemExit) as e:
-                print(f"{extra.__name__} failed: {clean(e)}")
+                print(f"{extra.__module__}.{extra.__name__} failed: {clean(e)}")
             save_state(state)
-            git_push(["state"], "pipeline: guides and stats")
+            git_push(["state", "strategy/outliers.json"], "pipeline: guides and stats")
     sys.exit(failed)
 
 

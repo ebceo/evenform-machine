@@ -122,9 +122,14 @@ def user_id():
     return env("IG_USER_ID")
 
 
-def _resumable(path, caption):
+def _cover(seconds):
+    """The frame shown on the profile. Without it Instagram takes the first one."""
+    return {} if seconds is None else {"thumb_offset": str(int(seconds * 1000))}
+
+
+def _resumable(path, caption, cover=None):
     box = api("POST", f"{user_id()}/media", media_type="REELS", upload_type="resumable",
-              caption=caption, share_to_feed="true", **AI_LABEL)
+              caption=caption, share_to_feed="true", **AI_LABEL, **_cover(cover))
     url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{box['id']}"
     with open(path, "rb") as f:
         r = requests.post(url, data=f, timeout=600, headers={
@@ -135,9 +140,9 @@ def _resumable(path, caption):
     return box["id"]
 
 
-def _from_link(asset, caption):
+def _from_link(asset, caption, cover=None):
     return api("POST", f"{user_id()}/media", media_type="REELS", video_url=signed_asset_url(asset),
-               caption=caption, share_to_feed="true", **AI_LABEL)["id"]
+               caption=caption, share_to_feed="true", **AI_LABEL, **_cover(cover))["id"]
 
 
 def status(container):
@@ -156,15 +161,15 @@ def wait(container, tries=40, delay=15):
     raise RuntimeError(f"Instagram is still processing the video ({code})")
 
 
-def prepare(path, asset, caption):
+def prepare(path, asset, caption, cover=None):
     """Upload the reel and wait until it is ready. Posts nothing. Returns (container id, method used)."""
     try:
-        box = _resumable(path, caption)
+        box = _resumable(path, caption, cover)
         wait(box)
         return box, "resumable"
     except Exception as e:
         print(f"Resumable upload did not work ({clean(e)}); using a temporary private link")
-    box = _from_link(asset, caption)
+    box = _from_link(asset, caption, cover)
     wait(box)
     return box, "temporary link"
 
