@@ -22,5 +22,20 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
    We take the structure (opening, order, pace, ending). Topic, words, facts and pictures are ours.
 6. At most one script in ten may be a completely new format, as a test.
 
+## Experiments
+One at a time, never two in the same reel. Everything else stays as usual, so the result means something.
+Each one needs 3 reels before we decide: keep, or drop. Write only words here.
+
+| # | What we test | Compared with | State |
+|---|---|---|---|
+| E1 | Script written with the thinking questions (a line that speaks to one person) | plain numbered list | starts with 19 |
+| E2 | A 7 to 10 second reel: one strong picture, the plan is in the caption | our usual 30 seconds | next |
+| E3 | One object stands for the habit (H7) | cards and tables | |
+| E4 | The comment question is also on the recap card | only in the caption | |
+| E5 | A remake of a hit with a new hook, same day of the week | the first version | after the first hit |
+
+Once a week (Monday, plan step): which question of our viewers have we never answered? Look at the guide's 7 days and at the comments
+in our own reels, and add the missing topics to the table above.
+
 ## Lessons
 One line for each judged reel, in words: what we keep and what we change.

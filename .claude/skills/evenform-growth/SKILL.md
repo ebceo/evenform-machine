@@ -26,6 +26,10 @@ First answer these in one line each, in `work/plan.md`:
 6. **Which line would somebody send to a friend?** There has to be one. Put a pause after it.
 7. **What can go?** Cut every line the viewer could have guessed, and every word that only sounds good.
 
+Then write 10 openings for it, with at least 4 different structures from `strategy/hook-bank.md`. Drop the ones that need more than
+2 seconds to understand, that promise more than the reel gives, or that fit any page. Use the strongest. Keep the next two in
+`work/plan.md`: if the reel becomes a hit, they are the first remakes.
+
 Then read it aloud. Would a calm friend say it like this? If a line could be in any other page's reel, replace it.
 Our numbered scripts in `ideas.md` are raw material: keep the facts, write the flow again with these questions.
 
