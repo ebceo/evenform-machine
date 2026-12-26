@@ -17,6 +17,10 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 2. Then a series with few reels in "Made".
 3. Then an outlier from `strategy/outliers.json` whose structure fits one of our series.
 4. Never the same series twice in a row, and never the same hook structure twice in a row.
+5. Every new script starts from a format that already worked: one of our hits, or an outlier from `strategy/outliers.json`.
+   Formats from another niche count too, and are often fresher in ours. Write which one under the script: `<!-- format: link or our reel number -->`.
+   We take the structure (opening, order, pace, ending). Topic, words, facts and pictures are ours.
+6. At most one script in ten may be a completely new format, as a test.
 
 ## Lessons
 One line for each judged reel, in words: what we keep and what we change.
