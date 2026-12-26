@@ -128,12 +128,13 @@ Style: kurzgesagt
 How long does it take to build a habit?
 Not twenty-one days.
 In one study, the average was sixty-six.
-The fastest person? Eighteen days.
-The slowest? An estimated two hundred and fifty-four.
-And missing one day didn't ruin it.
-So make it small. Do it after something you already do.
-Miss a day? Start again tomorrow.
-Save this for the day you want to quit.
+But people were very different.
+The fastest needed eighteen days. The slowest, an estimated two hundred and fifty-four.
+So if day thirty still feels hard, you're not failing. You're not done yet.
+And the good news? Missing one day didn't ruin it.
+So pick one small thing. Do it right after something you already do.
+Miss a day? Go again tomorrow.
+Save this for day twenty-two.
 Comment reset, for your free guide.
 
 ## 12 | keep-a-habit | 5 rules to keep a new habit

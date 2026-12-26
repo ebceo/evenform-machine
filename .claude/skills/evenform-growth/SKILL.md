@@ -13,6 +13,22 @@ Adults 18-34 who want better days: focus, phone use, sleep, routine, movement, s
 Views from other people do not help: they do not follow, comment or buy. If a hook would work for everyone but says
 nothing about daily life, change the topic.
 
+## Before the script: think, don't fill in a form
+The lists below check a script. They do not write one. A reel that only follows steps (claim, list, request) sounds like a machine.
+First answer these in one line each, in `work/plan.md`:
+
+1. **What does the viewer believe now, and what is different after 30 seconds?** If nothing changes, there is no reel yet.
+2. **What do they feel at that moment of their day?** Write the scene: "it's 23:40, the phone is still in your hand". Start from there.
+3. **Which question stays open?** The hook opens it and gives half of the answer. The other half comes near the end, and it always comes.
+4. **Why would they listen to the next line?** Each line must make the following one needed: a gap, a "but", a surprise, a "so what".
+   Read any two lines in the opposite order. If nothing breaks, it is a list: rewrite it, except when the reel is a table to look up.
+5. **What is the exact thing?** "Shoes by the door", not "prepare in advance". "Day 22", not "when it gets hard".
+6. **Which line would somebody send to a friend?** There has to be one. Put a pause after it.
+7. **What can go?** Cut every line the viewer could have guessed, and every word that only sounds good.
+
+Then read it aloud. Would a calm friend say it like this? If a line could be in any other page's reel, replace it.
+Our numbered scripts in `ideas.md` are raw material: keep the facts, write the flow again with these questions.
+
 ## Pass 1: the script (before the voice)
 Score each line of this list 0, 1 or 2. Rewrite until nothing is 0 and the total is 13 or more out of 16.
 
