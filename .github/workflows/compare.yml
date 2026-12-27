@@ -1,0 +1,21 @@
+name: compare
+# Prints the public history of other pages (engine/compare.py). It never posts and never reads our own numbers.
+on:
+  workflow_dispatch:
+    inputs:
+      accounts:
+        description: "Account names with spaces between them. Empty: strategy/accounts.json"
+        required: false
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt && python engine/compare.py
+        env:
+          ACCOUNTS: ${{ inputs.accounts }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
