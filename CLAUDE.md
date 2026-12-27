@@ -8,6 +8,7 @@ Read this first and open only the file you need. For wider questions: `graphify 
 | The daily run, step by step | `automation/daily-reel.md` |
 | What to make next | `python engine/queue_next.py`, `ideas.md`, `strategy/content-map.md`, `strategy/hook-bank.md` |
 | Script, video and caption rules for growth | `.claude/skills/evenform-growth/SKILL.md` |
+| Draw a reel: voice, scenes, sound, render | `video/README.md`, `video/build.py` |
 | Send a finished reel | `engine/submit.py` (checks in `engine/caption.py`, encryption in `engine/handoff.py`) |
 | Bot, approvals, posting times | `engine/tick.py`, started by `.github/workflows/tick.yml`; times in `config.json` |
 | Instagram, YouTube | `engine/instagram.py`, `engine/youtube.py` |

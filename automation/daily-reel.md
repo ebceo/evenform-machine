@@ -18,6 +18,7 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
    - Voice: Pocket TTS `bill_boerst` (chosen by the owner on 27 December), then `atempo` 1.14 to 1.2 and gaps under 0.15 s. If `work/` has no copy:
      `pip install pocket-tts "tokenizers<0.23"` in its own venv, run with `HF_HUB_DISABLE_XET=1`. Only if that fails, Kokoro `bm_george`, and say so in the summary.
      Do not use vidIQ or any paid generator.
+   - Video engine: `video/` (read `video/README.md`, start from the closest folder in `video/examples/`, draw new scenes). Work in `work/NN/`.
    - Pace: 24 to 34 seconds, a new picture or a closer view at least every 2 seconds, key words in a blue box, one warm light (#FFC46B) per shot.
      Lively, never slow, never a comedy sketch.
    - This machine has no GPU: use `GL=swiftshader`, and render time ranges in parallel.
