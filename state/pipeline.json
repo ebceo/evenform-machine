@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686417,
+  "tg_offset": 717686427,
   "posts": {
     "00": {
       "rev": 1,
@@ -203,10 +203,12 @@
       "caption": "10 floors of stairs a day sounds like nothing. Do the math\n\nOne floor is about 3 meters, so 10 floors = 30 meters a day:\n\n- In 11 days: the height of the Eiffel Tower\n- In 1 month: higher than the tallest building in the world\n- In 1 year: about 11 km, where airplanes fly\n\nIt takes a few minutes. And they're the same stairs you skip every morning.\n\nYou don't need a gym. You need to miss the elevator. Start tomorrow with 2 floors.\n\nSave this and count your floors.\n\nHow many floors did you climb today?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#stairs #dailymovement #selfimprovement #healthyhabits #evenform",
       "asset": "evenform_25_ten-floors_r1.mp4",
       "cover": 1.0,
-      "status": "pending",
+      "status": "approved",
       "test": false,
       "sent_at": "2026-12-27T15:23:13.324990+01:00",
-      "message_id": 108
+      "message_id": 108,
+      "approved_at": "2026-12-27T15:32:06.251869+01:00",
+      "fails": 0
     }
   },
   "guides": {
