@@ -92,3 +92,7 @@ This repo and its Actions logs are public. Never put a secret in a file, an issu
 Videos are stored on the draft release `reel-drafts`. Keep it a draft: publishing it makes the videos public.
 
 Tests: `python -m unittest discover tests` and `node tests/test_bell.mjs`
+
+## Credits
+
+Voice: [Pocket TTS](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning) by Kyutai (CC BY 4.0), voice `bill_boerst` from [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices) (CC0).

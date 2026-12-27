@@ -6,12 +6,20 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
 1. In the repo, on an up-to-date `main`: `pip install -q -r requirements.txt`, then `python engine/queue_next.py`
    (add `--redo-only` if your prompt says so). If it says `nothing`, make no reel and go to the plan step (6).
    Then run `git push --dry-run origin HEAD:refs/heads/handoff/test`. If it is refused, stop and say so: a reel made now could not be delivered.
+   **Ideas come only from other people's outliers** (owner's rule, 27 December). Make an idea only if its script has `<!-- outlier: link -->`
+   to another account's reel in `strategy/outliers.json`. If the next idea has none, do not make it: write a new script from the strongest outlier
+   not used yet (`/watch` it first), put it above the others in `ideas.md`, and make that one. Take the idea and the structure.
+   The words, pictures, examples and checked facts are ours. In the summary, say which outlier each reel comes from.
 2. Read `.claude/skills/evenform-growth/SKILL.md` and use it on every reel: pass 1 on the script, pass 2 on the finished base video,
    pass 3 on the caption. In pass 1 you may shorten or reorder lines of `script`, never add a fact you did not verify.
    The last spoken line is always "Comment reset, for your free guide.", over the recap with the blue RESET button.
    Choose the style first (see "Styles" below). Then make the reel, using `script` and `title` as the hook title.
    Work in `work/` (git-ignored). `/evenform-reel` gives the rules for every style: brand colours, on-screen text, recap, sound, export.
-   - Voice: Kokoro `bm_george`, speed 1.0. Do not use vidIQ or any paid generator.
+   - Voice: Pocket TTS `bill_boerst` (chosen by the owner on 27 December), then `atempo` 1.14 to 1.2 and gaps under 0.15 s. If `work/` has no copy:
+     `pip install pocket-tts "tokenizers<0.23"` in its own venv, run with `HF_HUB_DISABLE_XET=1`. Only if that fails, Kokoro `bm_george`, and say so in the summary.
+     Do not use vidIQ or any paid generator.
+   - Pace: 24 to 34 seconds, a new picture or a closer view at least every 2 seconds, key words in a blue box, one warm light (#FFC46B) per shot.
+     Lively, never slow, never a comedy sketch.
    - This machine has no GPU: use `GL=swiftshader`, and render time ranges in parallel.
    - Look at the three preview stills and a frame from every shot yourself. Fix problems before the full render.
    - For `redo`: apply `note`. If it is empty, change the camera angles and staging, and keep the script.
@@ -31,6 +39,7 @@ The owner approves every reel on Telegram, which replaces the "wait for approval
    - If `scripts_left` has fewer than `scripts_wanted`, write at most 3 new scripts at the end of `ideas.md`, in the same form as the others.
      Choose the topics with "Choosing the next one" in the content map and the openings with `strategy/hook-bank.md`.
      A hit (`"next": "remake"`) becomes 3 ideas with the same facts and 3 different hooks, spread over the next days.
+   - Every new script starts from an outlier of another account, with `<!-- outlier: link -->` under it. Our own hits only get remakes the owner asks for.
    - Every number must come from a source you opened today: put the link in `<!-- source: ... -->` under the script.
      Health tips stay general and safe. If you can't verify it, write a script without that number.
    - For an outlier, study only its structure (`/watch` with the link, if it opens) and add a new structure to the hook bank.

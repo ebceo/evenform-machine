@@ -13,6 +13,7 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 | Head, habits, starting again (7) | 01, 16, 17, 20, 19 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
 
 ## Choosing the next one
+0. Owner's rule since 27 December: every idea comes from an outlier of another account. The rules below only decide between outliers.
 1. A hit from the last days comes first: same idea and format, a new hook, at most one remake a day.
 2. Then a series with few reels in "Made".
 3. Then an outlier from `strategy/outliers.json` whose structure fits one of our series.

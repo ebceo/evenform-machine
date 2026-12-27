@@ -165,6 +165,65 @@ Now you have a second to ask. Do I really want this?
 Save this, and start with one today.
 Comment reset, for your free guide.
 
+## 24 | six-hours-fine | 6 hours of sleep and you feel fine?
+
+Style: kurzgesagt
+You sleep six hours, and you feel fine.
+That's the problem.
+Scientists took forty-eight healthy adults, and cut their nights.
+Some slept eight hours. Some six. Some four.
+For two weeks, they tested their brains.
+And the short sleepers got worse. Every single day.
+By the end, they did as badly as people who had skipped up to two whole nights.
+But here's the strange part.
+They said they felt only a little sleepy.
+It's like a window getting dirty. So slowly, that you think the world is just grey.
+So don't ask, am I tired? Count the hours.
+Adults need seven or more.
+Tonight, set an alarm. Not to wake up. To go to bed.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhLohn6HEFL/ (same study, a truth about you) -->
+<!-- source: https://pubmed.ncbi.nlm.nih.gov/12683469/ (read through search results) -->
+
+## 25 | ten-floors | 10 floors of stairs a day = how high in a year?
+
+Style: kurzgesagt
+Ten floors of stairs a day.
+Sounds like nothing. Now do the math.
+One floor is about three meters. So that's thirty meters a day.
+In eleven days, you've climbed the Eiffel Tower.
+In one month, the tallest building in the world.
+And in one year? Eleven kilometers. That's where airplanes fly.
+All that, in a few minutes a day.
+On the same stairs you skip every morning.
+You don't need a gym. You need to miss the elevator.
+Start tomorrow, with two floors.
+Save this, and count your floors.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhWVCKfByFZ/ (a small daily thing becomes huge) -->
+<!-- numbers: 10 x 3 m = 30 m a day, 11 days = 330 m, 28 days = 840 m, 365 days = 10,950 m. source: https://www.skyscrapercenter.com/building/burj-khalifa/3 -->
+
+## 26 | sun-and-lens | The sun can't burn this paper
+
+Style: kurzgesagt
+The sun can't burn this paper.
+Until you put a lens in front of it.
+Same sun. Same light. Just one point.
+That's your attention.
+You study, with the chat open. You work, with twenty tabs. You rest, with a screen in your hand.
+So everything gets a little warm. And nothing catches fire.
+Researchers timed people at their screens. They switched every forty-seven seconds.
+You're not lazy. You're spread out.
+So tonight, pick one thing. Phone in another room. Twenty-five minutes.
+Hold the lens still.
+Save this for tonight.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/Dg_9TwDN7V6/ (one object explains you, three daily examples, one study) -->
+<!-- source: https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone -->
+
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook
 
 Style: kurzgesagt
