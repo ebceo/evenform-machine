@@ -137,6 +137,51 @@ Miss a day? Go again tomorrow.
 Save this for day twenty-two.
 Comment reset, for your free guide.
 
+## 14 | sunday-reset | 5 things to do before Monday
+
+Style: kurzgesagt
+Five things to do before Monday.
+One. Write down everything on your mind. Then circle three.
+Two. Put tomorrow's clothes on a chair.
+Three. Pack your bag, and leave it by the door.
+Four. Choose tomorrow's breakfast.
+Five. Set one alarm. Not six.
+It takes about fifteen minutes.
+Monday will still be Monday. But you won't start from zero.
+Save this for every Sunday.
+Comment reset, for your free guide.
+
+## 09 | stop-opening-the-app | Why do you keep opening the same app?
+
+Style: kurzgesagt
+You close the app. Ten seconds later, you open it again.
+You're not weak. Your hand just knows the way.
+So make the way longer.
+One. Move it off your first screen.
+Two. Log out every time you finish.
+Three. Turn off its notifications.
+Four. Thirty minutes before bed, leave your phone in another room.
+Now you have a second to ask. Do I really want this?
+Save this, and start with one today.
+Comment reset, for your free guide.
+
+## 23 | too-tired-to-cook | What to eat when you're too tired to cook
+
+Style: kurzgesagt
+What do you eat when you're too tired to cook?
+If you decide at eight in the evening, you order.
+So decide today. Pick two of these.
+Eggs on toast, with tomatoes.
+Tuna, beans, and salad.
+Rice, with frozen vegetables and an egg.
+Yogurt, oats, and fruit.
+Buy it once. Keep it at home for the bad day.
+You're not lazy. You were just out of plans.
+Save this for your next shopping trip.
+Comment reset, for your free guide.
+
+<!-- format: our reels 06 and 15 (a question about your own evening). No numbers to check. -->
+
 ## 12 | keep-a-habit | 5 rules to keep a new habit
 
 5 rules to keep a new habit.
@@ -147,25 +192,38 @@ Four. Put it where you can see it. Book on the pillow, shoes by the door.
 Five. Missed a day? Do it the next day. Don't start over.
 Save this for January.
 
-## 09 | stop-opening-the-app | 4 ways to stop opening the same app
+## 22 | five-minutes-moving | 5 minutes a day sounds like nothing
 
-4 ways to stop opening the same app.
-One. Move it off your first screen.
-Two. Log out when you're done.
-Three. Turn off its notifications.
-Four. Thirty minutes before bed, leave the phone in another room.
-Start with one, today.
-Send this to someone who just opened it again.
+Style: kurzgesagt
+Five minutes a day sounds like nothing.
+In a week, it's thirty-five minutes.
+In a month, two and a half hours.
+In a year, thirty hours.
+And you don't need a gym.
+March on the spot. Sit down and stand up from a chair. Push against a wall.
+Do it while the kettle boils.
+Some days you'll do more. On bad days, five is enough.
+Save this, and do the first five now.
+Comment reset, for your free guide.
 
-## 14 | sunday-reset | A 5-step Sunday reset
+<!-- format: our reel 16 (a small thing in a year). Numbers: 5 x 7 = 35 min, 5 x 30 = 150 min, 5 x 365 = 1,825 min, about 30 h. -->
 
-A 5-step Sunday reset.
-One. Empty your bag and your pockets.
-Two. Write down the three things that matter this week.
-Three. Pick your clothes for tomorrow.
-Four. Delete ten photos you don't need.
-Five. Set one alarm. Not six.
-Save this for Sunday.
+## 21 | before-2027 | Don't write your goals for 2027 yet
+
+Style: kurzgesagt
+Don't write your goals for 2027 yet.
+Answer three questions first.
+One. What gave you energy this year?
+Two. What took it away?
+Three. What did you keep moving to next week?
+Now, one thing from the first answer. Do more of it.
+One thing from the second. Do less of it.
+And the third? Give it a date.
+Not ten goals. Three lines on paper.
+Save this for December thirty-first.
+Comment reset, for your free guide.
+
+<!-- format: our reel 07 (end of the year, one step per shot). Publish between 29 and 31 December. -->
 
 ## 13 | save-a-bad-day | How to save a bad day in 4 steps
 

@@ -5,12 +5,12 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 
 | Series (guide day) | Made | Next ideas, not made yet |
 |---|---|---|
-| Phone and focus (1, 6) | 18 | 09 stop opening the app · phone out of the room for 7 days (H6) · one tab, one task · how often you pick it up in a day (H3) |
-| Workday and planning (2) | 07 | 3 things for tomorrow · a 10-minute shutdown · the day in blocks (H1) |
+| Phone and focus (1, 6) | 18, 09 | phone out of the room for 7 days (H6) · one tab, one task · how often you pick it up in a day (H3) |
+| Workday and planning (2) | 07, 14 | 21 before 2027 (29 to 31 December) · 3 things for tomorrow · a 10-minute shutdown · the day in blocks (H1) |
 | Sleep and evenings (3) | 06, 15 | 08 coffee rules · 10 bedroom check · 11 nap rules · what an hour less costs you in a week (H2) |
-| Food on tired days (4) | | 5 dinners in 10 minutes · how much water, honestly · the tired-day plate |
-| Body in 5 minutes (5) | | 5 minutes a day in a year (H2) · sitting all day: what to do each hour (H1) · 10 push-ups (H9) |
-| Head, habits, starting again (7) | 01, 16, 17, 20 | 19 habit days · 12 keep a habit · 13 save a bad day · 14 Sunday reset · one block at a time (H7) |
+| Food on tired days (4) | | 23 too tired to cook · 5 dinners in 10 minutes · how much water, honestly · the tired-day plate |
+| Body in 5 minutes (5) | | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) · 10 push-ups (H9) |
+| Head, habits, starting again (7) | 01, 16, 17, 20, 19 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
 
 ## Choosing the next one
 1. A hit from the last days comes first: same idea and format, a new hook, at most one remake a day.
@@ -28,7 +28,7 @@ Each one needs 3 reels before we decide: keep, or drop. Write only words here.
 
 | # | What we test | Compared with | State |
 |---|---|---|---|
-| E1 | Script written with the thinking questions (a line that speaks to one person) | plain numbered list | starts with 19 |
+| E1 | Script written with the thinking questions (a line that speaks to one person) | plain numbered list | 19, 14 and 09 made, waiting for the results |
 | E2 | A 7 to 10 second reel: one strong picture, the plan is in the caption | our usual 30 seconds | next |
 | E3 | One object stands for the habit (H7) | cards and tables | |
 | E4 | The comment question is also on the recap card | only in the caption | |

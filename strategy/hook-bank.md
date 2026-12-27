@@ -10,7 +10,7 @@ A row without a source link comes from our own reels. When research finds a new 
 | H2 | What does [small thing] a day become in a year? | small cost, big number | own | 16 |
 | H3 | How much of your [year / life] goes to [habit]? | a number about me I don't know | own | 18 |
 | H4 | How to [reset / fix X] in [N] days | clear end, one step a day | own | 20 |
-| H5 | [N] rules to [result] | easy to save | own | 01, 07, 17 |
+| H5 | [N] rules to [result] | easy to save | own | 01, 07, 17, 14 |
 | H6 | What would happen if you actually [did X] for [N] days? | a story with stages | https://www.instagram.com/reel/DgnjSTlx1AV/ | |
 | H7 | If you keep [removing / adding] one [object]... (one object stands for the habit) | the picture explains it without sound | https://www.instagram.com/reel/Dgy7690N2OP/ | |
 | H8 | The person who does [good habit] and also [bad habit] | a contradiction that needs an answer | https://www.instagram.com/reel/Dg631nFyyoW/ | |
@@ -19,5 +19,7 @@ A row without a source link comes from our own reels. When research finds a new 
 | H11 | In [N] days... with the days counting on screen | progress is visible | https://www.instagram.com/reel/DhPb5HGIkf3/ | |
 | H12 | A sum that looks wrong ([x] = [y]?) | the viewer stops to check it | https://www.instagram.com/reel/DgoHiOVIyJ1/ | |
 | H13 | Not [the number everybody says]. | corrects a common belief | own | 19 |
+| H14 | You [do X]. Then you [do it again]. (a moment everybody knows, shown as it happens) | the viewer has just done it | own | 09 |
+| H15 | Don't [the usual step] yet. (one step comes first) | stops a plan that is about to start | own | |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.
