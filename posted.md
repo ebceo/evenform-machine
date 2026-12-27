@@ -10,3 +10,4 @@
 | 2026-12-26 13:41 | 16 | What does 10 minutes a day become in a year? | https://www.instagram.com/reel/DhaYDx_hnOR/ |
 | 2026-12-26 18:31 | 18 | How much of your year goes to your phone? | https://www.instagram.com/reel/Dha5L4Vqk5y/ |
 | 2026-12-26 21:30 | 20 | How to reset your routine in 7 days | https://www.instagram.com/reel/DhbNwdqRhhV/ |
+| 2026-12-27 15:36 | 24 | 6 hours of sleep and you feel fine? | https://www.instagram.com/reel/DhdJ46rCf2w/ |
