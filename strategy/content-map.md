@@ -12,14 +12,28 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 | Body in 5 minutes (5) | | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) · 10 push-ups (H9) |
 | Head, habits, starting again (7) | 01, 16, 17, 20, 19 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
 
+## The lead topic: sleep, evenings and energy (28 December to 10 January, decided by the owner)
+Sleep is the door, the whole guide is behind it. **Two of the three reels each day** are about sleep, the evening or being tired.
+The third is another day of the guide. The same guide days work seen from the evening:
+
+| Guide day | Seen from the sleep side |
+|---|---|
+| Phone and focus (1, 6) | the last hour before bed, the phone next to the pillow, the first minutes awake |
+| Workday and planning (2) | thoughts that start when the light goes off, tomorrow's list |
+| Food on tired days (4) | what to eat after a bad night |
+| Body in 5 minutes (5) | tired after a day of sitting |
+| Head and habits (7) | going to bed late although you are exhausted |
+
+After 14 days compare the two groups. Another topic that wins gets the space.
+
 ## Choosing the next one
 0. Owner's rule since 27 December: every idea comes from an outlier of another account. The rules below only decide between outliers.
-1. A hit from the last days comes first: same idea and format, a new hook, at most one remake a day.
-2. Then a series with few reels in "Made".
-3. Then an outlier from `strategy/outliers.json` whose structure fits one of our series.
-4. Never the same series twice in a row, and never the same hook structure twice in a row.
-5. Every new script starts from a format that already worked: one of our hits, or an outlier from `strategy/outliers.json`.
-   Formats from another niche count too, and are often fresher in ours. Write which one under the script: `<!-- format: link or our reel number -->`.
+1. The outlier must be strong: at least 20 times that page's usual, or among the 5 strongest that we have not used. For the lead topic, first a sleep outlier.
+2. Its topic must be something people already do, feel or argue about at home (window open or closed, one more episode, the snooze button).
+   If you can't name the moment of the day, take another one.
+3. Never the same hook structure twice in a row. The same topic twice is fine.
+4. An owner's remake of our own hit: a new hook, at most one a day.
+5. Formats from another niche count too, and are often fresher in ours. Write the outlier under the script: `<!-- outlier: link -->`.
    We take the structure (opening, order, pace, ending). Topic, words, facts and pictures are ours.
 6. At most one script in ten may be a completely new format, as a test.
 

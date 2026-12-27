@@ -10,6 +10,8 @@ It adds to `/evenform-reel` and `automation/daily-reel.md`; brand, health, halal
 
 ## Who we want
 Adults 18-34 who want better days: focus, phone use, sleep, routine, movement, simple food.
+The lead topic (sleep, evenings, energy) is in `strategy/content-map.md`. In those reels, one line or the recap says that
+sleep is one day of a 7-day reset, so people who came for sleep know what the guide is.
 Views from other people do not help: they do not follow, comment or buy. If a hook would work for everyone but says
 nothing about daily life, change the topic.
 
@@ -25,6 +27,12 @@ First answer these in one line each, in `work/plan.md`:
 5. **What is the exact thing?** "Shoes by the door", not "prepare in advance". "Day 22", not "when it gets hard".
 6. **Which line would somebody send to a friend?** There has to be one. Put a pause after it.
 7. **What can go?** Cut every line the viewer could have guessed, and every word that only sounds good.
+
+**The hook decides the reel.** Watch the first 3 seconds of the outlier again: what is on screen, what is asked, why you stay.
+Keep that mechanism, with our words and our picture. Then check our hook with four questions, all must be yes:
+it is about one thing the viewer does or feels today; a stranger understands it in 2 seconds without sound;
+it opens a question or a disagreement; the picture of frame 1 shows the same thing as the words.
+A clever metaphor that needs explaining is not a hook: put it later in the reel.
 
 Then write 10 openings for it, with at least 4 different structures from `strategy/hook-bank.md`. Drop the ones that need more than
 2 seconds to understand, that promise more than the reel gives, or that fit any page. Use the strongest. Keep the next two in
