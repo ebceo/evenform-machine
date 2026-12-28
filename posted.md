@@ -15,3 +15,4 @@
 | 2026-12-27 21:30 | 26 | The sun can't burn this paper | https://www.instagram.com/reel/DhdyjInAM-z/ |
 | 2026-12-28 14:49 | 27 | Window open or window closed? | https://www.instagram.com/reel/DhfpYWohQMs/ |
 | 2026-12-28 18:31 | 29 | You read it 4 times. A week later, it's gone | https://www.instagram.com/reel/DhgCwMxi_bB/ |
+| 2026-12-28 21:31 | 28 | Just one more episode | https://www.instagram.com/reel/DhgXWShoTUH/ |
