@@ -60,6 +60,15 @@ Off until these three secrets exist: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REF
    `https://www.googleapis.com/auth/youtube.force-ssl`. Sign in with the channel's Google account, then "Exchange authorization code for tokens".
 5. Save the client ID, the client secret and the refresh token as secrets in GitHub. Never write them in a file or a chat.
 
+## Facebook Reels
+Every reel published on Instagram is posted on the Facebook Page too (`engine/facebook.py`).
+Off until these two secrets exist: `FB_PAGE_ID` and `FB_PAGE_TOKEN`, a Page access token of someone who can create content
+on the Page, with `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`.
+
+## TikTok
+TikTok lets a new, unaudited app post only privately. With `"tiktok_by_hand": true` in `config.json`, the bot replies to each published
+video on Telegram with the TikTok text, to post it by hand (`engine/tiktok.py`).
+
 ## Numbers
 After `stats_time` (config.json) the bot sends followers, reach and the last three reels; on Mondays also the week.
 `/stats` asks for them at any time. The history is encrypted (`state/stats.enc`), because this repo is public.

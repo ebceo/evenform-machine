@@ -17,6 +17,7 @@ import tempfile
 
 import requests
 
+import facebook
 import handoff
 import health
 import instagram
@@ -25,6 +26,7 @@ import queue_next
 import replies
 import research
 import stats
+import tiktok
 import youtube
 from caption import problems
 from common import (CFG, POSTED, asset_exists, clean, download_asset, env, git_push, load_inbox, load_state, now,
@@ -394,7 +396,8 @@ def main():
         except Exception as e:
             print(f"messages not confirmed: {clean(e)}")
     if len(steps) > 1 and not failed:
-        for extra in (replies.send_guides, replies.thank_commenters, youtube.run, stats.run, learn.run, research.run, health.run):
+        for extra in (replies.send_guides, replies.thank_commenters, youtube.run, facebook.run, tiktok.run,
+                      stats.run, learn.run, research.run, health.run):
             try:  # last, after everything is saved, so a problem here can never touch a reel
                 extra(state, now(), say)
             except (Exception, SystemExit) as e:

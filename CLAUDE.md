@@ -11,7 +11,7 @@ Read this first and open only the file you need. For wider questions: `graphify 
 | Draw a reel: voice, scenes, sound, render | `video/README.md`, `video/build.py` |
 | Send a finished reel | `engine/submit.py` (checks in `engine/caption.py`, encryption in `engine/handoff.py`) |
 | Bot, approvals, posting times | `engine/tick.py`, started by `.github/workflows/tick.yml`; times in `config.json` |
-| Instagram, YouTube | `engine/instagram.py`, `engine/youtube.py` |
+| Instagram, YouTube, Facebook, TikTok | `engine/instagram.py`, `engine/youtube.py`, `engine/facebook.py`, `engine/tiktok.py` |
 | Numbers, lessons, other pages, daily check | `engine/stats.py`, `engine/learn.py`, `engine/research.py`, `engine/health.py` |
 | What is waiting or published | `state/pipeline.json`, `posted.md` |
 | Setup and secrets | `README.md` |

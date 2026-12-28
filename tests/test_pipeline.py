@@ -14,6 +14,7 @@ os.environ.update(TELEGRAM_BOT_TOKEN="123:SECRETBOT", TELEGRAM_CHAT_ID="42", IG_
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "engine"))
 import caption  # noqa: E402
 import common  # noqa: E402
+import facebook  # noqa: E402
 import instagram  # noqa: E402
 import health  # noqa: E402
 import learn  # noqa: E402
@@ -24,6 +25,7 @@ import queue_next  # noqa: E402
 import replies  # noqa: E402
 import stats  # noqa: E402
 import tick  # noqa: E402
+import tiktok  # noqa: E402
 
 GOOD = ("Your sleep needs change with age.\n\nSave this for tonight.\nHow many hours do you get?\n"
         "Comment RESET for the free 7-Day Reset Guide\n\n#a1 #b1 #c1 #d1 #e1")
@@ -714,6 +716,89 @@ class YouTube(Base):
         self.go()
         replies_sent = [c for c in self.web if c[0] == "POST" and "/comments" in c[1]]
         self.assertEqual([r[2]["json"]["snippet"]["parentId"] for r in replies_sent], ["a"])
+
+
+class Facebook(Base):
+    def setUp(self):
+        super().setUp()
+        self.web, self.said, self.break_at, self.error = [], [], None, None
+        self.state["posts"]["02"] = {"title": "T2", "status": "published", "caption": GOOD + "\nIt's also at the link in our bio.",
+                                     "asset": "a.mp4", "published_at": at(11, 0).isoformat(), "message_id": 7}
+        for target, name, val in [
+                (facebook, "download_asset", lambda a, p: pathlib.Path(p).write_bytes(b"video")), (facebook, "save_state", lambda s: None),
+                (facebook, "git_push", lambda *a: self.web.append(("push", dict(self.state["posts"]["02"])))),
+                (facebook.requests, "post", self.post)]:
+            p = mock.patch.object(target, name, val)
+            p.start()
+            self.addCleanup(p.stop)
+        self.secrets = mock.patch.dict(os.environ, FB_PAGE_ID="55", FB_PAGE_TOKEN="pagetoken")
+
+    def post(self, url, data=None, headers=None, timeout=None):
+        phase = data["upload_phase"] if isinstance(data, dict) else "upload"
+        self.web.append((phase, url, data, headers))
+        if phase == self.break_at:
+            if isinstance(self.error, Exception):
+                raise self.error
+            return mock.Mock(status_code=400, json=lambda: self.error)
+        body = {"start": {"video_id": "v9", "upload_url": "https://rupload/x"}}.get(phase, {"success": True})
+        return mock.Mock(status_code=200, json=lambda: body)
+
+    def go(self, when=None):
+        with self.secrets, contextlib.redirect_stdout(io.StringIO()):
+            facebook.run(self.state, when or at(12, 0), self.said.append)
+
+    def phases(self):
+        return [c[0] for c in self.web]
+
+    def test_off_without_secrets(self):
+        facebook.run(self.state, at(12, 0), self.said.append)
+        self.assertEqual((self.web, self.said), ([], []))
+
+    def test_posted_once_with_link_and_ai_label(self):
+        self.go()
+        self.go()
+        self.assertEqual(self.phases(), ["push", "start", "upload", "finish"])
+        self.assertEqual(self.web[0][1]["facebook"], "uploading")  # saved before the upload
+        sent = self.web[3][2]
+        self.assertEqual((sent["video_state"], sent["video_id"], sent["is_ai_generated"]), ("PUBLISHED", "v9", "true"))
+        self.assertIn("beacons.ai/evenform", sent["description"])
+        self.assertNotIn("Comment RESET", sent["description"])
+        self.assertIn("facebook.com/reel/v9", self.said[0])
+
+    def test_unpublished_test_and_old_reels_stay_out(self):
+        post = self.state["posts"]["02"]
+        self.assertIsNone(facebook.due(self.state, at(12, 0, 13)))
+        for change in ({"test": True}, {"status": "approved"}):
+            self.assertIsNone(facebook.due({"posts": {"02": {**post, **change}}}, at(12, 0)))
+
+    def test_refused_three_times_then_stops_and_hides_the_token(self):
+        self.break_at, self.error = "finish", {"error": {"message": "bad pagetoken"}}
+        for _ in range(5):
+            self.go()
+        self.assertEqual((len(self.said), self.state["posts"]["02"]["facebook"]), (3, "failed"))
+        self.assertNotIn("pagetoken", "".join(self.said))
+
+    def test_lost_connection_never_makes_a_second_copy(self):
+        self.break_at, self.error = "finish", facebook.requests.ConnectionError("lost")
+        self.go()
+        self.break_at = None
+        self.go()
+        self.assertEqual((self.phases().count("finish"), self.state["posts"]["02"]["facebook"]), (1, "unclear"))
+
+    def test_tiktok_text_goes_out_once_and_only_when_on(self):
+        said = []
+
+        def say(text, **kw):
+            said.append((text, kw))
+        with mock.patch.dict(tiktok.CFG, tiktok_by_hand=False):
+            tiktok.run(self.state, at(12, 0), say)
+        self.assertEqual(said, [])
+        with mock.patch.dict(tiktok.CFG, tiktok_by_hand=True):
+            tiktok.run(self.state, at(12, 0), say)
+            tiktok.run(self.state, at(12, 0), say)
+        self.assertEqual((len(said), said[0][1]["reply_to_message_id"]), (2, 7))
+        self.assertIn("@even.form", said[1][0])
+        self.assertNotIn("Comment RESET", said[1][0])
 
 
 class Styles(unittest.TestCase):

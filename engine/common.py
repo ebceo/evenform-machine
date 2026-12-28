@@ -23,7 +23,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "ebceo/evenform-machine")
 TZ = ZoneInfo(CFG["timezone"])
 SECRETS = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "IG_USER_ID", "IG_ACCESS_TOKEN",
            "GITHUB_TOKEN", "GH_TOKEN", "SECRETS_PAT", "HANDOFF_KEY",
-           "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_ACCESS_TOKEN")
+           "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_ACCESS_TOKEN",
+           "FB_PAGE_ID", "FB_PAGE_TOKEN")
 
 
 def env(name, required=True):
