@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686430,
+  "tg_offset": 717686431,
   "posts": {
     "00": {
       "rev": 1,
@@ -236,7 +236,7 @@
       "test": false,
       "sent_at": "2026-12-28T12:06:46.275848+01:00",
       "message_id": 120,
-      "redo_note": ""
+      "redo_note": "Yes like I don't if we should advise people to sleep with open windows, what about opening the window before you sleep and then closing it before you go sleeping?"
     },
     "28": {
       "rev": 1,
@@ -306,10 +306,5 @@
   "health": {
     "day": "2026-12-27"
   },
-  "reminded": "2026-12-28",
-  "awaiting": {
-    "kind": "redo",
-    "id": "27",
-    "prompt": 125
-  }
+  "reminded": "2026-12-28"
 }
