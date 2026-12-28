@@ -242,8 +242,29 @@
   "research": {
     "day": "2026-12-28"
   },
-  "learned": {},
-  "learn_day": "2026-12-27",
+  "learned": {
+    "01": {
+      "verdict": "flop",
+      "next": "hook"
+    },
+    "07": {
+      "verdict": "flop",
+      "next": "start"
+    },
+    "06": {
+      "verdict": "hit",
+      "next": "wider"
+    },
+    "17": {
+      "verdict": "flop",
+      "next": "hook"
+    },
+    "15": {
+      "verdict": "hit",
+      "next": "wider"
+    }
+  },
+  "learn_day": "2026-12-28",
   "health": {
     "day": "2026-12-27"
   }
