@@ -14,3 +14,4 @@
 | 2026-12-27 18:30 | 25 | 10 floors of stairs a day = how high in a year? | https://www.instagram.com/reel/Dhdd8hZNfnf/ |
 | 2026-12-27 21:30 | 26 | The sun can't burn this paper | https://www.instagram.com/reel/DhdyjInAM-z/ |
 | 2026-12-28 14:49 | 27 | Window open or window closed? | https://www.instagram.com/reel/DhfpYWohQMs/ |
+| 2026-12-28 18:31 | 29 | You read it 4 times. A week later, it's gone | https://www.instagram.com/reel/DhgCwMxi_bB/ |
