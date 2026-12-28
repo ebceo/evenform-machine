@@ -235,14 +235,15 @@ Almost four times more.
 Fresh air? They slept better.
 Woke up less sleepy. And did better on a logic test.
 Same bed. Same person. Different air.
-But if it's freezing, or loud, you lose it again.
-So tonight, start small. Open it, two fingers.
-Too cold? Leave the bedroom door open.
-Now you know who was right.
+But open all night isn't for everyone. Cold. Noise. Safety.
+So do this. Ten minutes before bed, open it wide.
+Then close it, and leave the bedroom door open.
+And nobody has to fight.
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DhVtVgMgp8d/ (two camps in every home, one study decides) -->
 <!-- source: https://orbit.dtu.dk/en/publications/the-effect-of-cosub2sub-controlled-bedroom-ventilation-on-sleep-a/ (read through search results) -->
+<!-- source for the open door: https://medicalxpress.com/news/2017-11-windows-doors.html (read through search results; small study). Owner: do not advise sleeping with the window open. -->
 
 ## 28 | one-more-episode | Just one more episode
 
