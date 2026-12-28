@@ -224,6 +224,104 @@ Comment reset, for your free guide.
 <!-- outlier: https://www.instagram.com/reel/Dg_9TwDN7V6/ (one object explains you, three daily examples, one study) -->
 <!-- source: https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone -->
 
+## 27 | window-open-or-closed | Window open or window closed?
+
+Style: kurzgesagt
+Window open, or window closed?
+At your house, who wins this fight?
+In Denmark, students slept in their own rooms, both ways.
+Window closed? The air they breathed out stayed in.
+Almost four times more.
+Fresh air? They slept better.
+Woke up less sleepy. And did better on a logic test.
+Same bed. Same person. Different air.
+But if it's freezing, or loud, you lose it again.
+So tonight, start small. Open it, two fingers.
+Too cold? Leave the bedroom door open.
+Now you know who was right.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhVtVgMgp8d/ (two camps in every home, one study decides) -->
+<!-- source: https://orbit.dtu.dk/en/publications/the-effect-of-cosub2sub-controlled-bedroom-ventilation-on-sleep-a/ (read through search results) -->
+
+## 28 | one-more-episode | Just one more episode
+
+Style: kurzgesagt
+Just one more episode.
+It's eleven at night. The next one starts in five seconds.
+And you didn't press anything.
+Researchers asked four hundred young adults about this.
+Four out of five were binge watchers.
+And the more they did it, the worse they slept.
+Normal TV? No such link.
+It's the story. You close the laptop, and your head keeps watching.
+Because every episode ends at the exact moment you can't stop.
+So don't stop at the end. Stop in the middle.
+Ten minutes in, the cliffhanger is solved. Nobody is falling off a building.
+Pause. Lights out. Sleep.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhRPzhDhUQ-/ (its "one more episode" moment, a study, a dry last line) -->
+<!-- source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5529125 (read through search results) -->
+
+## 29 | read-it-four-times | You read it 4 times. A week later, it's gone
+
+Style: kurzgesagt
+You read it four times. A week later, it's gone.
+That's not a bad memory. That's a bad method.
+Two groups got the same text.
+One read it again, and again, and again.
+The other read it once. Then closed it, and wrote down what was left.
+Five minutes later, the readers won.
+But one week later? Forty percent, against sixty-one.
+It feels worse. And it works better.
+So read the page once. Close it. Say it out loud.
+Stuck? Good. That's the part you were about to forget.
+Look, and try again.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhGrebChwpy/ (how to learn hard things) -->
+<!-- source: https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/ (read through search results) -->
+
+## 30 | nobody-gets-up | Smoke fills the room. Nobody gets up
+
+Style: kurzgesagt
+Smoke fills the room. Nobody gets up.
+This is a real experiment.
+Alone, three out of four people went to get help.
+Next to two people who ignored it? One in ten.
+Same smoke. Same room. Nobody moved, so it felt fine.
+Now look at midnight.
+Your friends are online. The chat is alive.
+Everybody is still awake, so it feels normal.
+That's the smoke.
+Tonight, be the one who gets up first.
+Say goodnight in the chat. Phone outside the room.
+Somebody will follow you.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/Dhba163xeZQ/ (the same experiment, but about staying up late) -->
+<!-- source: https://www.simplypsychology.org/darley-latane-study.html (read through search results; Latane and Darley, 1968). Change "Somebody will follow you" if it sounds like a promise. -->
+
+## 31 | one-missed-day | You missed one day. Did you ruin it?
+
+Style: kurzgesagt
+You missed one day. Did you ruin it?
+Stop pedaling a bike for a second. Does it fall?
+No. It rolls.
+Researchers followed people building a new habit.
+Missing one day changed almost nothing.
+But the people who kept missing days? No habit.
+So one day is rolling. Two days is slowing down.
+And a slow bike starts to shake.
+So here's the only rule. Never miss twice.
+Bad day? Do the smallest version. One page. Two minutes.
+One push on the pedal is enough to keep it standing.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/Dg9bJQrtFyO/ (one object that slows down, one skip is not the problem) -->
+<!-- source: https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit (read through search results) -->
+
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook
 
 Style: kurzgesagt

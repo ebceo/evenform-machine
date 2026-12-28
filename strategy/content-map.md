@@ -5,11 +5,11 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 
 | Series (guide day) | Made | Next ideas, not made yet |
 |---|---|---|
-| Phone and focus (1, 6) | 18, 09 | phone out of the room for 7 days (H6) · one tab, one task · how often you pick it up in a day (H3) |
+| Phone and focus (1, 6) | 18, 09, 26, 29 | phone out of the room for 7 days (H6) · one tab, one task · how often you pick it up in a day (H3) |
 | Workday and planning (2) | 07, 14 | 21 before 2027 (29 to 31 December) · 3 things for tomorrow · a 10-minute shutdown · the day in blocks (H1) |
-| Sleep and evenings (3) | 06, 15 | 08 coffee rules · 10 bedroom check · 11 nap rules · what an hour less costs you in a week (H2) |
+| Sleep and evenings (3) | 06, 15, 24, 27, 28 | 08 coffee rules · 10 bedroom check · 11 nap rules · what an hour less costs you in a week (H2) |
 | Food on tired days (4) | | 23 too tired to cook · 5 dinners in 10 minutes · how much water, honestly · the tired-day plate |
-| Body in 5 minutes (5) | | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) · 10 push-ups (H9) |
+| Body in 5 minutes (5) | 25 | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) · 10 push-ups (H9) |
 | Head, habits, starting again (7) | 01, 16, 17, 20, 19 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
 
 ## The lead topic: sleep, evenings and energy (28 December to 10 January, decided by the owner)
@@ -54,3 +54,6 @@ in our own reels, and add the missing topics to the table above.
 
 ## Lessons
 One line for each judged reel, in words: what we keep and what we change.
+- 15 and 06, sleep: hits. Keep the question about the viewer's own night, and move it closer to the guide.
+- 17 and 01, discipline lists: the few people who saw them liked them. Keep the topic, show one person and one moment instead of a list.
+- 07, days left in the year: people left early. Shorter first line, first answer sooner.
