@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686427,
+  "tg_offset": 717686430,
   "posts": {
     "00": {
       "rev": 1,
@@ -232,10 +232,11 @@
       "caption": "Should you sleep with the window open or closed?\n\nWhat a study with students in Denmark found:\n• Window closed: almost 4 times more CO2 in the room\n• Fresh air: better sleep, less sleepy the next day\n• They also did better on a logic test\n\nTonight:\n1. Open the window two fingers\n2. Too cold or too loud? Leave the bedroom door open\n3. Sleep comes first: if you wake up cold, close it\n\nIt was a small study, so test it in your own room for a few nights.\n\nSave this for tonight.\n\nOpen or closed: how do you sleep?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#sleeptips #bettersleep #bedroom #eveningroutine #selfimprovement",
       "asset": "evenform_27_window-open-or-closed_r1.mp4",
       "cover": 1.0,
-      "status": "pending",
+      "status": "redo",
       "test": false,
       "sent_at": "2026-12-28T12:06:46.275848+01:00",
-      "message_id": 120
+      "message_id": 120,
+      "redo_note": ""
     },
     "28": {
       "rev": 1,
@@ -243,10 +244,12 @@
       "caption": "Just one more episode, and suddenly it's 1 a.m.?\n\nWhat a study of 423 adults, 18 to 25, found:\n• 4 out of 5 were binge watchers\n• The more often they did it, the worse they slept\n• Normal TV did not have the same link\n• The story keeps your head awake after the screen is off\n\nTonight, try this:\n1. Don't stop at the end, that's where the cliffhanger is\n2. Watch the first 10 minutes of the next one\n3. When it's solved, pause. Lights out\n\nSave this for your next series.\n\nHow many episodes last night?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#sleeptips #bingewatching #bettersleep #eveningroutine #selfimprovement",
       "asset": "evenform_28_one-more-episode_r1.mp4",
       "cover": 0.8,
-      "status": "pending",
+      "status": "approved",
       "test": false,
       "sent_at": "2026-12-28T12:14:01.224894+01:00",
-      "message_id": 121
+      "message_id": 121,
+      "approved_at": "2026-12-28T13:45:42.523912+01:00",
+      "fails": 0
     },
     "29": {
       "rev": 1,
@@ -254,10 +257,12 @@
       "caption": "How to remember what you read, without reading it four times\n\nTwo groups got the same text:\n• One read it again and again\n• The other read it once, closed it and wrote down what they remembered\n• After 5 minutes, the readers were ahead\n• After 1 week: 40% against 61%\n\nDo it like this:\n1. Read the page once\n2. Close it\n3. Say it out loud, from memory\n4. Stuck? Look, and try again\n\nSave this for the next thing you study.\n\nWhat are you learning right now?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#studytips #howtolearn #focus #memorytips #selfimprovement",
       "asset": "evenform_29_read-it-four-times_r1.mp4",
       "cover": 0.8,
-      "status": "pending",
+      "status": "approved",
       "test": false,
       "sent_at": "2026-12-28T12:15:59.332437+01:00",
-      "message_id": 122
+      "message_id": 122,
+      "approved_at": "2026-12-28T13:45:41.517388+01:00",
+      "fails": 0
     }
   },
   "guides": {
@@ -301,5 +306,10 @@
   "health": {
     "day": "2026-12-27"
   },
-  "reminded": "2026-12-28"
+  "reminded": "2026-12-28",
+  "awaiting": {
+    "kind": "redo",
+    "id": "27",
+    "prompt": 125
+  }
 }
