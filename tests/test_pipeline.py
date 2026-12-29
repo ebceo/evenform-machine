@@ -568,6 +568,14 @@ class Stats(unittest.TestCase):
         self.go(at(11, 5, 12))
         self.assertEqual(len(self.said), 6)  # the morning report, once
 
+    def test_total_and_most_viewed_are_not_hidden_by_new_reels(self):
+        posts = [(str(n), {"title": f"T{n}", "published_at": at(8, 0, 12).isoformat()}) for n in range(5)]
+        text = "\n".join(channels.report(posts, {str(n): {"views": v} for n, v in enumerate((1, 0, 1, 435, 1000))}, at(9, 0, 12)))
+        self.assertIn("Last 5 reels: 1,437 views", text)
+        top, new = text.split("🆕 Newest")
+        self.assertLess(top.index("T4"), top.index("T3"))
+        self.assertNotIn("T4", new)
+
     def test_one_channel_at_a_time(self):
         self.channels_on()
         for name, start in (("instagram", "📊"), ("youtube", "▶️"), ("facebook", "📘")):

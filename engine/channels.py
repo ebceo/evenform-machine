@@ -10,14 +10,15 @@ import facebook
 import youtube
 from common import CFG, clean, env
 
-LATEST = 3
+SHOW = 3  # reels in each list
+READ = {"youtube": 50, "facebook": 8}  # newest reels to read; Facebook needs several calls for each
 FB_METRICS = {"views": "fb_reels_total_plays", "people": "post_impressions_unique"}
 
 
 def latest(state, channel):
     """[(id, post)] of the newest reels that are on this channel."""
     posts = [(i, p) for i, p in state["posts"].items() if str(p.get(channel, "")).startswith("http") and p.get("published_at")]
-    return sorted(posts, key=lambda x: x[1]["published_at"], reverse=True)[:LATEST]
+    return sorted(posts, key=lambda x: x[1]["published_at"], reverse=True)[:READ[channel]]
 
 
 def media_id(post, channel):
@@ -36,6 +37,22 @@ def reel_lines(pid, post, now, n):
     return ["", f"🎬 #{pid} {post['title']} · {age}", " · ".join(parts) or "no numbers yet"]
 
 
+def report(posts, found, now):
+    """The total, the most viewed and the newest reels. `found`: {reel id: numbers}."""
+    seen = [(i, p) for i, p in posts if found[i].get("views") is not None]
+    lines = []
+    if seen:
+        lines.append(f"Last {len(seen)} reels: {sum(found[i]['views'] for i, _ in seen):,} views")
+    if len(posts) > SHOW and seen:
+        lines += ["", "🏆 Most viewed"]
+        for i, p in sorted(seen, key=lambda x: found[x[0]]["views"], reverse=True)[:SHOW]:
+            lines += reel_lines(i, p, now, found[i])[1:]
+        lines += ["", "🆕 Newest"]
+    for i, p in posts[:SHOW]:
+        lines += reel_lines(i, p, now, found[i])[0 if len(posts) <= SHOW else 1:]
+    return lines
+
+
 # ---------------------------------------------------------------- YouTube
 def youtube_lines(state, now):
     access = youtube.token()
@@ -51,10 +68,9 @@ def youtube_lines(state, now):
         ids = ",".join(media_id(p, "youtube") for _, p in posts)
         items = youtube.api("GET", "/youtube/v3/videos", access, params={"part": "statistics", "id": ids}).json().get("items", [])
         found = {v["id"]: v["statistics"] for v in items}
-        for pid, post in posts:
-            s = found.get(media_id(post, "youtube"), {})
-            lines += reel_lines(pid, post, now, {k: int(s[f]) for k, f in (("views", "viewCount"), ("likes", "likeCount"),
-                                                                          ("comments", "commentCount")) if f in s})
+        fields = (("views", "viewCount"), ("likes", "likeCount"), ("comments", "commentCount"))
+        numbers = {i: {k: int(s[f]) for k, f in fields if f in s} for i, p in posts for s in [found.get(media_id(p, "youtube"), {})]}
+        lines += report(posts, numbers, now)
     return lines
 
 
@@ -90,8 +106,8 @@ def facebook_lines(state, now):
     problems = []
     n = graph(env("FB_PAGE_ID"), fields="followers_count").get("followers_count")
     lines = ["📘 Facebook Reels"] + ([count(n, "follower", "followers")] if n is not None else [])
-    for pid, post in latest(state, "facebook"):
-        lines += reel_lines(pid, post, now, facebook_reel(media_id(post, "facebook"), problems))
+    posts = latest(state, "facebook")
+    lines += report(posts, {i: facebook_reel(media_id(p, "facebook"), problems) for i, p in posts}, now)
     if problems:
         lines += ["", "⚠️ Facebook did not give everything:", *list(dict.fromkeys(problems))[:2]]
     return lines
