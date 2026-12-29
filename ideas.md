@@ -356,7 +356,7 @@ That was a real sleep lab.
 A task in your head keeps ringing.
 On paper, it stops.
 So tonight, take five minutes. Paper, not your phone.
-And be exact. Not "work". "Book the dentist at ten."
+And be exact. Not "work". "Call the dentist at ten."
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DfhVlACDIRT/ (A against B, who wins, and the answer is not the one you expect) -->
