@@ -12,7 +12,7 @@ from common import CFG, clean, env
 
 SHOW = 3  # reels in each list
 READ = {"youtube": 50, "facebook": 8}  # newest reels to read; Facebook needs several calls for each
-FB_METRICS = {"views": "fb_reels_total_plays", "people": "post_impressions_unique"}
+FB_METRICS = {"views": "fb_reels_total_plays"}  # Meta removed post_impressions_unique in 2025
 
 
 def latest(state, channel):
@@ -32,7 +32,7 @@ def count(n, one, many):
 def reel_lines(pid, post, now, n):
     hours = int((now - dt.datetime.fromisoformat(post["published_at"])).total_seconds() // 3600)
     age = f"{hours} h" if hours < 48 else f"{hours // 24} days"
-    parts = [text for key, text in (("views", "👁 {:,} views"), ("people", "👤 {:,} people"), ("likes", "❤️ {:,}"),
+    parts = [text for key, text in (("views", "👁 {:,} views"), ("likes", "❤️ {:,}"),
                                     ("comments", "💬 {:,}")) if n.get(key) is not None for text in [text.format(n[key])]]
     return ["", f"🎬 #{pid} {post['title']} · {age}", " · ".join(parts) or "no numbers yet"]
 
@@ -41,15 +41,16 @@ def report(posts, found, now):
     """The total, the most viewed and the newest reels. `found`: {reel id: numbers}."""
     seen = [(i, p) for i, p in posts if found[i].get("views") is not None]
     lines = []
+    top = [x for x in sorted(seen, key=lambda x: found[x[0]]["views"], reverse=True) if found[x[0]]["views"]][:SHOW]
     if seen:
         lines.append(f"Last {len(seen)} reels: {sum(found[i]['views'] for i, _ in seen):,} views")
-    if len(posts) > SHOW and seen:
+    if len(posts) > SHOW and top:
         lines += ["", "🏆 Most viewed"]
-        for i, p in sorted(seen, key=lambda x: found[x[0]]["views"], reverse=True)[:SHOW]:
+        for i, p in top:
             lines += reel_lines(i, p, now, found[i])[1:]
         lines += ["", "🆕 Newest"]
-    for i, p in posts[:SHOW]:
-        lines += reel_lines(i, p, now, found[i])[0 if len(posts) <= SHOW else 1:]
+    for n, (i, p) in enumerate(posts[:SHOW]):
+        lines += reel_lines(i, p, now, found[i])[0 if n or not (len(posts) > SHOW and top) else 1:]
     return lines
 
 

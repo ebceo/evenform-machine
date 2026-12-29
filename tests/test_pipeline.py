@@ -562,7 +562,7 @@ class Stats(unittest.TestCase):
         self.assertIn("1 subscriber · 4,321 views in all", self.said[1])
         self.assertIn("👁 1,234 views · ❤️ 7", self.said[1])
         self.assertIn("9 followers", self.said[2])
-        self.assertIn("👁 612 views · 👤 580 people · ❤️ 4 · 💬 4", self.said[2])
+        self.assertIn("👁 612 views · ❤️ 4 · 💬 4", self.said[2])
         self.assertNotRegex(log + str(self.state), r"4321|1234|612|580")  # public log and state
         self.go(at(10, 5, 12))
         self.go(at(11, 5, 12))
@@ -575,6 +575,13 @@ class Stats(unittest.TestCase):
         top, new = text.split("🆕 Newest")
         self.assertLess(top.index("T4"), top.index("T3"))
         self.assertNotIn("T4", new)
+
+    def test_no_ranking_when_nobody_has_watched_yet(self):
+        posts = [(str(n), {"title": f"T{n}", "published_at": at(8, 0, 12).isoformat()}) for n in range(5)]
+        text = "\n".join(channels.report(posts, {str(n): {"views": 0} for n in range(5)}, at(9, 0, 12)))
+        self.assertIn("Last 5 reels: 0 views", text)
+        self.assertNotIn("Most viewed", text)
+        self.assertEqual(text.count("🎬"), 3)
 
     def test_one_channel_at_a_time(self):
         self.channels_on()
