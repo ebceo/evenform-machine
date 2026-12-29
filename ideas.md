@@ -347,58 +347,56 @@ Comment reset, for your free guide.
 
 Style: kurzgesagt
 Two people go to bed. Who falls asleep first?
-Both write for five minutes.
-One writes what they did today.
-The other writes what they have to do tomorrow.
-You'd say the first one, right? Work is done, time to relax.
-Nope. The to-do list won.
-In a sleep lab, by about nine minutes.
-Because a task in your head keeps ringing.
+Both get five minutes, and a pen.
+White writes down everything they did today.
+Blue writes down everything they have to do tomorrow.
+You'd bet on white, right? Nothing left to do.
+Wrong. Blue was asleep about nine minutes sooner.
+That was a real sleep lab.
+A task in your head keeps ringing.
 On paper, it stops.
-And the more exact the list, the better.
-Not "work". "Call the bank at ten."
-Tonight, five minutes. Paper, not your phone.
+So tonight, take five minutes. Paper, not your phone.
+And be exact. Not "work". "Call the bank at ten."
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DfhVlACDIRT/ (A against B, who wins, and the answer is not the one you expect) -->
 <!-- source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411 and https://www.sciencedaily.com/releases/2018/01/180111224021.htm (read through search results; Scullin et al., 2018, 57 young adults without sleep problems. The nine minutes come from the press coverage.) -->
 
-## 34 | snooze-or-up | The snoozer against the one who gets up
+## 34 | snooze-or-up | One gets up. One hits snooze. Who wins?
 
 Style: kurzgesagt
-Two alarms. Same time. One gets up. One hits snooze.
-Who wins the morning?
+One gets up. One hits snooze. Who wins the morning?
 Round one. Sleep.
-The snoozer loses about six minutes. Not much.
+The snoozer loses about six minutes. Point for white.
 Round two. The brain, right after waking up.
-Surprise. In a small study, the snoozer did just as well, or a bit better.
-Round three. The rest of the day. No clear winner.
-So is snooze free? Only if it's one time, thirty minutes at most.
-The real question is another one.
-Why does your alarm feel like an attack?
-Usually, the night was too short.
-Tonight, move bedtime, not the alarm.
+Surprise. The snoozer did just as well, or even a bit better. Point for blue.
+Round three. Mood. No clear winner.
+So it's a draw.
+But look at last night. Both went to bed too late.
+That's the round that counts.
+So tonight, don't move the alarm. Move your bedtime.
+Just fifteen minutes earlier.
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DfPBSfYlYWY/ (a contest in rounds, one loser at a time) -->
 <!-- source: https://www.su.se/english/news/articles/2023-10-23-you-dont-lose-if-you-snooze (read through search results; Sundelin et al., 2023, 31 regular snoozers, one morning, 30 minutes of snooze) -->
 
-## 35 | ten-push-ups | 10 push-ups a day. Do the math
+## 35 | ten-push-ups | 10 push-ups a day, or waiting for Monday?
 
 Style: kurzgesagt
-Ten push-ups a day. Sounds useless.
-Let's do the math.
-One day? Ten. Half a minute.
-One month? Three hundred.
-One year? Three thousand, six hundred and fifty.
-Time you spent? About three hours. In a whole year.
-That's shorter than two movies.
-Can't do ten? Use the wall. It counts.
-Tie it to something you already do. Kettle on, ten push-ups.
-Do them today, and you've started.
+Ten push-ups a day, or waiting for Monday. Who wins in a year?
+Day one. Ten to zero. Looks like nothing.
+One month. Three hundred to zero.
+One year. Three thousand, six hundred and fifty. To zero.
+And the time? Thirty seconds a day.
+That's three hours. In a whole year.
+Blue is still waiting for the perfect Monday.
+Too hard? Do them on a wall. They count.
+You forget? Kettle on, ten push-ups.
+Do the first ten today.
 Comment reset, for your free guide.
 
-<!-- outlier: https://www.instagram.com/reel/DhWUWqIhKLy/ (the math behind push-ups every day) -->
+<!-- outlier: https://www.instagram.com/reel/DhWUWqIhKLy/ (the math behind push-ups every day), told as a contest like https://www.instagram.com/reel/DfPBSfYlYWY/ -->
 <!-- source: own arithmetic: 10 x 365 = 3,650; 30 s x 365 = about 3 hours -->
 
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook
