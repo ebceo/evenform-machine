@@ -377,7 +377,7 @@
       "permalink": "https://www.instagram.com/reel/Dhi8JHsBnp3/",
       "published_at": "2026-12-29T21:30:55.895879+01:00",
       "youtube": "https://youtube.com/shorts/MZ9FuhqSuCM",
-      "facebook": "uploading"
+      "facebook": "https://www.facebook.com/reel/1196741936206551"
     }
   },
   "guides": {
@@ -434,7 +434,9 @@
     "day": "2026-12-28"
   },
   "reminded": "2026-12-29",
-  "facebook": {},
+  "facebook": {
+    "problem": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  },
   "youtube": {
     "answered": []
   }
