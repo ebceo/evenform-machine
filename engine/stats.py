@@ -1,4 +1,5 @@
 """Instagram numbers in Telegram: every morning, a summary on Mondays, and on /stats.
+YouTube and Facebook follow in their own messages (engine/channels.py).
 
 This repo and its logs are public, so the numbers go only to Telegram. The history needed for "+12 since
 yesterday" is saved encrypted (state/stats.enc), readable only with the HANDOFF_KEY secret.
@@ -7,6 +8,7 @@ import datetime as dt
 import json
 import tempfile
 
+import channels
 import handoff
 import instagram
 from common import CFG, ROOT, TZ, clean, load_inbox
@@ -228,3 +230,5 @@ def run(state, now, say):
             say(f"⚠️ I couldn't read the Instagram numbers.\n{problem}")
         box["problem"] = problem
         print("stats failed, see Telegram")
+    if asked or box.get("day") == today.isoformat():  # not at every retry while Instagram fails in the morning
+        channels.send(state, now, say)

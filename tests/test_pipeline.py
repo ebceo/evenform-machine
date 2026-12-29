@@ -14,6 +14,7 @@ os.environ.update(TELEGRAM_BOT_TOKEN="123:SECRETBOT", TELEGRAM_CHAT_ID="42", IG_
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "engine"))
 import caption  # noqa: E402
 import common  # noqa: E402
+import channels  # noqa: E402
 import facebook  # noqa: E402
 import instagram  # noqa: E402
 import health  # noqa: E402
@@ -527,6 +528,56 @@ class Stats(unittest.TestCase):
         with mock.patch.object(instagram, "token_info", lambda: {"expires_at": 0, "data_access_expires_at": end}):
             self.go(at(10, 5, 12))
         self.assertIn("ends in 5 days", self.said[0])
+
+    def channels_on(self, no_insights=False, no_youtube=False):
+        self.state["posts"]["01"].update(youtube="https://youtube.com/shorts/yt1", facebook="https://www.facebook.com/reel/77",
+                                         published_at=at(8, 0, 12).isoformat())
+
+        def yt(method, url, access, params=None):
+            if no_youtube:
+                raise RuntimeError("YouTube error 403: quota")
+            s = {"subscriberCount": "1", "viewCount": "4321"} if "channels" in url else {"viewCount": "1234", "likeCount": "7"}
+            return mock.Mock(json=lambda: {"items": [{"id": "yt1", "statistics": s}]})
+
+        def fb(path, **p):
+            if path == "55":
+                return {"followers_count": 9}
+            if path.endswith("video_insights"):
+                if no_insights:
+                    raise RuntimeError("Facebook error 400: needs read_insights")
+                return {"data": [{"values": [{"value": 612 if "plays" in p["metric"] else 580}]}]}
+            return {"summary": {"total_count": 4}}
+        for p in (mock.patch.object(channels.youtube, "token", lambda: "acc"), mock.patch.object(channels.youtube, "api", yt),
+                  mock.patch.object(channels, "graph", fb),
+                  mock.patch.dict(os.environ, YT_CLIENT_ID="yt-client", YT_CLIENT_SECRET="yt-secret",
+                                  YT_REFRESH_TOKEN="yt-refresh", FB_PAGE_ID="55", FB_PAGE_TOKEN="pagetoken")):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_other_channels_follow_instagram(self):
+        self.channels_on()
+        self.state["stats"] = {"asked": True}
+        log = self.go(at(9, 0, 12))
+        self.assertEqual(len(self.said), 3)
+        self.assertIn("1 subscriber · 4,321 views in all", self.said[1])
+        self.assertIn("👁 1,234 views · ❤️ 7", self.said[1])
+        self.assertIn("9 followers", self.said[2])
+        self.assertIn("👁 612 views · 👤 580 people · ❤️ 4 · 💬 4", self.said[2])
+        self.assertNotRegex(log + str(self.state), r"4321|1234|612|580")  # public log and state
+        self.go(at(10, 5, 12))
+        self.go(at(11, 5, 12))
+        self.assertEqual(len(self.said), 6)  # the morning report, once
+
+    def test_one_channel_failing_does_not_hide_the_others(self):
+        self.channels_on(no_insights=True, no_youtube=True)
+        self.state["stats"] = {"asked": True}
+        with mock.patch.object(instagram, "api", side_effect=RuntimeError("Instagram error 10/None: down")):
+            self.go(at(9, 0, 12))
+        self.assertEqual(len(self.said), 3)
+        self.assertIn("couldn't read the YouTube numbers", self.said[1])
+        self.assertIn("❤️ 4", self.said[2])
+        self.assertNotIn("👁", self.said[2])
+        self.assertIn("needs read_insights", self.said[2])
 
     def test_history_is_encrypted_and_readable_again(self):
         with tempfile.TemporaryDirectory() as d:

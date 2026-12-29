@@ -71,7 +71,8 @@ video on Telegram with the TikTok text, to post it by hand (`engine/tiktok.py`).
 
 ## Numbers
 After `stats_time` (config.json) the bot sends followers, reach and the last three reels; on Mondays also the week.
-`/stats` asks for them at any time. The history is encrypted (`state/stats.enc`), because this repo is public.
+`/stats` asks for them at any time. YouTube and Facebook follow in their own messages (`engine/channels.py`);
+Facebook views need a Page token that also has `read_insights` and `pages_manage_engagement`. The history is encrypted (`state/stats.enc`), because this repo is public.
 
 ## Test
 Actions > dry-run > Run workflow sends a test clip with the three buttons. It can never be published.
