@@ -16,6 +16,8 @@ from common import CFG, ROOT, TZ, clean, load_inbox
 FILE = ROOT / "state" / "stats.enc"
 KEEP_DAYS = 90
 METRICS = ("views", "reach", "saved", "shares", "ig_reels_avg_watch_time")
+CHANNELS = {"all": ("instagram", "youtube", "facebook"), "instagram": ("instagram",), "ig": ("instagram",),
+            "facebook": ("facebook",), "fb": ("facebook",), "youtube": ("youtube",), "yt": ("youtube",)}
 WARN_DAYS = 10  # before the Instagram token runs out
 
 
@@ -205,9 +207,17 @@ def run(state, now, say):
     today = now.date()
     h, m = map(int, CFG["stats_time"].split(":"))
     due = box.get("day") != today.isoformat() and (now.hour, now.minute) >= (h, m)
-    asked = box.pop("asked", False)
-    if not due and not asked:
-        return
+    asked = box.pop("asked", [])  # names of channels
+    if due or "instagram" in asked:
+        instagram_report(state, now, say, due, "instagram" in asked)
+    morning = due and box.get("day") == today.isoformat()  # not at every retry while Instagram fails in the morning
+    others = CHANNELS["all"] if morning else asked
+    if others:
+        channels.send(state, now, say, others)
+
+
+def instagram_report(state, now, say, due, asked):
+    box, today = state["stats"], now.date()
     try:
         history, problems = load_history(), []
         snap = snapshot(state, now, problems)
@@ -230,5 +240,3 @@ def run(state, now, say):
             say(f"⚠️ I couldn't read the Instagram numbers.\n{problem}")
         box["problem"] = problem
         print("stats failed, see Telegram")
-    if asked or box.get("day") == today.isoformat():  # not at every retry while Instagram fails in the morning
-        channels.send(state, now, say)

@@ -152,8 +152,14 @@ def on_text(state, msg):
             sent = say(NEW_HELP.replace("/new ", ""), reply_markup={"force_reply": True})
             state["awaiting"] = {"kind": "new", "prompt": sent["message_id"]}
         return
-    if re.match(r"/stats(?:@\w+)?(?=\s|$)", text, flags=re.I):
-        state.setdefault("stats", {})["asked"] = True  # answered at the end of this run, after publishing
+    want = re.match(r"/stats(?:_([a-z]+))?(?:@\w+)?(?:\s+(\S+))?\s*$", text, flags=re.I)
+    if want:
+        name = (want[1] or want[2] or "all").lower()
+        if name not in stats.CHANNELS:
+            say("Send /stats for everything, or one channel: /stats_instagram, /stats_facebook, /stats_youtube")
+            return
+        box = state.setdefault("stats", {})  # answered at the end of this run, after publishing
+        box["asked"] = sorted({*box.get("asked", []), *stats.CHANNELS[name]})
         return
     if re.match(r"/research(?:@\w+)?(?=\s|$)", text, flags=re.I):
         state.setdefault("research", {})["asked"] = True
@@ -165,7 +171,7 @@ def on_text(state, msg):
                  for i, p in state["posts"].items() if p["status"] != "published"]
         lines += queue_lines(state)
         mode = "ON" if CFG["publish_enabled"] else "OFF (dry run)"
-        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new\nFor your numbers, send /stats\nFor reels that work on other pages, send /research")
+        say(f"Instagram publishing: {mode}\n" + ("\n".join(lines) or "No reels waiting.") + "\n\nTo add a script, send /new\nFor your numbers, send /stats (or /stats_instagram, /stats_facebook, /stats_youtube)\nFor reels that work on other pages, send /research")
         return
     waiting = state.get("awaiting") or {}
     reply_to = (msg.get("reply_to_message") or {}).get("message_id")

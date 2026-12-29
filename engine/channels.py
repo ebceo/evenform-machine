@@ -97,10 +97,14 @@ def facebook_lines(state, now):
     return lines
 
 
-def send(state, now, say):
-    """One message per channel. A problem on one never hides the other."""
+def send(state, now, say, wanted):
+    """One message per wanted channel. A problem on one never hides the other."""
     for name, ready, lines in (("YouTube", youtube.ready, youtube_lines), ("Facebook", facebook.ready, facebook_lines)):
+        if name.lower() not in wanted:
+            continue
         if not ready():
+            if len(wanted) == 1:  # asked for by name
+                say(f"{name} is not connected: its secrets are missing on GitHub.")
             continue
         try:
             say("\n".join(lines(state, now)))

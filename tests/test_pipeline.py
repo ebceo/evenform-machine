@@ -556,7 +556,7 @@ class Stats(unittest.TestCase):
 
     def test_other_channels_follow_instagram(self):
         self.channels_on()
-        self.state["stats"] = {"asked": True}
+        self.state["stats"] = {"asked": ["facebook", "instagram", "youtube"]}
         log = self.go(at(9, 0, 12))
         self.assertEqual(len(self.said), 3)
         self.assertIn("1 subscriber · 4,321 views in all", self.said[1])
@@ -568,9 +568,30 @@ class Stats(unittest.TestCase):
         self.go(at(11, 5, 12))
         self.assertEqual(len(self.said), 6)  # the morning report, once
 
+    def test_one_channel_at_a_time(self):
+        self.channels_on()
+        for name, start in (("instagram", "📊"), ("youtube", "▶️"), ("facebook", "📘")):
+            self.said.clear()
+            self.state["stats"] = {"asked": [name]}
+            self.go(at(9, 0, 12))
+            self.assertEqual([t[:len(start)] for t in self.said], [start])
+        with mock.patch.dict(os.environ, YT_REFRESH_TOKEN=""):
+            self.said.clear()
+            self.state["stats"] = {"asked": ["youtube"]}
+            self.go(at(9, 0, 12))
+        self.assertIn("not connected", self.said[0])
+
+    def test_stats_commands(self):
+        for text, want in (("/stats", ["facebook", "instagram", "youtube"]), ("/stats YouTube", ["youtube"]), ("/stats fb", ["facebook"]),
+                           ("/stats_instagram@my_bot", ["instagram"]), ("/stats@my_bot ig", ["instagram"]), ("/stats tiktok", None)):
+            state, said = {"posts": {}}, []
+            with mock.patch.object(tick, "say", lambda t, **k: said.append(t)):
+                tick.on_text(state, {"text": text})
+            self.assertEqual((state.get("stats", {}).get("asked"), len(said)), (want, 0 if want else 1), text)
+
     def test_one_channel_failing_does_not_hide_the_others(self):
         self.channels_on(no_insights=True, no_youtube=True)
-        self.state["stats"] = {"asked": True}
+        self.state["stats"] = {"asked": ["facebook", "instagram", "youtube"]}
         with mock.patch.object(instagram, "api", side_effect=RuntimeError("Instagram error 10/None: down")):
             self.go(at(9, 0, 12))
         self.assertEqual(len(self.said), 3)
