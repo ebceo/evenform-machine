@@ -18,3 +18,4 @@
 | 2026-12-28 21:31 | 28 | Just one more episode | https://www.instagram.com/reel/DhgXWShoTUH/ |
 | 2026-12-29 15:57 | 33 | Guy 1 and Guy 2 go to bed. Who falls asleep first? | https://www.instagram.com/reel/DhiV9ZeTDaM/ |
 | 2026-12-29 18:30 | 36 | Guy 1 sleeps. Guy 2 scrolls. Watch their next day | https://www.instagram.com/reel/DhinjGazCJf/ |
+| 2026-12-29 21:30 | 35 | Guy 1 does 10 push-ups a day. Guy 2 waits for Monday | https://www.instagram.com/reel/Dhi8JHsBnp3/ |
