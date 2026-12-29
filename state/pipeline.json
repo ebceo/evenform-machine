@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686440,
+  "tg_offset": 717686441,
   "posts": {
     "00": {
       "rev": 1,
@@ -360,10 +360,12 @@
       "caption": "Guy 1 does 10 push-ups a day. Guy 2 waits for Monday. Who wins in a year? 👇\n\nGuy 1, 10 a day\nDay 1: 10\n1 month: 300\n1 year: 3,650\nTime: about 30 seconds a day, 3 hours in a whole year\n\nGuy 2, waiting for Monday: 0\n\nMake it easy:\n1. Too hard? Do them on a wall, they count\n2. You forget? Kettle on, ten push-ups\n3. Do the first ten today\n\nGo at your own pace, and skip it if something hurts.\n\nSave this for the next \"I'll start Monday\" 💪\nAre you Guy 1 or Guy 2 today?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#dailyhabits #betterhabits #selfimprovement #pushups #discipline",
       "asset": "evenform_35_ten-push-ups_r1.mp4",
       "cover": 1.0,
-      "status": "pending",
+      "status": "approved",
       "test": false,
       "sent_at": "2026-12-29T16:42:26.066193+01:00",
-      "message_id": 172
+      "message_id": 172,
+      "approved_at": "2026-12-29T16:47:23.288504+01:00",
+      "fails": 0
     }
   },
   "guides": {
