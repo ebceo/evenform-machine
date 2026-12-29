@@ -343,15 +343,15 @@ Comment reset, for your free guide.
 <!-- outlier: https://www.instagram.com/reel/DhIs-IfI5yr/ (the math behind one small daily thing) -->
 <!-- source: own arithmetic: 45 min x 365 / 60 = 273 hours, / 8 = 34 nights; 15 min x 365 / 480 = 11 nights -->
 
-## 33 | two-lists | Two people go to bed. Who falls asleep first?
+## 33 | two-lists | Guy 1 and Guy 2 go to bed. Who falls asleep first?
 
 Style: kurzgesagt
-Two people go to bed. Who falls asleep first?
+Guy one and guy two go to bed. Who falls asleep first?
 Both get five minutes, and a pen.
-White writes down everything they did today.
-Blue writes down everything they have to do tomorrow.
-You'd bet on white, right? Nothing left to do.
-Wrong. Blue was asleep about nine minutes sooner.
+Guy one writes down everything he did today.
+Guy two writes down everything he has to do tomorrow.
+You'd bet on guy one, right? Nothing left to do.
+Wrong. Guy two was asleep about nine minutes sooner.
 That was a real sleep lab.
 A task in your head keeps ringing.
 On paper, it stops.
@@ -362,14 +362,52 @@ Comment reset, for your free guide.
 <!-- outlier: https://www.instagram.com/reel/DfhVlACDIRT/ (A against B, who wins, and the answer is not the one you expect) -->
 <!-- source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411 and https://www.sciencedaily.com/releases/2018/01/180111224021.htm (read through search results; Scullin et al., 2018, 57 young adults without sleep problems. The nine minutes come from the press coverage.) -->
 
-## 34 | snooze-or-up | One gets up. One hits snooze. Who wins?
+## 36 | sleep-or-scroll | Guy 1 sleeps. Guy 2 scrolls. Watch their next day
 
 Style: kurzgesagt
-One gets up. One hits snooze. Who wins the morning?
+Guy one sleeps. Guy two scrolls. Watch their next day.
+Eleven p.m. Same bedtime.
+Guy one leaves his phone across the room.
+Guy two says, just five minutes.
+Midnight. Guy one is asleep. Guy two? One more video.
+One a.m. Still one more video.
+Seven a.m. Same alarm.
+Guy one gets up. Guy two hits snooze. Three times.
+Noon. Guy one is done with the hard part.
+Guy two is on coffee number three.
+Same bed. Same alarm. One small choice.
+Tonight, charge it across the room.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.tiktok.com/@moneyinmono/video/7704231180924734752 (two people in bed at 11 PM, one scrolls, one sleeps, then the next day hour by hour) -->
+<!-- source: a story, no numbers or study to check -->
+
+## 35 | ten-push-ups | Guy 1 does 10 push-ups a day. Guy 2 waits for Monday
+
+Style: kurzgesagt
+Guy one does ten push-ups a day. Guy two waits for Monday. Who wins in a year?
+Day one. Ten to zero. Looks like nothing.
+One month. Three hundred to zero.
+One year. Three thousand, six hundred and fifty. To zero.
+And the time? Thirty seconds a day.
+That's three hours. In a whole year.
+Guy two is still waiting for the perfect Monday.
+Too hard? Do them on a wall. They count.
+You forget? Kettle on, ten push-ups.
+Do the first ten today.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhWUWqIhKLy/ (the math behind push-ups every day), told as a contest like https://www.instagram.com/reel/DfPBSfYlYWY/ -->
+<!-- source: own arithmetic: 10 x 365 = 3,650; 30 s x 365 = about 3 hours -->
+
+## 34 | snooze-or-up | Guy 1 gets up. Guy 2 hits snooze. Who wins?
+
+Style: kurzgesagt
+Guy one gets up. Guy two hits snooze. Who wins the morning?
 Round one. Sleep.
-The snoozer loses about six minutes. Point for white.
+Guy two loses about six minutes. Point for guy one.
 Round two. The brain, right after waking up.
-Surprise. The snoozer did just as well, or even a bit better. Point for blue.
+Surprise. Guy two did just as well, or even a bit better. Point for guy two.
 Round three. Mood. No clear winner.
 So it's a draw.
 But look at last night. Both went to bed too late.
@@ -380,24 +418,6 @@ Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DfPBSfYlYWY/ (a contest in rounds, one loser at a time) -->
 <!-- source: https://www.su.se/english/news/articles/2023-10-23-you-dont-lose-if-you-snooze (read through search results; Sundelin et al., 2023, 31 regular snoozers, one morning, 30 minutes of snooze) -->
-
-## 35 | ten-push-ups | 10 push-ups a day, or waiting for Monday?
-
-Style: kurzgesagt
-Ten push-ups a day, or waiting for Monday. Who wins in a year?
-Day one. Ten to zero. Looks like nothing.
-One month. Three hundred to zero.
-One year. Three thousand, six hundred and fifty. To zero.
-And the time? Thirty seconds a day.
-That's three hours. In a whole year.
-Blue is still waiting for the perfect Monday.
-Too hard? Do them on a wall. They count.
-You forget? Kettle on, ten push-ups.
-Do the first ten today.
-Comment reset, for your free guide.
-
-<!-- outlier: https://www.instagram.com/reel/DhWUWqIhKLy/ (the math behind push-ups every day), told as a contest like https://www.instagram.com/reel/DfPBSfYlYWY/ -->
-<!-- source: own arithmetic: 10 x 365 = 3,650; 30 s x 365 = about 3 hours -->
 
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook
 
