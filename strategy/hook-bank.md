@@ -23,6 +23,9 @@ A row without a source link comes from our own reels. When research finds a new 
 | H15 | Don't [the usual step] yet. (one step comes first) | stops a plan that is about to start | own | |
 | H16 | [A] or [B]? (two camps in every home, then one study) | everybody already has a side | https://www.instagram.com/reel/DhVtVgMgp8d/ | 27 |
 | H17 | The sentence people say to themselves ("just one more...") | the viewer hears their own voice | https://www.instagram.com/reel/DhRPzhDhUQ-/ | 28 |
-| H18 | A strange scene where nobody reacts, then: this is you | the viewer wants to know why | https://www.instagram.com/reel/Dhba163xeZQ/ | |
+| H18 | A strange scene where nobody reacts, then: this is you | the viewer wants to know why | https://www.instagram.com/reel/Dhba163xeZQ/ | 30 |
+| H19 | [Object] ate [N] of your [nights], then the sum step by step | a loss with a number to check | https://www.instagram.com/reel/DhIs-IfI5yr/ | 32 |
+| H20 | [A] against [B]. Who [wins]? (rounds, and the answer surprises) | the viewer picks a side in the first second | https://www.instagram.com/reel/DfhVlACDIRT/ | |
+| H21 | You [failed once]. Did you ruin it? | says the worry out loud, then takes it away | https://www.instagram.com/reel/Dg9bJQrtFyO/ | 31 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.

@@ -288,21 +288,21 @@ Comment reset, for your free guide.
 
 Style: kurzgesagt
 Smoke fills the room. Nobody gets up.
-This is a real experiment.
+This experiment is real.
 Alone, three out of four people went to get help.
 Next to two people who ignored it? One in ten.
-Same smoke. Same room. Nobody moved, so it felt fine.
+Same smoke. But nobody moved, so it felt fine.
 Now look at midnight.
-Your friends are online. The chat is alive.
-Everybody is still awake, so it feels normal.
+Your friends are online. The group chat is alive.
+Everybody's awake, so it feels normal.
 That's the smoke.
-Tonight, be the one who gets up first.
-Say goodnight in the chat. Phone outside the room.
-Somebody will follow you.
+So tonight, be the one who gets up first.
+Say goodnight in the chat. Leave the phone outside the room.
+Maybe somebody was just waiting for you.
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/Dhba163xeZQ/ (the same experiment, but about staying up late) -->
-<!-- source: https://www.simplypsychology.org/darley-latane-study.html (read through search results; Latane and Darley, 1968). Change "Somebody will follow you" if it sounds like a promise. -->
+<!-- source: https://www.simplypsychology.org/darley-latane-study.html (read through search results; Latane and Darley, 1968). -->
 
 ## 31 | one-missed-day | You missed one day. Did you ruin it?
 
@@ -313,15 +313,93 @@ No. It rolls.
 Researchers followed people building a new habit.
 Missing one day changed almost nothing.
 But the people who kept missing days? No habit.
-So one day is rolling. Two days is slowing down.
+So one day off is rolling. Two is slowing down.
 And a slow bike starts to shake.
 So here's the only rule. Never miss twice.
 Bad day? Do the smallest version. One page. Two minutes.
-One push on the pedal is enough to keep it standing.
+One push on the pedal is enough.
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/Dg9bJQrtFyO/ (one object that slows down, one skip is not the problem) -->
 <!-- source: https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit (read through search results) -->
+
+## 32 | 34-nights | Your phone ate 34 nights of sleep this year
+
+Style: kurzgesagt
+Your phone ate thirty-four nights of sleep this year.
+Not possible? Let's do the math.
+You get in bed. Just a quick look. Forty-five minutes.
+One night? That's nothing.
+One week? More than five hours.
+One month? Almost three full nights.
+One year? Two hundred and seventy-three hours.
+That's thirty-four nights. Eight hours each.
+A whole month of sleep. Gone, one video at a time.
+But the math works both ways.
+Tonight, charge it across the room.
+Get fifteen minutes back? That's eleven nights a year.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhIs-IfI5yr/ (the math behind one small daily thing) -->
+<!-- source: own arithmetic: 45 min x 365 / 60 = 273 hours, / 8 = 34 nights; 15 min x 365 / 480 = 11 nights -->
+
+## 33 | two-lists | Two people go to bed. Who falls asleep first?
+
+Style: kurzgesagt
+Two people go to bed. Who falls asleep first?
+Both write for five minutes.
+One writes what they did today.
+The other writes what they have to do tomorrow.
+You'd say the first one, right? Work is done, time to relax.
+Nope. The to-do list won.
+In a sleep lab, by about nine minutes.
+Because a task in your head keeps ringing.
+On paper, it stops.
+And the more exact the list, the better.
+Not "work". "Call the bank at ten."
+Tonight, five minutes. Paper, not your phone.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DfhVlACDIRT/ (A against B, who wins, and the answer is not the one you expect) -->
+<!-- source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411 and https://www.sciencedaily.com/releases/2018/01/180111224021.htm (read through search results; Scullin et al., 2018, 57 young adults without sleep problems. The nine minutes come from the press coverage.) -->
+
+## 34 | snooze-or-up | The snoozer against the one who gets up
+
+Style: kurzgesagt
+Two alarms. Same time. One gets up. One hits snooze.
+Who wins the morning?
+Round one. Sleep.
+The snoozer loses about six minutes. Not much.
+Round two. The brain, right after waking up.
+Surprise. In a small study, the snoozer did just as well, or a bit better.
+Round three. The rest of the day. No clear winner.
+So is snooze free? Only if it's one time, thirty minutes at most.
+The real question is another one.
+Why does your alarm feel like an attack?
+Usually, the night was too short.
+Tonight, move bedtime, not the alarm.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DfPBSfYlYWY/ (a contest in rounds, one loser at a time) -->
+<!-- source: https://www.su.se/english/news/articles/2023-10-23-you-dont-lose-if-you-snooze (read through search results; Sundelin et al., 2023, 31 regular snoozers, one morning, 30 minutes of snooze) -->
+
+## 35 | ten-push-ups | 10 push-ups a day. Do the math
+
+Style: kurzgesagt
+Ten push-ups a day. Sounds useless.
+Let's do the math.
+One day? Ten. Half a minute.
+One month? Three hundred.
+One year? Three thousand, six hundred and fifty.
+Time you spent? About three hours. In a whole year.
+That's shorter than two movies.
+Can't do ten? Use the wall. It counts.
+Tie it to something you already do. Kettle on, ten push-ups.
+Do them today, and you've started.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhWUWqIhKLy/ (the math behind push-ups every day) -->
+<!-- source: own arithmetic: 10 x 365 = 3,650; 30 s x 365 = about 3 hours -->
 
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook
 
