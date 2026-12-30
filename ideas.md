@@ -435,7 +435,7 @@ So this year, do ten days first.
 Then tell one person. Someone who asks, did you do it?
 Comment reset, for your free guide.
 
-<!-- outlier: https://www.instagram.com/reel/DfeFIASTf0m/ (two people, one goal, one talks and one works, month by month) -->
+<!-- outlier: https://www.instagram.com/reel/DfeFIASTf0m/ (two people, one goal, one told everyone, one told no one, side by side) -->
 <!-- source: https://pubmed.ncbi.nlm.nih.gov/19389130/ (abstract read through search results: plans noticed by other people were carried out less intensively than plans that were ignored; goals tied to identity, strongly committed people. No numbers used.) -->
 
 ## 38 | rewind-the-evening | Guy 1 and Guy 2 go to bed at 11. Only one wakes up rested
@@ -454,7 +454,7 @@ Your night starts at five, not at eleven.
 So pick one for tonight. Coffee, lamp, or email.
 Comment reset, for your free guide.
 
-<!-- outlier: https://www.instagram.com/reel/DeCMbTFumDb/ (two characters, the same bedtime, different habits before it) and https://www.instagram.com/reel/DhVGhGSNXzM/ (the same contest told step by step) -->
+<!-- outlier: https://www.instagram.com/reel/DeCMbTFumDb/ (two characters, different bedtime habits, different nights) and https://www.instagram.com/reel/Dff11mRNd1w/ (two identical characters, good and bad choices before bed). The rewind is ours. -->
 <!-- source: a story, no numbers or study to check -->
 
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook

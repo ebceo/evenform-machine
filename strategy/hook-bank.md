@@ -28,7 +28,7 @@ A row without a source link comes from our own reels. When research finds a new 
 | H20 | [A] against [B]. Who [wins]? (rounds, and the answer surprises) | the viewer picks a side in the first second | https://www.instagram.com/reel/DfhVlACDIRT/ | 33, 34, 35 |
 | H21 | You [failed once]. Did you ruin it? | says the worry out loud, then takes it away | https://www.instagram.com/reel/Dg9bJQrtFyO/ | 31 |
 | H22 | Guy 1 [does this]. Guy 2 [does that]. Watch [their next day] | the same start, two choices, the viewer sees themselves in one | https://www.tiktok.com/@moneyinmono/video/7704231180924734752 | 36 |
-| H23 | Guy 1 [tells everyone]. Guy 2 [tells no one]. Who gets it done? | everybody has done one of the two, month by month the gap grows | https://www.instagram.com/reel/DfeFIASTf0m/ | 37 |
-| H24 | Same [bedtime]. Only one [wakes up rested]. Then rewind the day | the result comes first, the viewer wants the reason | https://www.instagram.com/reel/DeCMbTFumDb/ | 38 |
+| H23 | Guy 1 [tells everyone]. Guy 2 [tells no one]. Who gets it done? | everybody has done one of the two | https://www.instagram.com/reel/DfeFIASTf0m/ | 37 |
+| H24 | Same [bedtime]. Only one [wakes up rested]. Then rewind the day | the result comes first, the viewer wants the reason | https://www.instagram.com/reel/DeCMbTFumDb/ (two characters, other habits, other nights; the rewind is ours) | 38 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.
