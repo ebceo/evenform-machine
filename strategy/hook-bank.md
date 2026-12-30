@@ -25,8 +25,10 @@ A row without a source link comes from our own reels. When research finds a new 
 | H17 | The sentence people say to themselves ("just one more...") | the viewer hears their own voice | https://www.instagram.com/reel/DhRPzhDhUQ-/ | 28 |
 | H18 | A strange scene where nobody reacts, then: this is you | the viewer wants to know why | https://www.instagram.com/reel/Dhba163xeZQ/ | 30 |
 | H19 | [Object] ate [N] of your [nights], then the sum step by step | a loss with a number to check | https://www.instagram.com/reel/DhIs-IfI5yr/ | 32 |
-| H20 | [A] against [B]. Who [wins]? (rounds, and the answer surprises) | the viewer picks a side in the first second | https://www.instagram.com/reel/DfhVlACDIRT/ | 33, 35 |
+| H20 | [A] against [B]. Who [wins]? (rounds, and the answer surprises) | the viewer picks a side in the first second | https://www.instagram.com/reel/DfhVlACDIRT/ | 33, 34, 35 |
 | H21 | You [failed once]. Did you ruin it? | says the worry out loud, then takes it away | https://www.instagram.com/reel/Dg9bJQrtFyO/ | 31 |
 | H22 | Guy 1 [does this]. Guy 2 [does that]. Watch [their next day] | the same start, two choices, the viewer sees themselves in one | https://www.tiktok.com/@moneyinmono/video/7704231180924734752 | 36 |
+| H23 | Guy 1 [tells everyone]. Guy 2 [tells no one]. Who gets it done? | everybody has done one of the two, month by month the gap grows | https://www.instagram.com/reel/DfeFIASTf0m/ | 37 |
+| H24 | Same [bedtime]. Only one [wakes up rested]. Then rewind the day | the result comes first, the viewer wants the reason | https://www.instagram.com/reel/DeCMbTFumDb/ | 38 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.
