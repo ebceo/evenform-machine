@@ -419,6 +419,44 @@ Comment reset, for your free guide.
 <!-- outlier: https://www.instagram.com/reel/DfPBSfYlYWY/ (a contest in rounds, one loser at a time) -->
 <!-- source: https://www.su.se/english/news/articles/2023-10-23-you-dont-lose-if-you-snooze (read through search results; Sundelin et al., 2023, 31 regular snoozers, one morning, 30 minutes of snooze) -->
 
+## 37 | told-everyone | Guy 1 tells everyone his goal. Guy 2 tells no one
+
+Style: kurzgesagt
+Guy one tells everyone his new goal. Guy two tells no one. Who gets it done?
+January first. Guy one posts it.
+Everybody claps. It feels like he already did it.
+Guy two just puts his shoes by the door.
+January tenth. Guy one is still talking about it.
+Guy two is on day ten.
+And this isn't just a story. Psychologists tested it.
+When other people noticed the plan, people did less.
+The clap came before the work.
+So this year, do ten days first.
+Then tell one person. Someone who asks, did you do it?
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DfeFIASTf0m/ (two people, one goal, one talks and one works, month by month) -->
+<!-- source: https://pubmed.ncbi.nlm.nih.gov/19389130/ (abstract read through search results: plans noticed by other people were carried out less intensively than plans that were ignored; goals tied to identity, strongly committed people. No numbers used.) -->
+
+## 38 | rewind-the-evening | Guy 1 and Guy 2 go to bed at 11. Only one wakes up rested
+
+Style: kurzgesagt
+Guy one and guy two go to bed at eleven. Only one wakes up rested.
+So let's rewind the evening.
+Five p.m. Guy one gets another coffee. Guy two gets water.
+Nine p.m. Guy one has every light on. Guy two turns on one lamp.
+Ten p.m. Guy one answers one last email. Guy two writes it down for tomorrow.
+Eleven. Lights out.
+Guy two is gone in minutes.
+Midnight. Guy one is still looking at the ceiling.
+Same bed. Same hour. A different evening.
+Your night starts at five, not at eleven.
+So pick one for tonight. Coffee, lamp, or email.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DeCMbTFumDb/ (two characters, the same bedtime, different habits before it) and https://www.instagram.com/reel/DhVGhGSNXzM/ (the same contest told step by step) -->
+<!-- source: a story, no numbers or study to check -->
+
 ## 23 | too-tired-to-cook | What to eat when you're too tired to cook
 
 Style: kurzgesagt
