@@ -1,13 +1,14 @@
 {
   "id": "38",
-  "rev": 1,
-  "title": "Guy 1 and Guy 2 go to bed at 11. Only one wakes up rested",
-  "caption": "Guy 1 and Guy 2 go to bed at 11. Only one wakes up rested 👇\n\n5 PM: Guy 1 has another coffee. Guy 2 has water.\n9 PM: Guy 1 has every light on. Guy 2 has one lamp.\n10 PM: Guy 1 answers one last email. Guy 2 writes it down for tomorrow.\n\nSame bed. Same hour. A different evening.\n\nYour night starts at 5, not at 11. Pick one for tonight:\n☕ no coffee after lunch\n💡 one lamp after 9\n✉️ the last email goes on paper\n\nSmall habits, not a treatment. If you sleep badly for weeks, talk to a doctor.\n\nSave this for 5 PM today 🌙\nWhich one do you pick: coffee, lamp or email?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#sleepbetter #eveningroutine #betterhabits #sleeptips #selfimprovement",
-  "asset": "evenform_38_rewind-the-evening_r1.mp4",
+  "rev": 2,
+  "title": "Same night. Who sleeps better?",
+  "caption": "Same night, two evenings. Who sleeps better? 👇\n\nGuy 1: scrolling, late coffee, a heavy dinner, one more game.\nGuy 2: phone down, water, a light dinner, a fixed bedtime.\n\nStart with one tonight:\n📱 leave the phone away from the bed\n💧 no coffee after lunch\n🍽️ eat dinner earlier and lighter\n⏰ pick a bedtime and keep it\n\nSmall habits, not a treatment. If you sleep badly for weeks, talk to a doctor.\n\nSave this for tonight 🌙\nWhich one are you, left or right?\n\nComment RESET for the free 7-Day Reset Guide\nIt's also at the link in our bio.\n\n#sleepbetter #eveningroutine #betterhabits #sleeptips #selfimprovement",
+  "asset": "evenform_38_same-night_r2.mp4",
   "test": false,
-  "style": "kurzgesagt",
-  "submitted_at": "2026-12-30T13:44:10.944977+01:00",
-  "cover": 1.0,
-  "sha256": "c365f12b34f536e7fb8c6a480880c553bafa71fd7574405695ba67898867cc0b",
-  "handoff": "handoff/evenform_38_rewind-the-evening_r1"
+  "style": "3d, split screen",
+  "submitted_at": "2026-12-30T19:54:02.148796+01:00",
+  "cover": 0.0,
+  "trial": true,
+  "sha256": "0249afa11c17791024605d86a89e2f49b43ec6d59d91d09c5e05f9efb42ee7b8",
+  "handoff": "handoff/evenform_38_same-night_r2"
 }
