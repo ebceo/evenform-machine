@@ -420,7 +420,7 @@
       "permalink": "https://www.instagram.com/reel/DhlrhYWBKhk/",
       "published_at": "2026-12-30T23:03:26.480953+01:00",
       "youtube": "https://youtube.com/shorts/NCiAJyMsLqE",
-      "facebook": "uploading"
+      "facebook": "failed"
     }
   },
   "guides": {
@@ -491,7 +491,7 @@
   "reminded": "2026-12-30",
   "facebook": {
     "tries": {
-      "38": 2
+      "38": 3
     }
   },
   "youtube": {
