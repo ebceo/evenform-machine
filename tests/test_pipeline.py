@@ -1,3 +1,4 @@
+import json
 import contextlib
 import datetime as dt
 import io
@@ -104,6 +105,18 @@ class Flow(Base):
         self.assertIn("instagram.com/reel/x", self.texts())
         names = [c[0] for c in self.calls]
         self.assertLess(names.index("push"), names.index("IG_PUBLISH"))
+
+    def test_trial_reaches_instagram_and_is_said_on_telegram(self):
+        seen = []
+        for trial in (True, False):
+            tick.send_one(self.state, f"9{int(trial)}", {"rev": 1, "title": "t", "caption": "c", "asset": "a.mp4", "trial": trial})
+            post = self.state["posts"][f"9{int(trial)}"]
+            self.assertEqual("TRIAL" in tick.video_caption(post), trial)
+            post.update(status="approved", approved_at=at(18, 0).isoformat())
+            with mock.patch.object(tick, "next_due", return_value=f"9{int(trial)}"), \
+                    mock.patch.object(instagram, "prepare", side_effect=lambda *a: seen.append(a[4]) or ("b", "r")):
+                tick.publish_due(self.state)
+        self.assertEqual(seen, [True, False])
 
     def test_not_approved_is_never_published(self):
         tick.send_new(self.state)
@@ -985,6 +998,10 @@ class AiLabelTest(unittest.TestCase):
             instagram._resumable(__file__, "c")
             instagram._from_link("a", "c")
         self.assertEqual([p.get("is_ai_generated") for p in sent], ["true", "true"])
+
+    def test_trial_only_when_asked(self):
+        self.assertEqual(instagram._trial(False), {})
+        self.assertEqual(json.loads(instagram._trial(True)["trial_params"]), {"graduation_strategy": "MANUAL"})
 
     def test_reading_the_label_never_fails(self):
         for answer, want in (({"is_ai_generated": True}, "on"), ({"is_ai_generated": False}, "off"), ({}, "unknown")):

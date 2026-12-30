@@ -64,7 +64,7 @@ def label(pid, post):
 
 def video_caption(post):
     """Telegram allows 1,024 characters under a video."""
-    text = post["caption"]
+    text = ("🧪 TRIAL REEL: only non-followers will see it\n\n" if post.get("trial") else "") + post["caption"]
     return text if len(text) <= 1024 else text[:950] + "\n\n[… full caption in the next message]"
 
 
@@ -259,6 +259,8 @@ def send_one(state, pid, sub):
     new = {k: sub[k] for k in ("rev", "title", "caption", "asset")}
     if sub.get("cover") is not None:
         new["cover"] = sub["cover"]
+    if sub.get("trial"):
+        new["trial"] = True
     if rehearsed:
         new["caption"] = post["caption"]
     new.update(status="pending", test=sub.get("test", False), sent_at=now().isoformat())
@@ -361,7 +363,8 @@ def publish_due(state):
         if not box:
             with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:
                 download_asset(post["asset"], tmp.name)
-                box, _ = instagram.prepare(tmp.name, post["asset"], post["caption"], post.get("cover"))
+                box, _ = instagram.prepare(tmp.name, post["asset"], post["caption"], post.get("cover"),
+                                           post.get("trial", False))
             post.update(status="publishing", container=box, container_caption=post["caption"])
             save_state(state)
             git_push(["state"], f"pipeline: publishing {pid}")  # saved before posting, so a crash can't post twice

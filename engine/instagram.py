@@ -1,4 +1,5 @@
 """Official Instagram API: publish a reel, and check the setup without posting."""
+import json
 import os
 import time
 
@@ -127,9 +128,14 @@ def _cover(seconds):
     return {} if seconds is None else {"thumb_offset": str(int(seconds * 1000))}
 
 
-def _resumable(path, caption, cover=None):
+def _trial(on):
+    """A trial reel is shown only to people who don't follow the page. The owner shares it with everyone in the app."""
+    return {"trial_params": json.dumps({"graduation_strategy": "MANUAL"})} if on else {}
+
+
+def _resumable(path, caption, cover=None, trial=False):
     box = api("POST", f"{user_id()}/media", media_type="REELS", upload_type="resumable",
-              caption=caption, share_to_feed="true", **AI_LABEL, **_cover(cover))
+              caption=caption, share_to_feed="true", **AI_LABEL, **_cover(cover), **_trial(trial))
     url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{CFG['graph_version']}/{box['id']}"
     with open(path, "rb") as f:
         r = requests.post(url, data=f, timeout=600, headers={
@@ -140,9 +146,9 @@ def _resumable(path, caption, cover=None):
     return box["id"]
 
 
-def _from_link(asset, caption, cover=None):
+def _from_link(asset, caption, cover=None, trial=False):
     return api("POST", f"{user_id()}/media", media_type="REELS", video_url=signed_asset_url(asset),
-               caption=caption, share_to_feed="true", **AI_LABEL, **_cover(cover))["id"]
+               caption=caption, share_to_feed="true", **AI_LABEL, **_cover(cover), **_trial(trial))["id"]
 
 
 def status(container):
@@ -161,15 +167,15 @@ def wait(container, tries=40, delay=15):
     raise RuntimeError(f"Instagram is still processing the video ({code})")
 
 
-def prepare(path, asset, caption, cover=None):
+def prepare(path, asset, caption, cover=None, trial=False):
     """Upload the reel and wait until it is ready. Posts nothing. Returns (container id, method used)."""
     try:
-        box = _resumable(path, caption, cover)
+        box = _resumable(path, caption, cover, trial)
         wait(box)
         return box, "resumable"
     except Exception as e:
         print(f"Resumable upload did not work ({clean(e)}); using a temporary private link")
-    box = _from_link(asset, caption, cover)
+    box = _from_link(asset, caption, cover, trial)
     wait(box)
     return box, "temporary link"
 

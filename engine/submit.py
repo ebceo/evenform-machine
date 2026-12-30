@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--style", required=True, help='main style, then the second one if there is one: "kurzgesagt, graph"')
     ap.add_argument("--cover", type=float, help="second of the video to show on the profile")
     ap.add_argument("--test", action="store_true", help="test clip: can never be published")
+    ap.add_argument("--trial", action="store_true", help="Instagram trial reel: shown only to non-followers")
     a = ap.parse_args()
 
     text = open(a.caption, encoding="utf-8").read().strip()
@@ -71,6 +72,8 @@ def main():
         if size >= 20:
             sys.exit(f"Not submitted: still {size:.1f} MB after re-encoding")
         extra = {} if a.cover is None else {"cover": a.cover}
+        if a.trial:
+            extra["trial"] = True
         if os.environ.get("GITHUB_ACTIONS"):
             upload_asset(path, asset)
         else:  # a Claude session: hand the video over encrypted
