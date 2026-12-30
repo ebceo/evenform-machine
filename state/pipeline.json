@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686445,
+  "tg_offset": 717686446,
   "posts": {
     "00": {
       "rev": 1,
@@ -408,10 +408,12 @@
       "asset": "evenform_38_same-night_r5.mp4",
       "cover": 0.0,
       "trial": true,
-      "status": "pending",
+      "status": "approved",
       "test": false,
       "sent_at": "2026-12-30T22:17:55.905522+01:00",
-      "message_id": 201
+      "message_id": 201,
+      "approved_at": "2026-12-30T22:19:58.795615+01:00",
+      "fails": 0
     }
   },
   "guides": {
