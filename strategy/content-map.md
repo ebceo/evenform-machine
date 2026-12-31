@@ -10,7 +10,7 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 | Sleep and evenings (3) | 06, 15, 24, 27, 28, 33, 36, 34, 38, 41 | 08 coffee rules · 10 bedroom check · 11 nap rules · what an hour less costs you in a week (H2) |
 | Food on tired days (4) | | 23 too tired to cook · 5 dinners in 10 minutes · how much water, honestly · the tired-day plate |
 | Body in 5 minutes (5) | 25, 35, 40 | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) |
-| Head, habits, starting again (7) | 01, 16, 17, 20, 19, 31, 37 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
+| Head, habits, starting again (7) | 01, 16, 17, 20, 19, 31, 37, 42 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
 
 ## The lead topic: sleep, evenings and energy (28 December to 10 January, decided by the owner)
 Sleep is the door, the whole guide is behind it. **Two of the three reels each day** are about sleep, the evening or being tired.

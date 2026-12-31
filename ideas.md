@@ -588,3 +588,18 @@ Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DhPAetDB5RR/ -->
 <!-- structure taken: repeated thoughts and actions become easier, first it feels unnatural. The nights are the story, not a study: the study page could not be opened. -->
+
+## 42 | perfect-life | This tree had a perfect life. That's why it fell
+
+Style: 3d, the man in the grey hoodie
+This tree had a perfect life. That's why it fell.
+No storms. No wind. So it grew tall, thin, and weak.
+This one got pushed around every single day. So it built a thicker trunk.
+The bad nights. The plans that failed. The days you started again.
+That was your wind.
+So don't start the new year from zero. Take one habit that survived, and do it tomorrow.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhbliQtRwma/ -->
+<!-- structure taken: a tree without storms is weak, the wind makes it strong, so did your year. Two trees side by side, the scenes and the habit step are ours. The glass building story of the source is left out. -->
+<!-- hooks that lost: Your worst year did something your best year can't / Two trees, one never felt the wind, guess which one fell / Stop starting January from zero / You think this year broke you, look at the trunk / 2026 didn't break you -->

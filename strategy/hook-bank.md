@@ -4,6 +4,16 @@ Openings by structure, never somebody's sentence. Fill the slots with our topic 
 "Used" lists our reels. Do not use the same structure in two reels in a row.
 A row without a source link comes from our own reels. When research finds a new structure, add a row.
 
+## Before a hook is used (owner's rule, 31 December: strong hooks only)
+Write at least 6 hooks from at least 3 different structures, then keep one. It must pass every line:
+1. **A question opens in the viewer's head** within 2 seconds, usually "why?" (a contradiction, a mistake they make, a choice).
+2. **It works without sound:** the first frame already shows the thing the words talk about, large, and it is moving.
+3. **It is concrete:** a thing, a moment or a number. No "mindset", "success" or "your best self".
+4. **It is about them or it is odd.** If any other page could post the same sentence, throw it away.
+5. **At most 12 words**, all of them on screen in frame 1.
+6. **The reel answers it**, and the answer is true. No promise that the reel does not keep.
+Put the 5 hooks that lost under the script in `ideas.md`, so that the next remake starts from them.
+
 | # | Structure | Why it works | Seen in | Used |
 |---|---|---|---|---|
 | H1 | What [time / amount] should you [daily thing]? | the viewer looks up their own case | own | 06, 15 |
@@ -32,5 +42,7 @@ A row without a source link comes from our own reels. When research finds a new 
 | H24 | Same [bedtime]. Only one [wakes up rested]. Then rewind the day | the result comes first, the viewer wants the reason | https://www.instagram.com/reel/DeCMbTFumDb/ (two characters, other habits, other nights; the rewind is ours) | 38 |
 | H25 | Same [goal]. One [prepares forever]. One [just starts] | getting ready feels like doing it, everybody has done it | https://www.instagram.com/reel/DhY4lbbRKMB/ (a game example; the gear and the scenes are ours) | 40 |
 | H26 | You become what you [repeat]. Then night 1, night 20, night 60 | the counter makes a slow change visible | https://www.instagram.com/reel/DhPAetDB5RR/ | 41 |
+| H27 | You're not [what they call themselves]. You're [the real mistake] | takes the blame away and names a cause they can change | https://www.instagram.com/reel/DhY4lbbRKMB/ (structure of the story; the hook is ours) | 40 |
+| H28 | [Thing] had a perfect [life]. That's why it [failed] | good leads to bad, the viewer needs the reason | https://www.instagram.com/reel/DhbliQtRwma/ | 42 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.
