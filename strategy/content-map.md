@@ -26,6 +26,15 @@ The third is another day of the guide. The same guide days work seen from the ev
 
 After 14 days compare the two groups. Another topic that wins gets the space.
 
+## The fixed character (31 December to 14 January, decided by the owner)
+One person in every reel: a realistic man in a grey hoodie with the hood up, face in black shadow, smooth black gloves without
+separate fingers, dark trousers, black running shoes with two red patches. No balloon people, no other character.
+- Movements come from recorded human motion (Microsoft Rocketbox, MIT licence), not from hand-made poses.
+- Objects are realistic and large in the frame. One place per scene.
+- Before sending, look at every gesture as a sequence (a frame every 0.3 s) and ask: would a person really do it like this?
+  A viewer noticed that in reel 41 the head moved and the toothbrush did not.
+- Only the hook, the topic and the place change. On 14 January compare the first 3 seconds, views and follows with the reels before.
+
 ## Choosing the next one
 0. Owner's rule since 27 December: every idea comes from an outlier of another account. The rules below only decide between outliers.
 1. The outlier must be strong: at least 20 times that page's usual, or among the 5 strongest that we have not used. For the lead topic, first a sleep outlier.
