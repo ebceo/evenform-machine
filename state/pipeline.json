@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686452,
+  "tg_offset": 717686453,
   "posts": {
     "00": {
       "rev": 1,
@@ -446,7 +446,7 @@
       "test": false,
       "sent_at": "2026-12-31T12:32:21.871668+01:00",
       "message_id": 236,
-      "redo_note": ""
+      "redo_note": "This is ai slop to be honest and like gear you can't even see"
     },
     "41": {
       "rev": 1,
@@ -549,10 +549,5 @@
   },
   "youtube": {
     "answered": []
-  },
-  "awaiting": {
-    "kind": "redo",
-    "id": "40",
-    "prompt": 239
   }
 }
