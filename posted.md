@@ -22,3 +22,4 @@
 | 2026-12-30 23:03 | 38 | Same night. Who sleeps better? | https://www.instagram.com/reel/DhlrhYWBKhk/ |
 | 2026-12-31 00:40 | 34 | Two bedtimes. Who wakes up rested? | https://www.instagram.com/reel/Dhl2qtPPjTv/ |
 | 2026-12-31 01:46 | 37 | One told everyone. One told no one. | https://www.instagram.com/reel/Dhl-OJwhUSe/ |
+| 2026-12-31 15:18 | 41 | You become what you repeat | https://www.instagram.com/reel/DhnbE5MI2tn/ |
