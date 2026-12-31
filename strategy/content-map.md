@@ -7,9 +7,9 @@ Update it in the plan step of `automation/daily-reel.md`. No numbers here: this 
 |---|---|---|
 | Phone and focus (1, 6) | 18, 09, 26, 29 | phone out of the room for 7 days (H6) · one tab, one task · how often you pick it up in a day (H3) |
 | Workday and planning (2) | 07, 14 | 21 before 2027 (29 to 31 December) · 3 things for tomorrow · a 10-minute shutdown · the day in blocks (H1) |
-| Sleep and evenings (3) | 06, 15, 24, 27, 28, 33, 36, 34, 38 | 08 coffee rules · 10 bedroom check · 11 nap rules · what an hour less costs you in a week (H2) |
+| Sleep and evenings (3) | 06, 15, 24, 27, 28, 33, 36, 34, 38, 41 | 08 coffee rules · 10 bedroom check · 11 nap rules · what an hour less costs you in a week (H2) |
 | Food on tired days (4) | | 23 too tired to cook · 5 dinners in 10 minutes · how much water, honestly · the tired-day plate |
-| Body in 5 minutes (5) | 25, 35 | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) |
+| Body in 5 minutes (5) | 25, 35, 40 | 22 five minutes in a year (H9) · sitting all day: what to do each hour (H1) |
 | Head, habits, starting again (7) | 01, 16, 17, 20, 19, 31, 37 | 12 keep a habit · 13 save a bad day · one block at a time (H7) |
 
 ## The lead topic: sleep, evenings and energy (28 December to 10 January, decided by the owner)
@@ -62,3 +62,6 @@ One line for each judged reel, in words: what we keep and what we change.
 - 24, six hours and you feel fine: hit, but few reactions. Keep the question about the viewer's own night, and end closer to the guide.
 - 25 and 26, stairs in a year and one thing at a time: normal. Nothing to change.
 - 30, 31, 32, flat drawings: refused by the owner. Since 29 December the look is 3D, two mannequins called Guy 1 and Guy 2.
+- 27, window open or closed: hit, few reactions. Two camps at home work; next time end closer to the guide.
+- 28 and 29, one more episode and what you forget: normal. Nothing to change.
+- 38, owner's choices for the look: split screen, a new place for every scene, no faces, the whole body acts, voice and own sounds. This is the fixed style, so results can be compared.

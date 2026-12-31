@@ -30,5 +30,7 @@ A row without a source link comes from our own reels. When research finds a new 
 | H22 | Guy 1 [does this]. Guy 2 [does that]. Watch [their next day] | the same start, two choices, the viewer sees themselves in one | https://www.tiktok.com/@moneyinmono/video/7704231180924734752 | 36 |
 | H23 | Guy 1 [tells everyone]. Guy 2 [tells no one]. Who gets it done? | everybody has done one of the two | https://www.instagram.com/reel/DfeFIASTf0m/ | 37 |
 | H24 | Same [bedtime]. Only one [wakes up rested]. Then rewind the day | the result comes first, the viewer wants the reason | https://www.instagram.com/reel/DeCMbTFumDb/ (two characters, other habits, other nights; the rewind is ours) | 38 |
+| H25 | Same [goal]. One [prepares forever]. One [just starts] | getting ready feels like doing it, everybody has done it | https://www.instagram.com/reel/DhY4lbbRKMB/ (a game example; the gear and the scenes are ours) | 40 |
+| H26 | You become what you [repeat]. Then night 1, night 20, night 60 | the counter makes a slow change visible | https://www.instagram.com/reel/DhPAetDB5RR/ | 41 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.

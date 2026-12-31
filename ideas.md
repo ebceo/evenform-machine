@@ -558,3 +558,30 @@ Three. Set the alarm before you lie down.
 Four. Quiet room, lights low.
 Five. Take a few minutes to wake up.
 Save this for your next slow afternoon.
+
+## 40 | buys-the-gear | Same resolution. One buys the gear. One just starts
+
+Style: 3d, split screen
+Same resolution. One buys the gear. One just starts.
+New shoes. New mat. New watch. It feels like progress.
+The other one has a chair, a wall, and five minutes.
+A month later, one has boxes. One has thirty days.
+Start with what you have.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhY4lbbRKMB/ -->
+<!-- structure taken: every big thing starts with the smallest tool, nobody says "I'm not ready yet". No numbers to check. -->
+
+## 41 | what-you-repeat | You become what you repeat
+
+Style: 3d, split screen
+You become what you repeat. Even at ten p.m.
+Night one. Turning off the TV feels wrong.
+Night twenty. The phone still calls. He brushes his teeth.
+Night sixty. He doesn't decide anymore. He just goes.
+Missed a night? Do the next one.
+So, what are you repeating tonight?
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhPAetDB5RR/ -->
+<!-- structure taken: repeated thoughts and actions become easier, first it feels unnatural. The nights are the story, not a study: the study page could not be opened. -->
