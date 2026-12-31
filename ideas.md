@@ -559,18 +559,21 @@ Four. Quiet room, lights low.
 Five. Take a few minutes to wake up.
 Save this for your next slow afternoon.
 
-## 40 | buys-the-gear | Same resolution. One buys the gear. One just starts
+## 40 | wrong-step | You're not lazy. You're starting at the wrong step
 
-Style: 3d, split screen
-Same resolution. One buys the gear. One just starts.
-New shoes. New mat. New watch. It feels like progress.
-The other one has a chair, a wall, and five minutes.
-A month later, one has boxes. One has thirty days.
-Start with what you have.
+Style: 3d, real person in a grey hoodie, face in shadow
+You're not lazy. You're starting at the wrong step.
+To run five miles, you first run one.
+To run one, you first walk ten minutes.
+To walk ten minutes, you put your shoes on.
+And nobody says "I'm not ready" to put on shoes.
+But we look at someone else's finish line, buy more gear, and never start.
+Every runner started right here. Shoes on. Out the door.
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/DhY4lbbRKMB/ -->
-<!-- structure taken: every big thing starts with the smallest tool, nobody says "I'm not ready yet". No numbers to check. -->
+<!-- structure taken: from the big result back, step by step, to a first step that nobody refuses. -->
+<!-- rev 1 (balloon people, split screen) refused by the owner: looked cheap, the objects were too small. -->
 
 ## 41 | what-you-repeat | You become what you repeat
 
