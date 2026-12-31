@@ -496,9 +496,21 @@
     "24": {
       "verdict": "hit",
       "next": "wider"
+    },
+    "28": {
+      "verdict": "normal",
+      "next": "keep"
+    },
+    "29": {
+      "verdict": "normal",
+      "next": "keep"
+    },
+    "27": {
+      "verdict": "hit",
+      "next": "wider"
     }
   },
-  "learn_day": "2026-12-30",
+  "learn_day": "2026-12-31",
   "health": {
     "day": "2026-12-30"
   },
