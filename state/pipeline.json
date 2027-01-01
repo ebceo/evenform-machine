@@ -565,9 +565,21 @@
     "27": {
       "verdict": "hit",
       "next": "wider"
+    },
+    "35": {
+      "verdict": "normal",
+      "next": "keep"
+    },
+    "36": {
+      "verdict": "normal",
+      "next": "keep"
+    },
+    "33": {
+      "verdict": "hit",
+      "next": "wider"
     }
   },
-  "learn_day": "2026-12-31",
+  "learn_day": "2027-01-01",
   "health": {
     "day": "2026-12-31"
   },
