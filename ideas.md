@@ -603,3 +603,54 @@ Comment reset, for your free guide.
 <!-- outlier: https://www.instagram.com/reel/DhbliQtRwma/ -->
 <!-- structure taken: a tree without storms is weak, the wind makes it strong, so did your year. Two trees side by side, the scenes and the habit step are ours. The glass building story of the source is left out. -->
 <!-- hooks that lost: Your worst year did something your best year can't / Two trees, one never felt the wind, guess which one fell / Stop starting January from zero / You think this year broke you, look at the trunk / 2026 didn't break you -->
+
+## 43 | three-am-thought | Never trust a thought you have at 3 a.m.
+
+Style: 3d, the man in the grey hoodie
+Never trust a thought you have at three a.m.
+It's one small problem. But in the dark, it looks huge.
+So you fight it. And now you're wide awake.
+Try this instead. Step back, and notice the thought. That's called metacognition.
+Tell yourself, this is a three a.m. thought.
+Write one line on paper. Deal with it after breakfast.
+In the morning, it's the same problem. Just its real size.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/Dgl9qCVNhM9/ -->
+<!-- source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9083440 (at night attention and mood lean to the negative; a hypothesis, so the reel gives no number and no claim about the brain) -->
+<!-- structure taken: a skill with a name, the reaction against the observed thought, how to train it. The night, the shadow and the steps are ours. -->
+<!-- hooks that lost: It's not a problem, it's 3 a.m. / The smartest thing you can do at 3 a.m. is nothing / You are not your thoughts, you're the one hearing them / Your 3 a.m. brain makes everything bigger / One skill sits under every good decision -->
+
+## 44 | waiting-for-motivation | You're waiting for motivation. It's not coming
+
+Style: 3d, the man in the grey hoodie
+You're waiting for motivation. It's not coming.
+You look down the road. You tell yourself, tomorrow.
+But motivation often comes after you start. Not before.
+So start so small, you can't say no.
+One page. Two minutes. One lap around the block.
+Just start walking. And look who catches up.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DhRh4kGtHzw/ -->
+<!-- source: https://medicine.umich.edu/sites/default/files/content/downloads/Behavioral-Activation-for-Depression.pdf (act on a plan instead of waiting to feel motivated) -->
+<!-- structure taken: the moment you don't want to do it, then one small thing today. The source's claims about the brain are left out. The bus stop is ours. -->
+<!-- hooks that lost: Motivation will never show up at 6 a.m. / You don't need motivation, you need two minutes / Stop waiting to feel like it / Nobody feels like it, some people just stand up first / Your alarm asks you one question -->
+
+## 45 | dont-go-to-bed-early | You slept badly. Don't go to bed early tonight
+
+Style: 3d, the man in the grey hoodie
+You slept badly. Don't go to bed early tonight.
+It feels right. But you're tired, not sleepy.
+So you lie there, wide awake, watching the clock.
+Two nights are gone now, not one.
+Do this instead. Get up at your usual time tomorrow.
+Go to bed when your eyes start to close.
+One bad night is just one bad night.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/Dg-idkWtLcQ/ -->
+<!-- source: https://health.clevelandclinic.org/are-you-making-your-insomnia-worse -->
+<!-- source: https://www.ohsu.edu/womens-health/ditch-your-bedtime -->
+<!-- structure taken: the fall, the wrong reading of it, then the way back up. The trampoline and the study of the source are left out. Open both source pages again before the voice is recorded. -->
+<!-- hooks that lost: One bad night doesn't ruin your week, the next one can / You're tired, not sleepy / The worst thing to do after a bad night / Two bad nights start with one early bedtime / Slept badly? Stay up tonight -->

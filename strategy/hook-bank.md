@@ -44,5 +44,7 @@ Put the 5 hooks that lost under the script in `ideas.md`, so that the next remak
 | H26 | You become what you [repeat]. Then night 1, night 20, night 60 | the counter makes a slow change visible | https://www.instagram.com/reel/DhPAetDB5RR/ | 41 |
 | H27 | You're not [what they call themselves]. You're [the real mistake] | takes the blame away and names a cause they can change | https://www.instagram.com/reel/DhY4lbbRKMB/ (structure of the story; the hook is ours) | 40 |
 | H28 | [Thing] had a perfect [life]. That's why it [failed] | good leads to bad, the viewer needs the reason | https://www.instagram.com/reel/DhbliQtRwma/ | 42 |
+| H29 | Never trust [something everybody has] at [exact time] | a warning about a moment they know, and they want the reason | https://www.instagram.com/reel/Dgl9qCVNhM9/ (topic; the hook is ours) | 43 |
+| H30 | You're waiting for [thing]. It's not coming | says what they do right now, then closes the door | https://www.instagram.com/reel/DhRh4kGtHzw/ (topic; the hook is ours) | 44 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.
