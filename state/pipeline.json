@@ -1,5 +1,5 @@
 {
-  "tg_offset": 717686460,
+  "tg_offset": 717686461,
   "posts": {
     "00": {
       "rev": 1,
@@ -534,7 +534,10 @@
   },
   "last_published": "2027-01-01",
   "stats": {
-    "day": "2027-01-01"
+    "day": "2027-01-01",
+    "asked": [
+      "youtube"
+    ]
   },
   "research": {
     "day": "2027-01-01"
