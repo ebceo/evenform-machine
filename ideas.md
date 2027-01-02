@@ -643,14 +643,47 @@ Style: 3d, the man in the grey hoodie
 You slept badly. Don't go to bed early tonight.
 It feels right. But you're tired, not sleepy.
 So you lie there, wide awake, watching the clock.
-Two nights are gone now, not one.
-Do this instead. Get up at your usual time tomorrow.
-Go to bed when your eyes start to close.
+That's how one bad night becomes two.
+Do this instead. Get up at your usual time.
+And go to bed when your eyes start to close.
 One bad night is just one bad night.
 Comment reset, for your free guide.
 
 <!-- outlier: https://www.instagram.com/reel/Dg-idkWtLcQ/ -->
-<!-- source: https://health.clevelandclinic.org/are-you-making-your-insomnia-worse -->
-<!-- source: https://www.ohsu.edu/womens-health/ditch-your-bedtime -->
-<!-- structure taken: the fall, the wrong reading of it, then the way back up. The trampoline and the study of the source are left out. Open both source pages again before the voice is recorded. -->
+<!-- source: https://stanfordhealthcare.org/medical-treatments/c/cognitive-behavioral-therapy-insomnia/procedures/stimulus-control.html (tired is not sleepy; same time to get up) -->
+<!-- source: https://www.apa.org/pubs/books/supplemental/Making-Evidence-Based-Psychological-Treatments-Work-Older-Adults/Appendix3.3.pdf (bed only when sleepy) -->
+<!-- structure taken: the fall, the wrong reading of it, then the way back up. The barrier and the dominoes are ours. -->
 <!-- hooks that lost: One bad night doesn't ruin your week, the next one can / You're tired, not sleepy / The worst thing to do after a bad night / Two bad nights start with one early bedtime / Slept badly? Stay up tonight -->
+
+## 46 | write-tomorrow-down | Your head won't stop at night? Write tomorrow down
+
+Style: 3d, the man in the grey hoodie
+Your head won't stop at night? Write tomorrow down.
+Not today. Not your feelings. Tomorrow.
+In a small sleep lab study, people wrote for five minutes before bed.
+One group wrote what they had done. The other, what they still had to do.
+The to-do list group fell asleep faster.
+So take paper, not your phone. Write every task, one line each.
+Then close the notebook. It remembers now, so you don't have to.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/DgtltANtjI3/ -->
+<!-- source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411 (57 healthy young adults, one night in the lab: say "small") -->
+<!-- structure taken: the same simple act done in two ways, side by side. The source's claims about the brain are left out. -->
+<!-- hooks that lost: The five minutes before bed that matter / Don't journal before bed, do this / Your brain is not a to-do list / Paper falls asleep faster than your phone / You're not anxious, you have an open list -->
+
+## 47 | habit-hit-a-wall | Your habit isn't failing. It hit a wall
+
+Style: 3d, the man in the grey hoodie
+Your habit isn't failing. It hit a wall.
+There are four of them. And each one opens in a different way.
+Wall one. You never start. Make it two minutes.
+Wall two. You forget. Tie it to something you already do.
+Wall three. You miss one day, then you stop. Just don't miss two.
+Wall four. It gets boring. Change the place, keep the time.
+Don't ask why you failed. Ask which wall you hit.
+Comment reset, for your free guide.
+
+<!-- outlier: https://www.instagram.com/reel/Dhb6ePXosAx/ (sent by the owner; its page could not be opened, so check that it really beat its own page before making this) -->
+<!-- structure taken: not a failure but a wall, four walls, one fix each, then the better question. Topic, walls and pictures are ours. These are plain tips, so no numbers and no claims. -->
+<!-- hooks that lost: You don't quit habits, you hit walls / Every habit dies at one of four walls / Which wall stops you? / Day one is easy, then comes the wall / You're one wall away -->

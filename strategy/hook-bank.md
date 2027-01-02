@@ -46,5 +46,7 @@ Put the 5 hooks that lost under the script in `ideas.md`, so that the next remak
 | H28 | [Thing] had a perfect [life]. That's why it [failed] | good leads to bad, the viewer needs the reason | https://www.instagram.com/reel/DhbliQtRwma/ | 42 |
 | H29 | Never trust [something everybody has] at [exact time] | a warning about a moment they know, and they want the reason | https://www.instagram.com/reel/Dgl9qCVNhM9/ (topic; the hook is ours) | 43 |
 | H30 | You're waiting for [thing]. It's not coming | says what they do right now, then closes the door | https://www.instagram.com/reel/DhRh4kGtHzw/ (topic; the hook is ours) | 44 |
+| H31 | [Bad thing happened]. Don't do [the natural reaction] | goes against what they are about to do tonight | https://www.instagram.com/reel/Dg-idkWtLcQ/ (topic; the hook is ours) | 45 |
+| H32 | Your [thing] isn't failing. It hit a wall | takes the blame away and promises a map | https://www.instagram.com/reel/Dhb6ePXosAx/ | 47 |
 
 Not for us: shocking body claims, fear, "nobody tells you", other people's stories, results we can't verify.
